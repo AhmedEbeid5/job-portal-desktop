@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class SavedJobDataSourceInMemoryImplementation implements SavedJobDataSource {
     private final JobDataSource jobDataSource;
@@ -23,11 +22,14 @@ public class SavedJobDataSourceInMemoryImplementation implements SavedJobDataSou
 
     @Override
     public List<JobDto> findByUserId(Long userId) {
-        return savedJobs.getOrDefault(userId, List.of()).stream()
-                .map(jobDataSource::findById)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .collect(Collectors.toList());
+        List<JobDto> result = new ArrayList<>();
+        for (Long jobId : savedJobs.getOrDefault(userId, List.of())) {
+            Optional<JobDto> job = jobDataSource.findById(jobId);
+            if (job.isPresent()) {
+                result.add(job.get());
+            }
+        }
+        return result;
     }
 
     @Override
@@ -37,7 +39,11 @@ public class SavedJobDataSourceInMemoryImplementation implements SavedJobDataSou
 
     @Override
     public Optional<JobDto> save(Long userId, Long jobId) {
-        List<Long> jobIds = savedJobs.computeIfAbsent(userId, ignored -> new ArrayList<>());
+        List<Long> jobIds = savedJobs.get(userId);
+        if (jobIds == null) {
+            jobIds = new ArrayList<>();
+            savedJobs.put(userId, jobIds);
+        }
         if (!jobIds.contains(jobId)) {
             jobIds.add(jobId);
         }

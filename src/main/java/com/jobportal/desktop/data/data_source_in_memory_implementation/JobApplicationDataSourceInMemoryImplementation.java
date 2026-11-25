@@ -13,8 +13,8 @@ import com.jobportal.desktop.dto.UserDto;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class JobApplicationDataSourceInMemoryImplementation implements JobApplicationDataSource {
     private final UserDataSource userDataSource;
@@ -40,29 +40,44 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
 
     @Override
     public Optional<JobApplicationDto> findById(Long id) {
-        return applications.stream()
-                .filter(application -> application.getId().equals(id))
-                .findFirst();
+        for (JobApplicationDto application : applications) {
+            if (application.getId().equals(id)) {
+                return Optional.of(application);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public List<JobApplicationDto> findByJobId(Long jobId) {
-        return applications.stream()
-                .filter(application -> application.getJob().getId().equals(jobId))
-                .collect(Collectors.toList());
+        List<JobApplicationDto> result = new ArrayList<>();
+        for (JobApplicationDto application : applications) {
+            if (application.getJob().getId().equals(jobId)) {
+                result.add(application);
+            }
+        }
+        return result;
     }
 
     @Override
     public List<JobApplicationDto> findByUserId(Long userId) {
-        return applications.stream()
-                .filter(application -> application.getUserId().equals(userId))
-                .collect(Collectors.toList());
+        List<JobApplicationDto> result = new ArrayList<>();
+        for (JobApplicationDto application : applications) {
+            if (application.getUserId().equals(userId)) {
+                result.add(application);
+            }
+        }
+        return result;
     }
 
     @Override
     public boolean existsByUserIdAndJobId(Long userId, Long jobId) {
-        return applications.stream()
-                .anyMatch(application -> application.getUserId().equals(userId) && application.getJob().getId().equals(jobId));
+        for (JobApplicationDto application : applications) {
+            if (application.getUserId().equals(userId) && application.getJob().getId().equals(jobId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -74,24 +89,47 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     @Override
     public Optional<JobApplicationDto> updateStatus(Long applicationId, JobApplicationStatus status, String notes) {
         Optional<JobApplicationDto> result = findById(applicationId);
-        result.ifPresent(application -> {
+        if (result.isPresent()) {
+            JobApplicationDto application = result.get();
             application.setStatus(status.name());
             if (notes != null) {
                 application.setNotes(notes);
             }
-        });
+        }
         return result;
     }
 
     @Override
     public boolean removeByUserIdAndJobId(Long userId, Long jobId) {
-        return applications.removeIf(application -> application.getUserId().equals(userId) && application.getJob().getId().equals(jobId));
+        boolean removed = false;
+        for (int i = applications.size() - 1; i >= 0; i--) {
+            JobApplicationDto application = applications.get(i);
+            if (application.getUserId().equals(userId) && application.getJob().getId().equals(jobId)) {
+                applications.remove(i);
+                removed = true;
+            }
+        }
+        return removed;
     }
 
     private JobApplicationDto application(long id, long userId, long jobId, String appliedAt, String status, String coverLetter, String notes) {
-        UserDto user = userDataSource.findById(userId).orElseThrow();
-        ProfileDto profile = profileDataSource.findByUserId(userId).orElseThrow();
-        JobDto job = jobDataSource.findById(jobId).orElseThrow();
+        Optional<UserDto> userResult = userDataSource.findById(userId);
+        if (userResult.isEmpty()) {
+            throw new NoSuchElementException("User not found: " + userId);
+        }
+        UserDto user = userResult.get();
+
+        Optional<ProfileDto> profileResult = profileDataSource.findByUserId(userId);
+        if (profileResult.isEmpty()) {
+            throw new NoSuchElementException("Profile not found for user: " + userId);
+        }
+        ProfileDto profile = profileResult.get();
+
+        Optional<JobDto> jobResult = jobDataSource.findById(jobId);
+        if (jobResult.isEmpty()) {
+            throw new NoSuchElementException("Job not found: " + jobId);
+        }
+        JobDto job = jobResult.get();
         return new JobApplicationDto(
                 id,
                 userId,

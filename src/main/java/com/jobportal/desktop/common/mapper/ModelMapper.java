@@ -17,18 +17,25 @@ import com.jobportal.desktop.models.User;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public final class ModelMapper {
     private ModelMapper() {
     }
 
     public static List<Company> companies(List<CompanySummaryDto> dtos) {
-        return dtos.stream().map(ModelMapper::company).collect(Collectors.toList());
+        List<Company> result = new ArrayList<>();
+        for (CompanySummaryDto dto : dtos) {
+            result.add(company(dto));
+        }
+        return result;
     }
 
     public static List<Company> companiesWithJobs(List<CompanyDto> dtos) {
-        return dtos.stream().map(ModelMapper::company).collect(Collectors.toList());
+        List<Company> result = new ArrayList<>();
+        for (CompanyDto dto : dtos) {
+            result.add(company(dto));
+        }
+        return result;
     }
 
     public static Company company(CompanySummaryDto dto) {
@@ -85,7 +92,11 @@ public final class ModelMapper {
     }
 
     public static List<Job> jobs(List<JobDto> dtos) {
-        return dtos.stream().map(ModelMapper::job).collect(Collectors.toList());
+        List<Job> result = new ArrayList<>();
+        for (JobDto dto : dtos) {
+            result.add(job(dto));
+        }
+        return result;
     }
 
     public static Job job(JobDto dto) {
@@ -124,7 +135,11 @@ public final class ModelMapper {
     }
 
     public static List<User> users(List<UserDto> dtos) {
-        return dtos.stream().map(ModelMapper::user).collect(Collectors.toList());
+        List<User> result = new ArrayList<>();
+        for (UserDto dto : dtos) {
+            result.add(user(dto));
+        }
+        return result;
     }
 
     public static User user(UserDto dto) {
@@ -154,7 +169,11 @@ public final class ModelMapper {
     }
 
     public static List<Profile> profiles(List<ProfileDto> dtos) {
-        return dtos.stream().map(ModelMapper::profile).collect(Collectors.toList());
+        List<Profile> result = new ArrayList<>();
+        for (ProfileDto dto : dtos) {
+            result.add(profile(dto));
+        }
+        return result;
     }
 
     public static Profile profile(ProfileDto dto) {
@@ -185,7 +204,11 @@ public final class ModelMapper {
     }
 
     public static List<JobApplication> jobApplications(List<JobApplicationDto> dtos) {
-        return dtos.stream().map(ModelMapper::jobApplication).collect(Collectors.toList());
+        List<JobApplication> result = new ArrayList<>();
+        for (JobApplicationDto dto : dtos) {
+            result.add(jobApplication(dto));
+        }
+        return result;
     }
 
     public static JobApplication jobApplication(JobApplicationDto dto) {
@@ -217,7 +240,11 @@ public final class ModelMapper {
     }
 
     public static List<Contact> contacts(List<ContactResponseDto> dtos) {
-        return dtos.stream().map(ModelMapper::contact).collect(Collectors.toList());
+        List<Contact> result = new ArrayList<>();
+        for (ContactResponseDto dto : dtos) {
+            result.add(contact(dto));
+        }
+        return result;
     }
 
     public static Contact contact(ContactResponseDto dto) {

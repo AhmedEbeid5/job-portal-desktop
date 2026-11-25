@@ -27,46 +27,63 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
 
     @Override
     public Optional<UserDto> findById(Long id) {
-        return users.stream()
-                .filter(user -> user.getUserId().equals(id))
-                .findFirst();
+        for (UserDto user : users) {
+            if (user.getUserId().equals(id)) {
+                return Optional.of(user);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public Optional<UserDto> findByEmail(String email) {
-        return users.stream()
-                .filter(user -> user.getEmail().equalsIgnoreCase(email))
-                .findFirst();
+        for (UserDto user : users) {
+            if (user.getEmail().equalsIgnoreCase(email)) {
+                return Optional.of(user);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public List<UserDto> findByRole(String role) {
-        return users.stream()
-                .filter(user -> user.getRole().equalsIgnoreCase(role))
-                .collect(java.util.stream.Collectors.toList());
+        List<UserDto> result = new ArrayList<>();
+        for (UserDto user : users) {
+            if (user.getRole().equalsIgnoreCase(role)) {
+                result.add(user);
+            }
+        }
+        return result;
     }
 
     @Override
     public List<UserDto> findByCompanyId(Long companyId) {
-        return users.stream()
-                .filter(user -> companyId.equals(user.getCompanyId()))
-                .collect(java.util.stream.Collectors.toList());
+        List<UserDto> result = new ArrayList<>();
+        for (UserDto user : users) {
+            if (companyId.equals(user.getCompanyId())) {
+                result.add(user);
+            }
+        }
+        return result;
     }
 
     @Override
     public Optional<UserDto> updateRole(Long userId, String role) {
         Optional<UserDto> result = findById(userId);
-        result.ifPresent(user -> user.setRole(role));
+        if (result.isPresent()) {
+            result.get().setRole(role);
+        }
         return result;
     }
 
     @Override
     public Optional<UserDto> assignCompany(Long userId, Long companyId, String companyName) {
         Optional<UserDto> result = findById(userId);
-        result.ifPresent(user -> {
+        if (result.isPresent()) {
+            UserDto user = result.get();
             user.setCompanyId(companyId);
             user.setCompanyName(companyName);
-        });
+        }
         return result;
     }
 

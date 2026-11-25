@@ -9,10 +9,10 @@ import com.jobportal.desktop.dto.JobDto;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class CompanyDataSourceInMemoryImplementation implements CompanyDataSource {
     private final Instant createdAt = Instant.parse("2026-01-01T00:00:00Z");
@@ -63,46 +63,66 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
 
     @Override
     public List<CompanySummaryDto> findSummariesWithActiveJobs() {
-        Set<Long> activeCompanyIds = requireJobDataSource().findAll().stream()
-                .filter(job -> "ACTIVE".equals(job.getStatus()))
-                .map(JobDto::getCompanyId)
-                .collect(Collectors.toSet());
-        return companies.stream()
-                .filter(company -> activeCompanyIds.contains(company.getId()))
-                .collect(Collectors.toList());
+        Set<Long> activeCompanyIds = new HashSet<>();
+        for (JobDto job : requireJobDataSource().findAll()) {
+            if ("ACTIVE".equals(job.getStatus())) {
+                activeCompanyIds.add(job.getCompanyId());
+            }
+        }
+        List<CompanySummaryDto> result = new ArrayList<>();
+        for (CompanySummaryDto company : companies) {
+            if (activeCompanyIds.contains(company.getId())) {
+                result.add(company);
+            }
+        }
+        return result;
     }
 
     @Override
     public Optional<CompanySummaryDto> findSummaryById(Long id) {
-        return companies.stream()
-                .filter(company -> company.getId().equals(id))
-                .findFirst();
+        for (CompanySummaryDto company : companies) {
+            if (company.getId().equals(id)) {
+                return Optional.of(company);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public Optional<CompanySummaryDto> findSummaryByName(String name) {
-        return companies.stream()
-                .filter(company -> company.getName().equalsIgnoreCase(name))
-                .findFirst();
+        for (CompanySummaryDto company : companies) {
+            if (company.getName().equalsIgnoreCase(name)) {
+                return Optional.of(company);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public List<CompanyDto> findAllWithJobs() {
-        return findSummariesWithActiveJobs().stream()
-                .map(summary -> toCompanyDto(summary, true))
-                .collect(Collectors.toList());
+        List<CompanyDto> result = new ArrayList<>();
+        for (CompanySummaryDto summary : findSummariesWithActiveJobs()) {
+            result.add(toCompanyDto(summary, true));
+        }
+        return result;
     }
 
     @Override
     public List<CompanyDto> findAllWithJobsForAdmin() {
-        return companies.stream()
-                .map(summary -> toCompanyDto(summary, false))
-                .collect(Collectors.toList());
+        List<CompanyDto> result = new ArrayList<>();
+        for (CompanySummaryDto summary : companies) {
+            result.add(toCompanyDto(summary, false));
+        }
+        return result;
     }
 
     @Override
     public Optional<CompanyDto> findWithJobsById(Long id) {
-        return findSummaryById(id).map(summary -> toCompanyDto(summary, false));
+        Optional<CompanySummaryDto> summary = findSummaryById(id);
+        if (summary.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(toCompanyDto(summary.get(), false));
     }
 
     private CompanyDto toCompanyDto(CompanySummaryDto summary, boolean activeJobsOnly) {

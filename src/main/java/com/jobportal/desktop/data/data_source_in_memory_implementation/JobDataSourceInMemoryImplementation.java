@@ -9,8 +9,8 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class JobDataSourceInMemoryImplementation implements JobDataSource {
     private final CompanyDataSource companyDataSource;
@@ -1130,24 +1130,34 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
 
     @Override
     public Optional<JobDto> findById(Long id) {
-        return jobs.stream()
-                .filter(job -> job.getId().equals(id))
-                .findFirst();
+        for (JobDto job : jobs) {
+            if (job.getId().equals(id)) {
+                return Optional.of(job);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public List<JobDto> findByCompanyId(Long companyId) {
-        return jobs.stream()
-                .filter(job -> job.getCompanyId().equals(companyId))
-                .collect(Collectors.toList());
+        List<JobDto> result = new ArrayList<>();
+        for (JobDto job : jobs) {
+            if (job.getCompanyId().equals(companyId)) {
+                result.add(job);
+            }
+        }
+        return result;
     }
 
     @Override
     public List<JobDto> findActiveByCompanyId(Long companyId) {
-        return jobs.stream()
-                .filter(job -> job.getCompanyId().equals(companyId))
-                .filter(job -> "ACTIVE".equals(job.getStatus()))
-                .collect(Collectors.toList());
+        List<JobDto> result = new ArrayList<>();
+        for (JobDto job : jobs) {
+            if (job.getCompanyId().equals(companyId) && "ACTIVE".equals(job.getStatus())) {
+                result.add(job);
+            }
+        }
+        return result;
     }
 
     @Override
@@ -1167,17 +1177,20 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
 
     @Override
     public List<JobDto> search(String title, String companyName, String location, String category, String jobType, String workType, String experienceLevel, Boolean remote, String status) {
-        List<JobDto> results = new ArrayList<>(jobs);
-        results.removeIf(job ->
-                (hasText(title) && !containsIgnoreCase(job.getTitle(), title))
-                        || (hasText(companyName) && !containsIgnoreCase(job.getCompanyName(), companyName))
-                        || (hasText(location) && !containsIgnoreCase(job.getLocation(), location))
-                        || (hasText(category) && !containsIgnoreCase(job.getCategory(), category))
-                        || (hasText(jobType) && !containsIgnoreCase(job.getJobType(), jobType))
-                        || (hasText(workType) && !containsIgnoreCase(job.getWorkType(), workType))
-                        || (hasText(experienceLevel) && !containsIgnoreCase(job.getExperienceLevel(), experienceLevel))
-                        || (remote != null && !remote.equals(job.getRemote()))
-                        || (hasText(status) && !status.equalsIgnoreCase(job.getStatus())));
+        List<JobDto> results = new ArrayList<>();
+        for (JobDto job : jobs) {
+            if ((!hasText(title) || containsIgnoreCase(job.getTitle(), title))
+                    && (!hasText(companyName) || containsIgnoreCase(job.getCompanyName(), companyName))
+                    && (!hasText(location) || containsIgnoreCase(job.getLocation(), location))
+                    && (!hasText(category) || containsIgnoreCase(job.getCategory(), category))
+                    && (!hasText(jobType) || containsIgnoreCase(job.getJobType(), jobType))
+                    && (!hasText(workType) || containsIgnoreCase(job.getWorkType(), workType))
+                    && (!hasText(experienceLevel) || containsIgnoreCase(job.getExperienceLevel(), experienceLevel))
+                    && (remote == null || remote.equals(job.getRemote()))
+                    && (!hasText(status) || status.equalsIgnoreCase(job.getStatus()))) {
+                results.add(job);
+            }
+        }
         return results;
     }
 
@@ -1190,17 +1203,29 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
     @Override
     public Optional<JobDto> updateStatus(Long jobId, String status) {
         Optional<JobDto> result = findById(jobId);
-        result.ifPresent(job -> job.setStatus(status));
+        if (result.isPresent()) {
+            result.get().setStatus(status);
+        }
         return result;
     }
 
     @Override
     public boolean deleteById(Long jobId) {
-        return jobs.removeIf(job -> job.getId().equals(jobId));
+        for (int i = jobs.size() - 1; i >= 0; i--) {
+            if (jobs.get(i).getId().equals(jobId)) {
+                jobs.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     private JobDto job(long id, String title, long companyId, String location, String workType, String jobType, String category, String experienceLevel, String salaryMin, String salaryMax, String description, String requirements, String benefits, Instant postedDate, Instant applicationDeadline, int applicationsCount, boolean featured, boolean urgent, boolean remote, String status) {
-        CompanySummaryDto company = companyDataSource.findSummaryById(companyId).orElseThrow();
+        Optional<CompanySummaryDto> companyResult = companyDataSource.findSummaryById(companyId);
+        if (companyResult.isEmpty()) {
+            throw new NoSuchElementException("Company not found: " + companyId);
+        }
+        CompanySummaryDto company = companyResult.get();
         return new JobDto(
                 id,
                 title,

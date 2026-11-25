@@ -9,6 +9,8 @@ import com.jobportal.desktop.dto.ValidationErrorResponseDto;
 
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
 public final class AuthResponseFactory {
     private static final LocalDateTime TIMESTAMP = LocalDateTime.parse("2026-02-20T10:00:00");
@@ -17,7 +19,11 @@ public final class AuthResponseFactory {
     }
 
     public static LoginResponseDto login(UserDataSource userDataSource) {
-        UserDto user = userDataSource.findById(3L).orElseThrow();
+        Optional<UserDto> userResult = userDataSource.findById(3L);
+        if (userResult.isEmpty()) {
+            throw new NoSuchElementException("User not found: 3");
+        }
+        UserDto user = userResult.get();
         return new LoginResponseDto("OK", user, "mock-access-token", "mock-refresh-token");
     }
 
