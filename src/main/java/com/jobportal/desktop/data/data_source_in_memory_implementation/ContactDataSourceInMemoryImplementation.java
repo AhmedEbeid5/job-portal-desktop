@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class ContactDataSourceInMemoryImplementation implements ContactDataSource {
     private final List<ContactResponseDto> contacts = new ArrayList<>();
@@ -32,9 +31,13 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
 
     @Override
     public List<ContactResponseDto> findByStatus(String status) {
-        return contacts.stream()
-                .filter(contact -> status.equalsIgnoreCase(contact.getStatus()))
-                .collect(Collectors.toList());
+        List<ContactResponseDto> result = new ArrayList<>();
+        for (ContactResponseDto contact : contacts) {
+            if (status.equalsIgnoreCase(contact.getStatus())) {
+                result.add(contact);
+            }
+        }
+        return result;
     }
 
     @Override
@@ -49,9 +52,12 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
 
     @Override
     public Optional<ContactResponseDto> findById(Long id) {
-        return contacts.stream()
-                .filter(contact -> contact.getId().equals(id))
-                .findFirst();
+        for (ContactResponseDto contact : contacts) {
+            if (contact.getId().equals(id)) {
+                return Optional.of(contact);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
@@ -100,7 +106,9 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     @Override
     public Optional<ContactResponseDto> updateStatus(Long id, String status) {
         Optional<ContactResponseDto> result = findById(id);
-        result.ifPresent(contact -> contact.setStatus(status));
+        if (result.isPresent()) {
+            result.get().setStatus(status);
+        }
         return result;
     }
 

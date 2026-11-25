@@ -25,21 +25,31 @@ public class ProfileDataSourceInMemoryImplementation implements ProfileDataSourc
 
     @Override
     public Optional<ProfileDto> findById(Long id) {
-        return profiles.stream()
-                .filter(profile -> profile.getId().equals(id))
-                .findFirst();
+        for (ProfileDto profile : profiles) {
+            if (profile.getId().equals(id)) {
+                return Optional.of(profile);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public Optional<ProfileDto> findByUserId(Long userId) {
-        return profiles.stream()
-                .filter(profile -> profile.getUserId().equals(userId))
-                .findFirst();
+        for (ProfileDto profile : profiles) {
+            if (profile.getUserId().equals(userId)) {
+                return Optional.of(profile);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public ProfileDto save(ProfileDto profile) {
-        profiles.removeIf(item -> item.getUserId().equals(profile.getUserId()));
+        for (int i = profiles.size() - 1; i >= 0; i--) {
+            if (profiles.get(i).getUserId().equals(profile.getUserId())) {
+                profiles.remove(i);
+            }
+        }
         profiles.add(profile);
         return profile;
     }
