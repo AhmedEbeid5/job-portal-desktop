@@ -1,0 +1,7 @@
+module com.jobportal.desktop {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    opens com.jobportal.desktop to javafx.fxml;
+    exports com.jobportal.desktop;
+}
