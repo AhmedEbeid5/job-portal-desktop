@@ -46,7 +46,7 @@ public final class Validators {
             String lower = scheme.toLowerCase(Locale.ROOT);
             if (!lower.equals("http") && !lower.equals("https")) return false;
             String host = uri.getHost();
-            return host != null && !host.isBlank();
+            return host != null && !host.isBlank() && (uri.getPort() == -1 || uri.getPort() <= 65535);
         } catch (URISyntaxException e) {
             return false;
         }
