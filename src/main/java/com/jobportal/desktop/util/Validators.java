@@ -9,7 +9,8 @@ import java.util.regex.Pattern;
 
 public final class Validators {
 
-    private static final int MAX_EMAIL_LENGTH = 254;
+    private static final int MAX_EMAIL_LENGTH = 254;      // RFC 5321 total length
+    private static final int MAX_LOCAL_PART_LENGTH = 64;  // RFC 5321 local part (before '@')
 
     // Local part: dot-separated chunks, so no leading, trailing or consecutive dots.
     // Domain: one or more labels, each alphanumeric with optional interior hyphens
@@ -26,10 +27,19 @@ public final class Validators {
         return s == null || s.isBlank();
     }
 
+    /**
+     * Validates an email address.
+     * Intentionally stricter than the full RFC: quoted local parts and
+     * IP-literal domains are rejected.
+     */
     public static boolean isEmail(String s) {
-        return s != null
-                && s.length() <= MAX_EMAIL_LENGTH
-                && EMAIL.matcher(s).matches();
+        if (s == null || s.length() > MAX_EMAIL_LENGTH) return false;
+
+        int at = s.lastIndexOf('@');
+        // 'at' is the length of the local part: reject missing '@', empty or too-long local part
+        if (at < 1 || at > MAX_LOCAL_PART_LENGTH) return false;
+
+        return EMAIL.matcher(s).matches();
     }
 
     /**
