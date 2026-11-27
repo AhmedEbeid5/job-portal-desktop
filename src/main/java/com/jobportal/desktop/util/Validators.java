@@ -11,7 +11,7 @@ public final class Validators {
     public static boolean isEmail(String s) { return s != null && EMAIL.matcher(s).matches(); }
 
     public static boolean isUrl(String s) {
-        try { new URI(s).toURL(); return s.startsWith("http"); }
+        try { URI uri = new URI(s); uri.toURL(); return uri.getHost() != null && ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme())); }
         catch (Exception e) { return false; }
     }
 
