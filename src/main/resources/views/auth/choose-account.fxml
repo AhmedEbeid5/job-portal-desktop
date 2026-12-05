@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<HBox alignment="CENTER" spacing="56" styleClass="choose-screen"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobportal.desktop.auth.controller.AuthController">
+
+    <padding><Insets left="48" right="48" top="24" bottom="24"/></padding>
+
+    <!-- Left -->
+    <VBox alignment="CENTER_LEFT" spacing="16" minWidth="440" HBox.hgrow="ALWAYS" styleClass="onboarding-card-bg">
+        <Label text="YOUR NEXT CHAPTER, CONNECTED" styleClass="eyebrow"/>
+        <Label text="A better way&#10;to move forward." styleClass="hero-title"/>
+        <Label text="Discover opportunities worth exploring, or find the people who will help your team grow." wrapText="true" styleClass="muted-small"/>
+
+    </VBox>
+
+    <Region HBox.hgrow="ALWAYS"/>
+    <!-- Right -->
+    <VBox alignment="CENTER_LEFT" spacing="12" maxWidth="600" HBox.hgrow="ALWAYS">
+        <Label text="Choose your account" styleClass="section-title"/>
+        <Label text="How would you like to use Jobify?" styleClass="muted"/>
+
+        <HBox spacing="16">
+            <padding><Insets top="12"/></padding>
+
+            <VBox spacing="12" prefWidth="280" styleClass="card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="icon-box" maxWidth="-Infinity">
+                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                        <Image url="@../../icons/search_icon.png"/>
+                    </ImageView>
+                </StackPane>
+                <Label text="Job seeker" styleClass="preview-title"/>
+                <Label text="Discover jobs, save your favorites and apply for your next opportunity." wrapText="true" styleClass="muted"/>
+                <Button text="Find my next role  →" maxWidth="Infinity" styleClass="btn-primary" onAction="#onJobSeeker"/>
+            </VBox>
+
+            <VBox spacing="12" prefWidth="280" styleClass="card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="icon-box" maxWidth="-Infinity">
+                    <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                        <Image url="@../../icons/briefcase_icon.png"/>
+                    </ImageView>
+                </StackPane>
+                <Label text="Company or employer" styleClass="preview-title"/>
+                <Label text="Post jobs, connect with candidates and find the right people for your team." wrapText="true" styleClass="muted"/>
+                <Button text="Build my team  →" maxWidth="Infinity" styleClass="btn-primary" />
+<!--                onAction="#onEmployer"-->
+            </VBox>
+        </HBox>
+
+        <Label text="A tailored experience, whichever path you choose." styleClass="preview-small"/>
+    </VBox>
+</HBox>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox styleClass="onboarding"
+      xmlns="http://javafx.com/javafx/17.0.12" >
+
+    <HBox alignment="CENTER" spacing="48" styleClass="onboarding-body" VBox.vgrow="ALWAYS">
+
+        <VBox alignment="CENTER_LEFT" minWidth="520" maxWidth="520" spacing="16">
+            <Label text="ONE PLATFORM. MORE POSSIBILITIES." styleClass="eyebrow" />
+            <Label text="Find your fit.&#10;Build your future." styleClass="hero-title" />
+            <Label id="bodyLabel" text="Whether you’re building your career or building a team, your next move starts with a simple choice. Create an account designed around what you need today."
+                   maxWidth="520" wrapText="true" styleClass="muted" />
+            <Label text="Job seekers can add a short profile for a more personal introduction—or skip it and get started right away."
+                   maxWidth="520" wrapText="true" styleClass="muted-small" />
+            <HBox spacing="8">
+                <Label text="For job seekers" styleClass="chip" />
+                <Label text="For employers" styleClass="chip" />
+            </HBox>
+        </VBox>
+
+        <StackPane maxHeight="340" maxWidth="Infinity" prefHeight="340"
+                   styleClass="onboarding-card-dark" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER_LEFT" spacing="24" style="-fx-padding: 32;">
+                <Label text="A new role.&#10;A stronger team.&#10;A fresh start." styleClass="dark-title" />
+                <Region minHeight="1" maxHeight="1" styleClass="dark-divider" />
+                <Label text="For job seekers   •   For employers" styleClass="dark-small" />
+            </VBox>
+        </StackPane>
+    </HBox>
+</VBox>
