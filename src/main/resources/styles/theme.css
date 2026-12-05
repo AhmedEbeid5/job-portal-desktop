@@ -1,0 +1,17 @@
+.root {
+    -fx-primary: #2563eb;
+    -fx-primary-dark: #1d4ed8;
+    -fx-navy: #0f1f4d;
+    -fx-bg: #f6f8fc;
+    -fx-surface: #ffffff;
+    -fx-border: #e2e8f0;
+    -fx-text: #0f172a;
+    -fx-text-muted: #64748b;
+    -fx-success: #16a34a;
+    -fx-danger: #dc2626;
+    -fx-warning: #d97706;
+
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 14px;
+    -fx-background-color: -fx-bg;
+}

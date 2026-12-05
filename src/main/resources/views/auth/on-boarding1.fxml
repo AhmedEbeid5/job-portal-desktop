@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<HBox alignment="CENTER" spacing="48" styleClass="onboarding-body" VBox.vgrow="ALWAYS">
+
+    <!-- Left: text -->
+    <VBox alignment="CENTER_LEFT" minWidth="520" maxWidth="520" spacing="16">
+        <Label text="FIND YOUR NEXT ROLE" styleClass="eyebrow" />
+        <Label text="Your next chapter.&#10;Made possible." styleClass="hero-title" />
+        <Label text="Finding the right job should feel like moving forward, not starting from scratch. Explore opportunities that match your skills, interests and ambitions—all in one place."
+               maxWidth="520" wrapText="true" styleClass="muted" />
+        <Label text="Save the roles that stand out, discover new possibilities and take your next step with confidence."
+               maxWidth="520" wrapText="true" styleClass="muted-small" />
+        <HBox spacing="8">
+            <Label text="Discover relevant roles" styleClass="chip" />
+            <Label text="Keep your favorites together" styleClass="chip" />
+        </HBox>
+    </VBox>
+
+    <!-- Right: preview card -->
+    <StackPane maxHeight="340" maxWidth="Infinity" prefHeight="340"
+               styleClass="onboarding-card-bg" HBox.hgrow="ALWAYS">
+        <VBox alignment="CENTER_LEFT" spacing="16" style="-fx-padding: 32;">
+
+            <!-- Fake search box -->
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="preview-box" style="-fx-padding: 14 16;">
+                <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                    <Image url="@../../icons/search_icon.png" />
+                </ImageView>
+                <Label text="Your next opportunity" styleClass="preview-small" />
+            </HBox>
+
+            <!-- Job card -->
+            <VBox spacing="10" styleClass="preview-box" style="-fx-padding: 16;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Northstar" styleClass="preview-small" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="NEW" styleClass="preview-new" />
+                    <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                        <Image url="@../../icons/save_icon.png" />
+                    </ImageView>
+                </HBox>
+                <Label text="Product designer" styleClass="preview-title" />
+                <Label text="Remote  ·  Full-time  ·  Mid-level" styleClass="preview-small" />
+                <HBox alignment="CENTER_LEFT" spacing="6">
+                    <Label text="\$95k–$125k" styleClass="preview-title" />
+                    <Label text="/ year" styleClass="preview-small" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="2h ago" styleClass="preview-small" />
+                </HBox>
+            </VBox>
+
+            <Label text="Opportunities built around your next move." styleClass="preview-small" />
+        </VBox>
+    </StackPane>
+
+</HBox >
+

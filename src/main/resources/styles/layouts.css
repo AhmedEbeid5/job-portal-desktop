@@ -1,0 +1,13 @@
+.onboarding        { -fx-background-color: -fx-surface; }
+.onboarding-top    {
+    -fx-padding: 20 48;
+    -fx-background-color: white;
+}
+.onboarding-body   { -fx-padding: 0 48; }
+.onboarding-bottom { -fx-padding: 24 48; }
+
+.onboarding-card-bg {
+    -fx-background-color: #eef3ff;
+    -fx-background-radius: 20;
+    -fx-padding: 40;
+}
