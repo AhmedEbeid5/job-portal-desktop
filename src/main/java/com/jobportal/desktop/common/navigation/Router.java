@@ -82,7 +82,7 @@ public final class Router {
         if (isOnboarding(screen)) {
             Button skip = new Button("Skip");
             skip.getStyleClass().add("skip");
-            skip.setOnAction(e -> goTo(Screens.CHOOSE_ACCOUNT));
+            skip.setOnAction(e -> goTo(Screens.SIGN_IN));
             return skip;
         }
         if (screen.equals(Screens.CHOOSE_ACCOUNT)) {
@@ -94,7 +94,21 @@ public final class Router {
 
             Button signIn = new Button("Sign in");
             signIn.getStyleClass().add("signin-link");
-            signIn.setOnAction(e -> System.out.println("Sign in"));
+            signIn.setOnAction(e -> Router.goTo(Screens.SIGN_IN));
+
+            box.getChildren().addAll(question, signIn);
+            return box;
+        }
+        if(screen.equals(Screens.SIGN_IN) || screen.equals(Screens.SEEKER_SIGN_UP_STEP2)){
+            HBox box = new HBox(4);
+            box.setAlignment(Pos.CENTER);
+
+            Label question = new Label("New?");
+            question.getStyleClass().add("signin-text");
+
+            Button signIn = new Button("Sign up");
+            signIn.getStyleClass().add("signin-link");
+            signIn.setOnAction(e -> Router.goTo(Screens.CHOOSE_ACCOUNT));
 
             box.getChildren().addAll(question, signIn);
             return box;

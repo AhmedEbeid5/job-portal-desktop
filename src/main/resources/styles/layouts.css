@@ -1,7 +1,7 @@
 .onboarding        { -fx-background-color: -fx-surface; }
 .onboarding-top    {
     -fx-padding: 20 48;
-    -fx-background-color: white;
+    -fx-background-color: -fx-surface;
 }
 .onboarding-body   { -fx-padding: 0 48; }
 .onboarding-bottom { -fx-padding: 24 48; }

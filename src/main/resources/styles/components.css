@@ -1,9 +1,19 @@
+/* ============================================================
+   Components: buttons, inputs, cards, typography
+   Font families (Inter ships Medium/SemiBold as separate families):
+     regular  -> "Inter 24pt"
+     medium   -> "Inter 24pt Medium"
+     semibold -> "Inter 24pt SemiBold"
+   ============================================================ */
+
+/* ---------- Buttons ---------- */
 .btn-primary {
     -fx-background-color: -fx-primary;
     -fx-text-fill: white;
     -fx-background-radius: 8;
     -fx-padding: 10 20;
     -fx-cursor: hand;
+    -fx-font-family: "Inter 24pt Medium";
 }
 
 .btn-primary:hover {
@@ -14,6 +24,7 @@
     -fx-opacity: 0.5;
 }
 
+/* ---------- Cards ---------- */
 .card {
     -fx-background-color: -fx-surface;
     -fx-background-radius: 12;
@@ -22,24 +33,33 @@
     -fx-padding: 20;
 }
 
-.dialog-overlay {
-    -fx-background-color: rgba(15, 23, 42, 0.45);
+/* ---------- Typography ---------- */
+.muted,
+.muted-small,
+.signin-text,
+.preview-small {
+    -fx-text-fill: -fx-text-muted;
 }
 
 .eyebrow {
     -fx-text-fill: -fx-danger;
     -fx-font-size: 12px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt Medium";
 }
 
 .hero-title {
     -fx-font-size: 30px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: -fx-text;
 }
 
-.muted {
-    -fx-text-fill: -fx-text-muted;
+.muted-small {
+    -fx-font-size: 13px;
+    -fx-line-spacing: 5px;
+}
+
+.signin-text {
+    -fx-font-size: 14px;
 }
 
 #bodyLabel {
@@ -47,38 +67,15 @@
     -fx-line-spacing: 6px;
 }
 
-.muted-small {
-    -fx-text-fill: -fx-text-muted;
-    -fx-font-size: 13px;
-    -fx-line-spacing: 5px;
-}
-
 .skip {
     -fx-text-fill: -fx-text-muted;
     -fx-background-color: white;
     -fx-border-color: white;
     -fx-cursor: hand;
+    -fx-font-family: "Inter 24pt Medium";
 }
 
-
-.link-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: -fx-primary;
-}
-
-.btn-primary {
-    -fx-background-color: -fx-primary;
-    -fx-text-fill: white;
-    -fx-background-radius: 8;
-    -fx-padding: 10 20;
-    -fx-cursor: hand;
-}
-
-.btn-primary:hover {
-    -fx-background-color: -fx-primary-dark;
-}
-
-/* light blue chips */
+/* ---------- Chips & previews ---------- */
 .chip {
     -fx-background-color: #eff4ff;
     -fx-text-fill: -fx-primary;
@@ -87,7 +84,6 @@
     -fx-background-radius: 6;
 }
 
-/* white boxes */
 .preview-box {
     -fx-background-color: -fx-surface;
     -fx-background-radius: 12;
@@ -97,28 +93,35 @@
 
 .preview-small {
     -fx-font-size: 12px;
-    -fx-text-fill: -fx-text-muted;
 }
 
 .preview-title {
     -fx-font-size: 18px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: -fx-text;
 }
 
 .preview-new {
     -fx-font-size: 11px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: -fx-danger;
 }
 
-.preview-icon {
-    -fx-fill: transparent;
-    -fx-stroke: -fx-text-muted;
-    -fx-stroke-width: 1.5;
+.preview-heading {
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-text-fill: -fx-primary;
 }
 
+.preview-button {
+    -fx-background-color: -fx-primary;
+    -fx-text-fill: white;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
 
+/* ---------- Onboarding dots & dark card ---------- */
 .dot {
     -fx-background-color: #cbd5e1;
     -fx-background-radius: 3;
@@ -134,20 +137,6 @@
     -fx-max-width: 22;
 }
 
-.preview-heading {
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -fx-primary;
-}
-
-.preview-button {
-    -fx-background-color: -fx-primary;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 8;
-    -fx-padding: 10;
-}
-
 .onboarding-card-dark {
     -fx-background-color: #112a60;
     -fx-background-radius: 20;
@@ -155,7 +144,7 @@
 
 .dark-title {
     -fx-font-size: 36px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: white;
 }
 
@@ -168,14 +157,14 @@
     -fx-text-fill: #dbe4ff;
 }
 
-
+/* ---------- Account choice / sections ---------- */
 .choose-screen {
     -fx-background-color: white;
 }
 
 .section-title {
     -fx-font-size: 28px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: -fx-text;
 }
 
@@ -185,15 +174,10 @@
     -fx-padding: 11;
 }
 
-
-.signin-text {
-    -fx-font-size: 14px;
-    -fx-text-fill: -fx-text-muted;
-}
-
+/* ---------- Auth links & labels ---------- */
 .signin-link {
     -fx-font-size: 14px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt Medium";
     -fx-text-fill: -fx-primary;
     -fx-background-color: transparent;
     -fx-padding: 0;
@@ -202,12 +186,12 @@
 
 .field-label {
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt Medium";
     -fx-text-fill: -fx-text;
     -fx-padding: 6 0 0 0;
 }
 
-
+/* ---------- Inputs ---------- */
 .input {
     -fx-background-color: #f6f8fc;
     -fx-background-radius: 8;
@@ -217,19 +201,62 @@
     -fx-prompt-text-fill: -fx-text-muted;
 }
 
-
 .input:focused {
     -fx-border-color: -fx-primary;
 }
-
 
 .eye-button {
     -fx-background-color: transparent;
     -fx-cursor: hand;
 }
 
-
 .error-text {
     -fx-font-size: 12px;
     -fx-text-fill: -fx-danger;
+}
+
+.input-icon {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 11 40 11 38;
+    -fx-prompt-text-fill: -fx-text-muted;
+}
+
+.input-icon:focused {
+    -fx-border-color: -fx-primary;
+}
+
+.input-combo {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 4 4;
+}
+
+.input-combo .list-cell {
+    -fx-text-fill: -fx-text;
+    -fx-background-color: transparent;
+}
+
+.input-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.input-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.input-area .content {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+}
+
+.input-area:focused .content {
+    -fx-border-color: -fx-primary;
 }

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<GridPane xmlns:fx="http://javafx.com/fxml" styleClass="choose-screen"
+          fx:controller="com.jobportal.desktop.auth.controller.AuthController">
+    <padding>
+        <Insets left="40" right="40" top="24" bottom="24"/>
+    </padding>
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="45"/>
+        <ColumnConstraints percentWidth="10"/>
+        <ColumnConstraints percentWidth="45"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS" valignment="CENTER"/>
+    </rowConstraints>
+
+    <!-- Left -->
+    <VBox alignment="CENTER_LEFT" spacing="16" minWidth="440" HBox.hgrow="ALWAYS" styleClass="onboarding-card-bg">
+        <Label text="A better way&#10;to move forward." styleClass="hero-title"/>
+        <Label text="Discover opportunities worth exploring, or find the people who will help your team grow." wrapText="true" styleClass="muted-small"/>
+    </VBox>
+
+    <!-- Right: form -->
+    <VBox GridPane.columnIndex="2" spacing="6" maxHeight="-Infinity">
+        <Button text="← Back to account details" styleClass="signin-link" onAction="#onBackToDetails" />
+<!--       -->
+        <Label text="OPTIONAL · STEP 2 OF 2" styleClass="eyebrow"/>
+        <Label text="Make it personal." styleClass="section-title"/>
+        <Label text="Add a little context for employers. You can skip this step and complete your profile later."
+               wrapText="true" styleClass="muted-small"/>
+
+        <HBox spacing="12">
+            <padding><Insets top="8"/></padding>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Job title" styleClass="field-label"/>
+                <TextField fx:id="jobTitleField" promptText="e.g. Product designer" styleClass="input"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Location" styleClass="field-label"/>
+                <TextField fx:id="locationField" promptText="City or remote" styleClass="input"/>
+            </VBox>
+        </HBox>
+
+        <Label text="Experience level" styleClass="field-label"/>
+        <ComboBox fx:id="experienceBox" promptText="Select your experience level" maxWidth="Infinity" styleClass="input-combo"/>
+
+        <Label text="Bio" styleClass="field-label"/>
+        <TextArea fx:id="bioArea" promptText="Tell employers about your strengths, interests and the kind of work you're looking for."
+                  wrapText="true" prefRowCount="4" styleClass="input-area"/>
+
+        <Button text="Save and continue  →" maxWidth="Infinity" styleClass="btn-primary" >
+<!--            onAction="#onSaveProfile"-->
+            <VBox.margin><Insets top="12"/></VBox.margin>
+        </Button>
+        <Button text="Skip for now" maxWidth="Infinity" styleClass="signin-link" />
+<!--        onAction="#onSkipProfile"-->
+    </VBox>
+
+
+</GridPane>

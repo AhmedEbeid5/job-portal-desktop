@@ -24,18 +24,13 @@ public final class ThemeConfig {
 
     public static void loadFonts() {
         String[] files = {
-                "Poppins-Regular.ttf",
-                "Poppins-Medium.ttf",
-                "Poppins-SemiBold.ttf",
-                "Poppins-Bold.ttf",
-                "Inter-Bold.ttf",
-                "Inter-Medium.ttf",
                 "Inter-Regular.ttf",
-                "Inter-SemiBold.ttf"
+                "Inter-Medium.ttf",
+                "Inter-SemiBold.ttf",
+                "Inter-Bold.ttf"
         };
         for (String f : files) {
-            Font font = Font.loadFont(ThemeConfig.class.getResourceAsStream("/fonts/" + f), 14);
-            System.out.println(f + " -> " + (font == null ? "FAILED" : font.getFamily()));
+            Font.loadFont(ThemeConfig.class.getResourceAsStream("/fonts/" + f), 14);
         }
     }
 
