@@ -16,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 import javafx.util.Duration;
 
 import java.util.HashMap;
@@ -38,7 +39,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.ON_BOARDING);
+        goTo(Screens.FIND_USER);
     }
 
     // Screen with navbar
@@ -74,6 +75,10 @@ public final class Router {
         Map<String, String> tabs = new HashMap<>();
         if (isOnboarding(screen)) {
             tabs.put("Browse Jobs", Screens.BROWSE_JOBS);
+        }else if(screen.equals(Screens.FIND_USER)){
+            tabs.put("Companies", Screens.SIGN_IN);
+            tabs.put("Users", Screens.FIND_USER);
+            tabs.put("Contact Messages", Screens.SIGN_IN);
         }
         return tabs;
     }
@@ -113,6 +118,16 @@ public final class Router {
             box.getChildren().addAll(question, signIn);
             return box;
         }
+        if(screen.equals(Screens.FIND_USER)){
+            Label admin = new Label("Admin");
+            admin.getStyleClass().add("badge-admin");
+            return admin;
+        }
         return null;
+    }
+
+    // import javafx.stage.Window;
+    public static Window getWindow() {
+        return scene.getWindow();
     }
 }

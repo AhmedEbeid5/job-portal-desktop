@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="16" styleClass="page"
+      fx:controller="com.jobportal.desktop.user.controller.FindUserController">
+    <padding><Insets top="24" right="40" bottom="24" left="40"/></padding>
+
+    <Label fx:id="pageTitle" text="Find a user" styleClass="page-title"/>
+    <Label fx:id="pageSubtitle" text="Search by email to manage a user's role and company assignment."
+           styleClass="muted-small" style="-fx-font-size: 13px;"/>
+
+    <!-- Search card -->
+    <VBox spacing="12" styleClass="card">
+        <Label fx:id="searchHeading" text="Find a user" styleClass="preview-title" style="-fx-font-size: 16px;"/>
+        <Label fx:id="searchHint" text="Search by email to review a profile, promote a job seeker or assign an existing employer to a company."
+               styleClass="preview-small"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by email" styleClass="input" HBox.hgrow="ALWAYS"/>
+            <Button text="Search email" styleClass="btn-primary" onAction="#onSearch"/>
+        </HBox>
+        <HBox fx:id="chipsBox" spacing="12"/>
+    </VBox>
+
+    <!-- Directory card -->
+    <VBox fx:id="directoryCard" spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="User directory" styleClass="preview-title" style="-fx-font-size: 16px;"/>
+        <GridPane fx:id="headerGrid" styleClass="table-header">
+            <Label text="Name" styleClass="table-head-label" GridPane.columnIndex="0"/>
+            <Label text="Email address" styleClass="table-head-label" GridPane.columnIndex="1"/>
+            <Label text="Role" styleClass="table-head-label" GridPane.columnIndex="2"/>
+            <Label text="Action" styleClass="table-head-label" GridPane.columnIndex="3"/>
+        </GridPane>
+        <ListView fx:id="userList" styleClass="user-list" fixedCellSize="64" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <!-- Detail card -->
+    <VBox fx:id="detailCard" spacing="12" styleClass="card" visible="false" managed="false">
+        <HBox alignment="TOP_LEFT">
+            <VBox spacing="4">
+                <Label fx:id="detailName" styleClass="detail-name"/>
+                <Label fx:id="detailEmail" styleClass="preview-small"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roleBadge" styleClass="badge-role"/>
+        </HBox>
+
+        <VBox fx:id="employerBanner" spacing="4" styleClass="banner">
+            <Label text="Employer access enabled" styleClass="cell-name"/>
+            <Label text="Assignment saved by an administrator." styleClass="preview-small"/>
+        </VBox>
+
+        <GridPane styleClass="detail-info" hgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="34"/>
+            </columnConstraints>
+            <VBox spacing="4" GridPane.columnIndex="0">
+                <Label text="Account status" styleClass="table-head-label"/>
+                <Label text="Active" styleClass="info-value"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1">
+                <Label text="Company" styleClass="table-head-label"/>
+                <Label fx:id="companyValue" styleClass="info-value"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2">
+                <Label text="Role eligibility" styleClass="table-head-label"/>
+                <Label fx:id="eligibilityValue" styleClass="info-value"/>
+            </VBox>
+        </GridPane>
+
+        <Label text="Role and company access" styleClass="preview-title" style="-fx-font-size: 15px;"/>
+        <Label fx:id="accessText" wrapText="true" styleClass="preview-small"/>
+
+        <HBox spacing="12">
+            <Button fx:id="promoteButton" text="Promote to employer" styleClass="btn-primary" onAction="#onPromote"/>
+<!--            -->
+            <Button fx:id="assignButton" text="Assign company" styleClass="btn-primary" />
+<!--            onAction="#onAssign"-->
+            <Button fx:id="lockedButton" text="Role changes unavailable" styleClass="btn-muted" disable="true"/>
+        </HBox>
+        <HBox>
+            <Button text="Back to users" styleClass="btn-outline" onAction="#onBack"/>
+        </HBox>
+    </VBox>
+</VBox>

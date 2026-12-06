@@ -12,4 +12,6 @@ public final class Screens {
     public static final String SEEKER_SIGN_UP = "/views/auth/seeker-sign-up.fxml";
     public static final String SEEKER_SIGN_UP_STEP2 = "/views/auth/filling-details.fxml";
 
+    public static final String FIND_USER = "/views/admin/find-user.fxml";
+
 }
