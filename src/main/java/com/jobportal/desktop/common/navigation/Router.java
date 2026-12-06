@@ -38,7 +38,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.ON_BOARDING);
+        goTo(Screens.ADMIN_MESSAGES);
     }
 
     // Screen with navbar
@@ -75,6 +75,22 @@ public final class Router {
         if (isOnboarding(screen)) {
             tabs.put("Browse Jobs", Screens.BROWSE_JOBS);
         }
+
+        else if (screen.equals(Screens.ADMIN_COMPANIES)||
+                screen.equals(Screens.ADMIN_COMPANY_INFO) ||
+                screen.equals(Screens.ADMIN_CREATE_COMPANY) ||
+                screen.equals(Screens.ADMIN_EDIT_COMPANY) ||
+                screen.equals(Screens.ADMIN_MESSAGES_INBOX) ||
+                screen.equals(Screens.ADMIN_MESSAGES)
+                )
+        {
+            tabs.put("Companies", Screens.ADMIN_COMPANIES);
+            tabs.put("Users", Screens.ADMIN_USERS);
+            tabs.put("Contact messages", Screens.ADMIN_MESSAGES_INBOX);
+            //   tabs.getStyleClass().add();
+
+        }
+
         return tabs;
     }
 
@@ -97,6 +113,25 @@ public final class Router {
             signIn.setOnAction(e -> System.out.println("Sign in"));
 
             box.getChildren().addAll(question, signIn);
+            return box;
+        }
+
+        if (screen.equals(Screens.ADMIN_COMPANIES) ||
+                screen.equals(Screens.ADMIN_COMPANY_INFO)||
+                screen.equals(Screens.ADMIN_CREATE_COMPANY)||
+                screen.equals(Screens.ADMIN_EDIT_COMPANY) ||
+                screen.equals(Screens.ADMIN_MESSAGES_INBOX) ||
+                screen.equals(Screens.ADMIN_MESSAGES)
+           )
+        {
+            HBox box = new HBox(4);
+            box.setAlignment(Pos.CENTER);
+
+            Label AdminBox = new Label("Admin");
+            AdminBox.getStyleClass().add("chip");  // style in components.css for admin at top left of page
+
+
+            box.getChildren().addAll(AdminBox);
             return box;
         }
         return null;

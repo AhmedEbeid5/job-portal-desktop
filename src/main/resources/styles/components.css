@@ -82,7 +82,7 @@
 .chip {
     -fx-background-color: #eff4ff;
     -fx-text-fill: -fx-primary;
-    -fx-font-size: 10px;
+    -fx-font-size: 15px;
     -fx-padding: 8 12;
     -fx-background-radius: 6;
 }

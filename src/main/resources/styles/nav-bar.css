@@ -22,6 +22,7 @@
 }
 
 .nav-tab-active {
+    -fx-background-color: transparent;
     -fx-text-fill: -fx-primary;
     -fx-font-weight: bold;
 }

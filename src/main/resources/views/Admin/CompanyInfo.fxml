@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="root"
+      spacing="18">
+
+
+
+    <padding>
+        <Insets top="28" right="32" bottom="28" left="32"/>
+    </padding>
+
+    <!-- Page header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="4">
+            <Label text="Northstar" styleClass="section-title"/>
+            <Label text="Company details, employer assignments and job listings."
+                   styleClass="muted"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Edit company"
+                style="-fx-background-color:white; -fx-border-color:#e2e8f0;
+                       -fx-border-radius:8; -fx-background-radius:8;
+                       -fx-text-fill:-fx-primary; -fx-font-weight:bold;
+                       -fx-padding:8 16; -fx-cursor:hand;"/>
+
+        <Button text="Delete"
+                style="-fx-background-color:white; -fx-border-color:#fecaca;
+                       -fx-border-radius:8; -fx-background-radius:8;
+                       -fx-text-fill:-fx-danger; -fx-font-weight:bold;
+                       -fx-padding:8 16; -fx-cursor:hand;"/>
+    </HBox>
+
+    <!-- Company overview -->
+    <VBox styleClass="card" spacing="14">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Northstar" styleClass="preview-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Active jobs 1" styleClass="chip"/>
+        </HBox>
+
+        <Label text="Software / Technology · London, UK · Remote"
+               styleClass="muted"/>
+
+        <Label text="Northstar builds thoughtful software that helps growing teams work better together. Our distributed team creates reliable tools for planning, collaboration and everyday progress."
+               wrapText="true"/>
+
+        <GridPane hgap="40">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Company size" styleClass="muted-small"/>
+                <Label text="51-200"
+                       style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Founded" styleClass="muted-small"/>
+                <Label text="2018"
+                       style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Employees" styleClass="muted-small"/>
+                <Label text="84 employees"
+                       style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <Label text="Website" styleClass="muted-small"/>
+                <Label text="https://northstar.example"
+                       style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+        </GridPane>
+
+        <HBox alignment="CENTER_LEFT" spacing="40"
+              style="-fx-background-color:#f8fafc; -fx-background-radius:8;
+                     -fx-padding:10 14;">
+            <Label text="Logo" styleClass="muted-small" minWidth="60"/>
+            <Label text="No logo uploaded" styleClass="muted-small"/>
+        </HBox>
+    </VBox>
+
+    <!-- Company administration -->
+    <VBox styleClass="card" spacing="12">
+        <Label text="Company administration" styleClass="preview-title"/>
+
+        <Label text="Company profile changes appear in the directory immediately. Deleting a company also permanently deletes all associated jobs."
+               wrapText="true"
+               styleClass="muted"/>
+
+        <Button text="Back to companies"
+                style="-fx-background-color:white; -fx-border-color:#e2e8f0;
+                       -fx-border-radius:8; -fx-background-radius:8;
+                       -fx-text-fill:-fx-primary; -fx-font-weight:bold;
+                       -fx-padding:8 14; -fx-cursor:hand;"/>
+    </VBox>
+</VBox>

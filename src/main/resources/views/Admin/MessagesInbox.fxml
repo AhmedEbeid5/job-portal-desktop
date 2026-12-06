@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="18">
+
+    <padding>
+        <Insets bottom="28" left="32" right="32" top="28" />
+    </padding>
+
+    <!-- Page header -->
+    <VBox spacing="4">
+        <Label styleClass="section-title" text="Contact messages" />
+        <Label styleClass="muted" text="Pending messages that need a response." />
+    </VBox>
+
+    <!-- Pending messages card -->
+    <VBox styleClass="card" spacing="14">
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="preview-title" text="Pending messages" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="muted-small" text="Pending-only inbox" />
+        </HBox>
+
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="22" />
+                <ColumnConstraints percentWidth="18" />
+                <ColumnConstraints percentWidth="26" />
+                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="18" />
+            </columnConstraints>
+
+            <!-- Header background -->
+            <Region style="-fx-background-color:#f8fafc; -fx-background-radius:8;" GridPane.columnIndex="0" GridPane.columnSpan="5" GridPane.rowIndex="0" />
+
+            <!-- Header row -->
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Sender" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Subject" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Message" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Date" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+            <!-- Row 1 -->
+            <VBox spacing="2" style="-fx-padding:16 14;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" text="Sarah Mitchell" />
+                <Label styleClass="muted-small" text="sarah.mitchell@northstar.example" />
+            </VBox>
+            <Label style="-fx-padding:16 14;" text="Question about my application" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label style="-fx-padding:16 14;" text="Hi, I'm reaching out about the Frontend Developer role at Northstar and would like to discuss the next steps." GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Label style="-fx-padding:16 14;" text="12m ago" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+            <HBox alignment="CENTER_RIGHT" style="-fx-padding:10 14;" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                <Button style="-fx-background-color:white; -fx-border-color:#e2e8f0; -fx-border-radius:8; -fx-background-radius:8; -fx-text-fill:-fx-primary; -fx-font-weight:bold; -fx-padding:8 14; -fx-cursor:hand;" text="View message" />
+            </HBox>
+
+            <!-- Separator -->
+            <Region maxHeight="1" minHeight="1" style="-fx-background-color:#e2e8f0;" GridPane.columnIndex="0" GridPane.columnSpan="5" GridPane.rowIndex="2" />
+
+            <!-- Row 2 -->
+            <VBox spacing="2" style="-fx-padding:16 14;" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" text="James Carter" />
+                <Label styleClass="muted-small" text="james.carter@orbitlabs.example" />
+            </VBox>
+            <Label style="-fx-padding:16 14;" text="Partnership opportunity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label style="-fx-padding:16 14;" text="Hello, we'd like to explore a collaboration for a backend service and would love to schedule a call." GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <Label style="-fx-padding:16 14;" text="48m ago" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+            <HBox alignment="CENTER_RIGHT" style="-fx-padding:10 14;" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                <Button style="-fx-background-color:white; -fx-border-color:#e2e8f0; -fx-border-radius:8; -fx-background-radius:8; -fx-text-fill:-fx-primary; -fx-font-weight:bold; -fx-padding:8 14; -fx-cursor:hand;" text="View message" />
+            </HBox>
+
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+    </VBox>
+
+    <!-- Caption -->
+    <Label styleClass="muted-small" text="Pending messages refresh automatically. Responded messages move to the thread." />
+</VBox>

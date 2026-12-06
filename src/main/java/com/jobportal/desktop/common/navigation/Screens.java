@@ -11,4 +11,15 @@ public final class Screens {
     public static final String CHOOSE_ACCOUNT = "/views/auth/choose-account.fxml";
     public static final String SEEKER_SIGN_UP = "/views/auth/seeker-sign-up.fxml";
 
+    // Admins screens
+
+    public static final String ADMIN_COMPANIES = "/views/Admin/CompaniesDirectory.fxml";
+    public static final String ADMIN_COMPANY_INFO = "/views/Admin/CompanyInfo.fxml";
+    public static final String ADMIN_CREATE_COMPANY = "/views/Admin/CreateCompany.fxml";
+    public static final String ADMIN_EDIT_COMPANY = "/views/Admin/EditCompany.fxml";
+    public static final String ADMIN_MESSAGES_INBOX = "/views/Admin/MessagesInbox.fxml";
+    public static final String ADMIN_USERS    = "/views/Admin/Users.fxml";
+    public static final String ADMIN_MESSAGES = "/views/Admin/ContactMessages.fxml";
+
+
 }

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding>
+        <Insets bottom="28" left="32" right="32" top="28" />
+    </padding>
+
+    <!-- Page header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4">
+            <Label styleClass="section-title" text="Companies" />
+            <Label styleClass="muted" text="Manage the complete company directory, including companies with no active jobs." />
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <Button fx:id="CreatecompanyBtn" styleClass="btn-primary" text="Create company" />
+    </HBox>
+
+    <!-- Company directory card -->
+    <VBox spacing="14" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="preview-title" text="Company directory" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="muted-small" text="All registered companies" />
+        </HBox>
+
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30" />
+                <ColumnConstraints percentWidth="22" />
+                <ColumnConstraints percentWidth="14" />
+                <ColumnConstraints percentWidth="14" />
+                <ColumnConstraints percentWidth="20" />
+            </columnConstraints>
+
+            <!-- Header background -->
+            <Region style="-fx-background-color:#f8fafc; -fx-background-radius:8;" GridPane.columnIndex="0" GridPane.columnSpan="5" GridPane.rowIndex="0" />
+
+            <!-- Header row -->
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Company" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Industry" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Team size" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Active jobs" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+            <!-- Row 1 -->
+            <VBox spacing="2" style="-fx-padding:16 14;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" text="Northstar" />
+                <Label styleClass="muted-small" text="London, UK · Remote" />
+            </VBox>
+
+            <Label style="-fx-padding:16 14;" text="Software / Technology" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label style="-fx-padding:16 14;" text="51–200" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Label style="-fx-padding:16 14;" text="1" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+            <HBox alignment="CENTER_RIGHT" style="-fx-padding:10 14;" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                <Button fx:id="ViewcompanyBtn" style="-fx-background-color:white; -fx-border-color:#e2e8f0;                                -fx-border-radius:8; -fx-background-radius:8;                                -fx-text-fill:-fx-primary; -fx-font-weight:bold;                                -fx-padding:8 14; -fx-cursor:hand;" text="View company" />
+            </HBox>
+
+            <!-- Separator -->
+            <Region maxHeight="1" minHeight="1" style="-fx-background-color:#e2e8f0;" GridPane.columnIndex="0" GridPane.columnSpan="5" GridPane.rowIndex="2" />
+
+            <!-- Row 2 -->
+            <VBox spacing="2" style="-fx-padding:16 14;" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" text="Orbit Labs" />
+                <Label styleClass="muted-small" text="Cambridge, UK" />
+            </VBox>
+
+            <Label style="-fx-padding:16 14;" text="Research / Technology" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label style="-fx-padding:16 14;" text="11–50" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <Label style="-fx-padding:16 14;" text="0 active jobs" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+            <HBox alignment="CENTER_RIGHT" style="-fx-padding:16 14;" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                <Label styleClass="muted-small" text="No active jobs" />
+            </HBox>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <!-- Pagination -->
+        <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-border-color:#e2e8f0 transparent transparent transparent;                      -fx-border-width:1 0 0 0; -fx-padding:14 0 0 0;" />
+    </VBox>
+
+    <!-- Caption -->
+    <Label styleClass="muted-small" text="Changes refresh the directory immediately. Otherwise, cached results refresh every 10 minutes." />
+</VBox>
