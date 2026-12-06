@@ -260,3 +260,86 @@
 .input-area:focused .content {
     -fx-border-color: -fx-primary;
 }
+
+/*USER SEARCH*/
+
+.page         { -fx-background-color: -fx-bg; }
+.page-title   { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -fx-text; }
+
+.table-header {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12;
+}
+
+.table-head-label { -fx-font-size: 11px; -fx-text-fill: -fx-text-muted; }
+
+.user-list { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.user-list .list-cell,
+.user-list .list-cell:filled:hover,
+.user-list .list-cell:filled:selected { -fx-background-color: transparent; -fx-padding: 0; }
+.user-list .placeholder .label { -fx-text-fill: -fx-text-muted; }
+
+.cell-name { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -fx-text; }
+.cell-text { -fx-font-size: 13px; -fx-text-fill: -fx-text; }
+.role-text { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -fx-primary; }
+
+.btn-outline { -fx-background-color: white; -fx-border-color: -fx-border; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: -fx-primary; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 16; -fx-cursor: hand; }
+.btn-outline:hover { -fx-background-color: #f6f8fc; }
+
+
+
+.badge-admin {
+    -fx-background-color: #eff4ff;
+    -fx-background-radius: 8;
+    -fx-text-fill: -fx-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 28;
+}
+
+.detail-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text;
+}
+
+.detail-info {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 6;
+    -fx-padding: 12 14;
+}
+
+.info-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text;
+}
+
+.banner {
+    -fx-background-color: #eff4ff;
+    -fx-background-radius: 6;
+    -fx-padding: 12 14;
+}
+
+.badge-role {
+    -fx-background-color: #eff4ff;
+    -fx-background-radius: 6;
+    -fx-text-fill: -fx-primary;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+}
+
+.btn-muted {
+    -fx-background-color: #eef1f6;
+    -fx-background-radius: 8;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18;
+}
+
+.btn-muted:disabled {
+    -fx-opacity: 1;
+}
