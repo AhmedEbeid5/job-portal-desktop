@@ -9,7 +9,7 @@
 <GridPane xmlns:fx="http://javafx.com/fxml" styleClass="choose-screen"
           fx:controller="com.jobportal.desktop.auth.controller.AuthController">
     <padding>
-        <Insets left="40" right="40"/>
+        <Insets left="40" right="40" top="24" bottom="24"/>
     </padding>
 
     <columnConstraints>
@@ -22,11 +22,9 @@
     </rowConstraints>
 
     <!-- Left -->
-    <VBox fx:id="introBox" GridPane.columnIndex="0" spacing="16" maxHeight="-Infinity"
-          styleClass="onboarding-card-bg" style="-fx-padding: 32;">
-        <Label fx:id="introTagLabel" text="YOUR NEXT CHAPTER, CONNECTED" styleClass="eyebrow"/>
-        <Label fx:id="introTitleLabel" text="A better way&#10;to move forward." styleClass="hero-title"/>
-        <Label fx:id="introBodyLabel" text="Discover opportunities worth exploring, or find the people who will help your team grow." wrapText="true" styleClass="muted-small"/>
+    <VBox alignment="CENTER_LEFT" spacing="16" minWidth="440" HBox.hgrow="ALWAYS" styleClass="onboarding-card-bg">
+        <Label text="A better way&#10;to move forward." styleClass="hero-title"/>
+        <Label text="Discover opportunities worth exploring, or find the people who will help your team grow." wrapText="true" styleClass="muted-small"/>
     </VBox>
 
     <!-- Right: form -->

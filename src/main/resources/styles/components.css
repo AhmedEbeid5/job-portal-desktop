@@ -233,3 +233,55 @@
     -fx-font-size: 12px;
     -fx-text-fill: -fx-danger;
 }
+
+.input-icon {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 11 40 11 38;
+    -fx-prompt-text-fill: -fx-text-muted;
+}
+
+.input-icon:focused {
+    -fx-border-color: -fx-primary;
+}
+
+
+.input-combo {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 4 4;
+}
+
+
+.input-combo .list-cell {
+    -fx-text-fill: -fx-text;
+    -fx-background-color: transparent;
+}
+
+
+.input-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+
+.input-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+
+.input-area .content {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+}
+
+
+.input-area:focused .content {
+    -fx-border-color: -fx-primary;
+}

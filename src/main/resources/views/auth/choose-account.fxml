@@ -15,7 +15,6 @@
 
     <!-- Left -->
     <VBox alignment="CENTER_LEFT" spacing="16" minWidth="440" HBox.hgrow="ALWAYS" styleClass="onboarding-card-bg">
-        <Label text="YOUR NEXT CHAPTER, CONNECTED" styleClass="eyebrow"/>
         <Label text="A better way&#10;to move forward." styleClass="hero-title"/>
         <Label text="Discover opportunities worth exploring, or find the people who will help your team grow." wrapText="true" styleClass="muted-small"/>
 
@@ -49,7 +48,7 @@
                 </StackPane>
                 <Label text="Company or employer" styleClass="preview-title"/>
                 <Label text="Post jobs, connect with candidates and find the right people for your team." wrapText="true" styleClass="muted"/>
-                <Button text="Build my team  →" maxWidth="Infinity" styleClass="btn-primary" />
+                <Button text="Build my team  →" maxWidth="Infinity" styleClass="btn-primary" onAction="#onEmployer" />
 <!--                onAction="#onEmployer"-->
             </VBox>
         </HBox>
