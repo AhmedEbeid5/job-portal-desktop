@@ -29,12 +29,12 @@
 
     <!-- Right: form -->
     <VBox GridPane.columnIndex="2" spacing="6" maxHeight="-Infinity">
-        <Button text="← Back to account details" styleClass="signin-link" style="-fx-font-weight: normal;"  onAction="#onBackToDetails" />
+        <Button text="← Back to account details" styleClass="signin-link" onAction="#onBackToDetails" />
 <!--       -->
         <Label text="OPTIONAL · STEP 2 OF 2" styleClass="eyebrow"/>
         <Label text="Make it personal." styleClass="section-title"/>
         <Label text="Add a little context for employers. You can skip this step and complete your profile later."
-               wrapText="true" styleClass="muted-small" style="-fx-font-size: 13px;"/>
+               wrapText="true" styleClass="muted-small"/>
 
         <HBox spacing="12">
             <padding><Insets top="8"/></padding>

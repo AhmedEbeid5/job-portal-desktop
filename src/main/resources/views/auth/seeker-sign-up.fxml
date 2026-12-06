@@ -29,10 +29,10 @@
 
     <!-- Right: form -->
     <VBox fx:id="formBox" GridPane.columnIndex="2" alignment="CENTER_LEFT" spacing="6" maxHeight="-Infinity">
-        <Button fx:id="backButton" text="← Change account type" styleClass="signin-link" style="-fx-font-weight: normal;" onAction="#onBack"/>
+        <Button fx:id="backButton" text="← Change account type" styleClass="signin-link" onAction="#onBack"/>
         <Label fx:id="stepLabel" text="JOB SEEKER · STEP 1 OF 2" styleClass="eyebrow"/>
         <Label fx:id="formTitleLabel" text="Create your account" styleClass="section-title"/>
-        <Label fx:id="formSubtitleLabel" text="Start with the basics. You can add your job seeker profile next." wrapText="true" styleClass="muted-small" style="-fx-font-size: 13px;"/>
+        <Label fx:id="formSubtitleLabel" text="Start with the basics. You can add your job seeker profile next." wrapText="true" styleClass="muted-small"/>
 
         <Label text="Name" styleClass="field-label"/>
         <TextField fx:id="nameField" promptText="Enter your full name" styleClass="input"/>

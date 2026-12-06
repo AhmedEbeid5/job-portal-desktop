@@ -31,7 +31,7 @@
     <!-- Right: form -->
     <VBox GridPane.columnIndex="2" spacing="6" maxHeight="-Infinity">
         <Label text="Welcome back." styleClass="section-title"/>
-        <Label text="Sign in and make your next move." styleClass="muted-small" style="-fx-font-size: 13px;"/>
+        <Label text="Sign in and make your next move." styleClass="muted-small"/>
 
         <Label text="Email address" styleClass="field-label"/>
         <StackPane alignment="CENTER_LEFT">

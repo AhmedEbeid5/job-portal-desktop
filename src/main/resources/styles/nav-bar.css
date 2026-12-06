@@ -6,22 +6,21 @@
     -fx-border-width: 0 0 1 0;
 }
 
-.nav-tab {
+.nav-tab,
+.nav-tab-active {
     -fx-background-color: transparent;
     -fx-text-fill: -fx-text-muted;
-    -fx-font-family: "Inter 24pt";
-    -fx-font-weight: bold;
-    -fx-font-size: 14;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-font-size: 14px;
     -fx-cursor: hand;
     -fx-padding: 6 12;
 }
 
 .nav-tab:hover {
     -fx-text-fill: -fx-primary;
-    -fx-font-weight: bold;
 }
 
 .nav-tab-active {
     -fx-text-fill: -fx-primary;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter 24pt SemiBold";
 }
