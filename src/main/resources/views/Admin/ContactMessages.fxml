@@ -1,87 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
 
-<VBox xmlns="http://javafx.com/javafx/17.0.12"
+<VBox fx:id="rootPane"
+      xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      spacing="18">
-
-    <padding>
-        <Insets bottom="28" left="32" right="32" top="28" />
-    </padding>
+      spacing="18"
+      style="-fx-background-color: #F8F9FD; -fx-padding: 22 28 32 28;">
 
     <!-- Page header -->
     <VBox spacing="4">
-        <Label styleClass="section-title" text="Contact messages" />
-        <Label styleClass="muted" text="Pending messages that need a response." />
+        <Label fx:id="pageTitleLabel"
+               text="Message from Jordan Lee"
+               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1F2937;" />
+        <Label fx:id="pageSubtitleLabel"
+               text="Signed-in contact message · PENDING"
+               style="-fx-font-size: 14px; -fx-text-fill: #6B7280;" />
     </VBox>
 
-    <!-- Pending messages card -->
-    <VBox styleClass="card" spacing="14">
-        <HBox alignment="CENTER_LEFT">
-            <Label styleClass="preview-title" text="Pending messages" />
+    <!-- Message card -->
+    <VBox fx:id="card"
+          spacing="16"
+          maxWidth="Infinity"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 10; -fx-border-color: #E9EBF0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.04), 3, 0, 0, 1);">
+
+        <!-- Subject + status -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label fx:id="subjectLabel"
+                   text="Question about my application"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1F2937;" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label styleClass="muted-small" text="Pending-only inbox" />
+            <Label fx:id="statusBadgeLabel"
+                   text="PENDING"
+                   style="-fx-background-color: #EFF6FF; -fx-background-radius: 4; -fx-text-fill: #2E5FD8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 8;" />
         </HBox>
 
-        <GridPane>
-            <columnConstraints>
-                <ColumnConstraints percentWidth="22" />
-                <ColumnConstraints percentWidth="18" />
-                <ColumnConstraints percentWidth="26" />
-                <ColumnConstraints percentWidth="16" />
-                <ColumnConstraints percentWidth="18" />
-            </columnConstraints>
+        <!-- Sender / contact strip -->
+        <HBox fx:id="infoBar" spacing="0"
+              style="-fx-background-color: #F8FAFC; -fx-background-radius: 6; -fx-padding: 12 14;">
 
-            <!-- Header background -->
-            <Region style="-fx-background-color:#f8fafc; -fx-background-radius:8;" GridPane.columnIndex="0" GridPane.columnSpan="5" GridPane.rowIndex="0" />
-
-            <!-- Header row -->
-            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Sender" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Subject" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Message" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Date" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-
-            <!-- Row 1 -->
-            <VBox spacing="2" style="-fx-padding:16 14;" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                <Label style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" text="Sarah Mitchell" />
-                <Label styleClass="muted-small" text="sarah.mitchell@northstar.example" />
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="From" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;" />
+                <Label fx:id="fromValueLabel" text="Jordan Lee"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1F2937;" />
             </VBox>
-            <Label style="-fx-padding:16 14;" text="Question about my application" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label style="-fx-padding:16 14;" text="Hi, I'm reaching out about the Frontend Developer role at Northstar and would like to discuss the next steps." GridPane.columnIndex="2" GridPane.rowIndex="1" />
-            <Label style="-fx-padding:16 14;" text="12m ago" GridPane.columnIndex="3" GridPane.rowIndex="1" />
 
-            <HBox alignment="CENTER_RIGHT" style="-fx-padding:10 14;" GridPane.columnIndex="4" GridPane.rowIndex="1">
-                <Button style="-fx-background-color:white; -fx-border-color:#e2e8f0; -fx-border-radius:8; -fx-background-radius:8; -fx-text-fill:-fx-primary; -fx-font-weight:bold; -fx-padding:8 14; -fx-cursor:hand;" text="View message" />
-            </HBox>
-
-            <!-- Separator -->
-            <Region maxHeight="1" minHeight="1" style="-fx-background-color:#e2e8f0;" GridPane.columnIndex="0" GridPane.columnSpan="5" GridPane.rowIndex="2" />
-
-            <!-- Row 2 -->
-            <VBox spacing="2" style="-fx-padding:16 14;" GridPane.columnIndex="0" GridPane.rowIndex="3">
-                <Label style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" text="James Carter" />
-                <Label styleClass="muted-small" text="james.carter@orbitlabs.example" />
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Email" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;" />
+                <Label fx:id="emailValueLabel" text="jordan.lee@example.com"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1F2937;" />
             </VBox>
-            <Label style="-fx-padding:16 14;" text="Partnership opportunity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <Label style="-fx-padding:16 14;" text="Hello, we'd like to explore a collaboration for a backend service and would love to schedule a call." GridPane.columnIndex="2" GridPane.rowIndex="3" />
-            <Label style="-fx-padding:16 14;" text="48m ago" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
-            <HBox alignment="CENTER_RIGHT" style="-fx-padding:10 14;" GridPane.columnIndex="4" GridPane.rowIndex="3">
-                <Button style="-fx-background-color:white; -fx-border-color:#e2e8f0; -fx-border-radius:8; -fx-background-radius:8; -fx-text-fill:-fx-primary; -fx-font-weight:bold; -fx-padding:8 14; -fx-cursor:hand;" text="View message" />
-            </HBox>
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Phone" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;" />
+                <Label fx:id="phoneValueLabel" text="+44 7700 900 245"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1F2937;" />
+            </VBox>
 
-            <rowConstraints>
-                <RowConstraints />
-                <RowConstraints />
-                <RowConstraints />
-                <RowConstraints />
-            </rowConstraints>
-        </GridPane>
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Received" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;" />
+                <Label fx:id="receivedValueLabel" text="Nov 25, 2026 · 09:42"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1F2937;" />
+            </VBox>
+        </HBox>
+
+        <!-- Body -->
+        <VBox fx:id="bodyBox" spacing="14">
+
+            <TextFlow maxWidth="Infinity" lineSpacing="2.0">
+                <Text text="Hello Jobify team,"
+                      style="-fx-font-size: 13px; -fx-fill: #374151;" />
+            </TextFlow>
+
+            <TextFlow maxWidth="Infinity" lineSpacing="2.0">
+                <Text text="I recently submitted an application for the Product Designer role at Northstar. Could you confirm whether my application was received and let me know how I can check its progress?"
+                      style="-fx-font-size: 13px; -fx-fill: #374151;" />
+            </TextFlow>
+
+            <TextFlow maxWidth="Infinity" lineSpacing="2.0">
+                <Text text="I used jordan.lee@example.com when applying. I am happy to provide any additional information you need. You can also reach me on +44 7700 900 245."
+                      style="-fx-font-size: 13px; -fx-fill: #374151;" />
+            </TextFlow>
+
+            <VBox spacing="2">
+                <TextFlow maxWidth="Infinity" lineSpacing="2.0">
+                    <Text text="Thank you for your help,"
+                          style="-fx-font-size: 13px; -fx-fill: #374151;" />
+                </TextFlow>
+                <TextFlow maxWidth="Infinity" lineSpacing="2.0">
+                    <Text text="Jordan Lee"
+                          style="-fx-font-size: 13px; -fx-fill: #374151;" />
+                </TextFlow>
+            </VBox>
+        </VBox>
+
+        <!-- Actions -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="backToInboxButton" text="Back to inbox"
+                    style="-fx-background-color: #FFFFFF; -fx-border-color: #2563EB; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #2563EB; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand;" />
+            <Button fx:id="closeMessageButton" text="Close message"
+                    style="-fx-background-color: #2563EB; -fx-background-radius: 8; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" />
+        </HBox>
+
     </VBox>
-
-    <!-- Caption -->
-    <Label styleClass="muted-small" text="Pending messages refresh automatically. Responded messages move to the thread." />
 </VBox>
