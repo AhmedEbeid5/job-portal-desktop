@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobportal.desktop.user.admin.controller.AdminContactsController"
+      spacing="18">
+
+    <padding>
+        <Insets bottom="28" left="32" right="32" top="28" />
+    </padding>
+
+    <!-- Page header -->
+    <VBox spacing="4">
+        <Label fx:id="pageTitleLabel" styleClass="section-title" />
+        <Label fx:id="subtitleLabel" styleClass="muted" />
+    </VBox>
+
+    <!-- Message card -->
+    <VBox styleClass="card" spacing="14">
+        <HBox alignment="CENTER_LEFT">
+            <Label fx:id="subjectLabel" styleClass="preview-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="statusChip" styleClass="chip" />
+        </HBox>
+
+        <!-- Sender info strip -->
+        <GridPane hgap="20" style="-fx-background-color:#f8fafc; -fx-background-radius:8; -fx-padding:12 14;">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25" />
+                <ColumnConstraints percentWidth="25" />
+                <ColumnConstraints percentWidth="25" />
+                <ColumnConstraints percentWidth="25" />
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0">
+                <Label styleClass="muted-small" text="From" />
+                <Label fx:id="fromLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1">
+                <Label styleClass="muted-small" text="Email" />
+                <Label fx:id="emailLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2">
+                <Label styleClass="muted-small" text="Account type" />
+                <Label fx:id="typeLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="3">
+                <Label styleClass="muted-small" text="Received" />
+                <Label fx:id="receivedLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;" />
+            </VBox>
+        </GridPane>
+
+        <!-- Message body -->
+        <Label fx:id="messageLabel" wrapText="true" />
+
+        <HBox spacing="10">
+            <Button text="Back to inbox" onAction="#onBack"
+                    style="-fx-background-color:white; -fx-border-color:#e2e8f0;
+                           -fx-border-radius:8; -fx-background-radius:8;
+                           -fx-text-fill:-fx-primary; -fx-font-weight:bold;
+                           -fx-padding:8 14; -fx-cursor:hand;" />
+            <Button fx:id="closeMessageBtn" text="Close message" styleClass="btn-primary" onAction="#onCloseMessage" />
+        </HBox>
+    </VBox>
+</VBox>

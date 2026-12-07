@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.user.admin.controller.AdminCompaniesController">
+
+    <padding>
+        <Insets bottom="28" left="32" right="32" top="28" />
+    </padding>
+
+    <!-- Page header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4">
+            <Label styleClass="section-title" text="Companies" />
+            <Label styleClass="muted" text="Manage the complete company directory, including companies with no active jobs." />
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <Button fx:id="createCompanyBtn" styleClass="btn-primary" text="Create company" />
+    </HBox>
+
+    <!-- Company directory card -->
+    <VBox spacing="14" styleClass="card" VBox.vgrow="ALWAYS">
+
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="preview-title" text="Company directory" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="muted-small" text="All registered companies" />
+        </HBox>
+
+        <!-- Column header (same widths as the cells) -->
+        <GridPane style="-fx-background-color:#f8fafc; -fx-background-radius:8;">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30" />
+                <ColumnConstraints percentWidth="22" />
+                <ColumnConstraints percentWidth="14" />
+                <ColumnConstraints percentWidth="14" />
+                <ColumnConstraints percentWidth="20" />
+            </columnConstraints>
+
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Company" GridPane.columnIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Industry" GridPane.columnIndex="1" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Team size" GridPane.columnIndex="2" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Active jobs" GridPane.columnIndex="3" />
+        </GridPane>
+
+        <!-- The actual list -->
+        <ListView fx:id="companiesList" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color:transparent; -fx-background-insets:0; -fx-padding:0;" />
+    </VBox>
+
+    <!-- Caption -->
+    <Label styleClass="muted-small" text="Changes refresh the directory immediately. Otherwise, cached results refresh every 10 minutes." />
+</VBox>

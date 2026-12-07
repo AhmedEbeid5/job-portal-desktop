@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml" spacing="16" styleClass="page"
-      fx:controller="com.jobportal.desktop.user.controller.FindUserController">
+      fx:controller="com.jobportal.desktop.user.admin.controller.FindUserController">
     <padding><Insets top="24" right="40" bottom="24" left="40"/></padding>
 
     <Label fx:id="pageTitle" text="Find a user" styleClass="page-title"/>
@@ -38,7 +38,7 @@
 
     <!-- Detail card -->
     <VBox fx:id="detailCard" spacing="12" styleClass="card" visible="false" managed="false">
-        <HBox alignment="TOP_LEFT">
+        <HBox>
             <VBox spacing="4">
                 <Label fx:id="detailName" styleClass="detail-name"/>
                 <Label fx:id="detailEmail" styleClass="preview-small"/>
@@ -78,8 +78,8 @@
         <HBox spacing="12">
             <Button fx:id="promoteButton" text="Promote to employer" styleClass="btn-primary" onAction="#onPromote"/>
 <!--            -->
-            <Button fx:id="assignButton" text="Assign company" styleClass="btn-primary" />
-<!--            onAction="#onAssign"-->
+            <Button fx:id="assignButton" text="Assign company" styleClass="btn-primary" onAction="#onAssign" />
+<!--            -->
             <Button fx:id="lockedButton" text="Role changes unavailable" styleClass="btn-muted" disable="true"/>
         </HBox>
         <HBox>

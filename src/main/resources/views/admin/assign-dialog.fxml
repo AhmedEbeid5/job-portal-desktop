@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           style="-fx-background-color: rgba(15, 23, 42, 0.45);"
+           fx:controller="com.jobportal.desktop.user.admin.controller.AssignDialogController">
+    <VBox maxWidth="520" maxHeight="-Infinity" spacing="12" styleClass="dialog-card">
+        <Label text="Assign an employer" styleClass="dialog-title"/>
+        <Label fx:id="subtitleLabel" styleClass="preview-small"/>
+
+        <VBox spacing="4" styleClass="banner">
+            <Label text="Eligible role: EMPLOYER" styleClass="banner-title"/>
+            <Label text="Assignment does not promote or demote this account." styleClass="preview-small"/>
+        </VBox>
+
+        <Label text="Choose a company" styleClass="field-label"/>
+        <ListView fx:id="companyList" styleClass="company-list" fixedCellSize="84"/>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Cancel" styleClass="btn-outline" onAction="#onCancel"/>
+            <Button fx:id="assignButton" text="Assign company" styleClass="btn-primary" onAction="#onAssign"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -4,6 +4,6 @@ module com.jobportal.desktop {
 
     opens com.jobportal.desktop to javafx.fxml;
     opens com.jobportal.desktop.auth.controller to javafx.fxml;
-    opens com.jobportal.desktop.user.controller to javafx.fxml;
+    opens com.jobportal.desktop.user.admin.controller to javafx.fxml;
     exports com.jobportal.desktop;
 }

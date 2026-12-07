@@ -2,10 +2,6 @@ package com.jobportal.desktop.common.navigation;
 
 import com.jobportal.desktop.common.components.Navbar;
 import com.jobportal.desktop.config.ThemeConfig;
-import javafx.animation.FadeTransition;
-import javafx.animation.Interpolator;
-import javafx.animation.ParallelTransition;
-import javafx.animation.TranslateTransition;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -17,21 +13,23 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-import javafx.util.Duration;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 public final class Router {
     private static Scene scene;
+    private static Object navigationData;
     private static final BorderPane shell = new BorderPane();
 
     private Router() {}
 
     public static void init(Stage stage) {
         scene = new Scene(shell, 1280, 700);   // starting size only
-        stage.setMinWidth(1280);
+        stage.setMinWidth(700);
         stage.setMinHeight(700);
         ThemeConfig.apply(scene);
         stage.setScene(scene);
@@ -39,7 +37,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.FIND_USER);
+        goTo(Screens.ADMIN_MESSAGES);
     }
 
     // Screen with navbar
@@ -50,6 +48,29 @@ public final class Router {
         scene.setRoot(shell);
     }
 
+    public static <T> void goTo(String fxmlPath, Consumer<T> init) {
+        FXMLLoader loader = new FXMLLoader(
+                Objects.requireNonNull(Router.class.getResource(fxmlPath)));
+        Parent content;
+        try {
+            content = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Cannot load " + fxmlPath, e);
+        }
+        init.accept(loader.getController());
+
+        shell.setTop(Navbar.create(fxmlPath, mapScreenWithTabs(fxmlPath), mapScreenWithEndBtn(fxmlPath)));
+        shell.setCenter(content);
+        scene.setRoot(shell);
+    }
+
+    public static void goTo(String fxmlPath, Object data) {
+        navigationData = data;                       // must be set BEFORE load(), initialize() reads it
+        goTo(fxmlPath);
+    }
+    public static Object getData() {
+        return navigationData;
+    }
     // Screen without navbar
     public static void goToFullScreen(String fxmlPath) {
         scene.setRoot(load(fxmlPath));
@@ -75,10 +96,20 @@ public final class Router {
         Map<String, String> tabs = new HashMap<>();
         if (isOnboarding(screen)) {
             tabs.put("Browse Jobs", Screens.BROWSE_JOBS);
-        }else if(screen.equals(Screens.FIND_USER)){
-            tabs.put("Companies", Screens.SIGN_IN);
-            tabs.put("Users", Screens.FIND_USER);
-            tabs.put("Contact Messages", Screens.SIGN_IN);
+        }else if (screen.equals(Screens.ADMIN_COMPANIES) ||
+                screen.equals(Screens.ADMIN_COMPANY_INFO)||
+                screen.equals(Screens.ADMIN_CREATE_COMPANY)||
+                screen.equals(Screens.ADMIN_EDIT_COMPANY) ||
+                screen.equals(Screens.ADMIN_MESSAGES_INBOX) ||
+                screen.equals(Screens.ADMIN_MESSAGES) ||
+                screen.equals(Screens.ADMIN_FIND_USER)
+        )
+        {
+            tabs.put("Companies", Screens.ADMIN_COMPANIES);
+            tabs.put("Users", Screens.ADMIN_FIND_USER);
+            tabs.put("Contact messages", Screens.ADMIN_MESSAGES);
+            //   tabs.getStyleClass().add();
+
         }
         return tabs;
     }
@@ -118,7 +149,16 @@ public final class Router {
             box.getChildren().addAll(question, signIn);
             return box;
         }
-        if(screen.equals(Screens.FIND_USER)){
+
+        if (screen.equals(Screens.ADMIN_COMPANIES) ||
+                screen.equals(Screens.ADMIN_COMPANY_INFO)||
+                screen.equals(Screens.ADMIN_CREATE_COMPANY)||
+                screen.equals(Screens.ADMIN_EDIT_COMPANY) ||
+                screen.equals(Screens.ADMIN_MESSAGES_INBOX) ||
+                screen.equals(Screens.ADMIN_MESSAGES) ||
+                screen.equals(Screens.ADMIN_FIND_USER)
+        )
+        {
             Label admin = new Label("Admin");
             admin.getStyleClass().add("badge-admin");
             return admin;

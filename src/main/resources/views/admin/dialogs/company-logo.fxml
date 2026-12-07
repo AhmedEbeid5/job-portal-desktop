@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="dialog-backdrop"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml">
+
+    <VBox styleClass="dialog-card-sm"
+          spacing="10"
+          prefWidth="400" maxWidth="400" maxHeight="-Infinity">
+
+        <VBox spacing="4">
+            <Label text="Company logo" styleClass="dialog-title-sm"/>
+            <Label text="Choose the logo to display with this company. The selected file is ready to attach to the company record."
+                   styleClass="dialog-text"
+                   wrapText="true"/>
+        </VBox>
+
+        <Label fx:id="selectedFileLabel"
+               text="northstar-logo.svg · Selected"
+               styleClass="dialog-file-name"/>
+
+        <Button fx:id="useSelectedLogoButton"
+                text="Use selected logo"
+                styleClass="dialog-btn-primary"
+                maxWidth="Infinity"/>
+
+        <Button fx:id="cancelButton"
+                text="Cancel"
+                styleClass="dialog-btn-secondary"
+                maxWidth="Infinity"/>
+
+    </VBox>
+</StackPane>

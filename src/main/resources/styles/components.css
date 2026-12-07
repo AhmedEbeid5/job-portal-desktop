@@ -293,9 +293,9 @@
     -fx-background-color: #eff4ff;
     -fx-background-radius: 8;
     -fx-text-fill: -fx-primary;
-    -fx-font-size: 13px;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-padding: 10 28;
+    -fx-padding: 8 20;
 }
 
 .detail-name {
@@ -342,4 +342,165 @@
 
 .btn-muted:disabled {
     -fx-opacity: 1;
+}
+
+
+.dialog-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 28;
+}
+
+.dialog-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text;
+}
+
+.banner-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary;
+}
+
+.company-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.company-list .list-cell,
+.company-list .list-cell:filled:hover,
+.company-list .list-cell:filled:selected {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0;
+}
+
+.company-card {
+    -fx-background-color: white;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+.company-list .list-cell:selected .company-card {
+    -fx-background-color: #eff4ff;
+    -fx-border-color: -fx-primary;
+}
+
+/* ---------- Close Message dialog (Fig. 55) ---------- */
+.dialog-backdrop {
+    -fx-background-color: rgba(15, 23, 42, 0.35);
+}
+
+.dialog-card-sm {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 18, 0, 0, 6);
+}
+
+.dialog-title-sm {
+    -fx-font-size: 15px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-text-fill: #0f172a;
+}
+
+.dialog-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+.dialog-btn-secondary {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -fx-primary;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+
+.dialog-btn-secondary:hover {
+    -fx-background-color: #f6f8fc;
+}
+
+.dialog-btn-primary {
+    -fx-background-color: -fx-primary;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+
+.dialog-btn-primary:hover {
+    -fx-background-color: -fx-primary-dark;
+}
+
+/* ---------- Delete Company dialog (Fig. 56) ---------- */
+.dialog-warning {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 9 12;
+}
+
+.dialog-warning-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-danger;
+}
+
+.dialog-btn-danger {
+    -fx-background-color: -fx-danger;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+
+.dialog-btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+/* ---------- Review Company Details dialog (Fig. 65) ---------- */
+.dialog-label {
+    -fx-font-size: 10px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-text-fill: -fx-text;
+}
+
+.dialog-input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 9;
+    -fx-font-size: 11px;
+    -fx-prompt-text-fill: -fx-text-muted;
+}
+
+.dialog-input:focused {
+    -fx-border-color: -fx-primary;
+}
+
+.dialog-input-error {
+    -fx-border-color: -fx-danger;
+}
+
+.dialog-error {
+    -fx-font-size: 9px;
+    -fx-text-fill: -fx-danger;
+}
+/* ---------- Company Logo dialog (Fig. 71) ---------- */
+.dialog-file-name {
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-text-fill: -fx-primary;
 }
