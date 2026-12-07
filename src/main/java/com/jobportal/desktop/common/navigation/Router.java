@@ -38,7 +38,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.ADMIN_MESSAGES);
+        goToFullScreen("/com/jobportal/desktop/common/dialogs/Admin/CompanyLogo.fxml");
     }
 
     // Screen with navbar

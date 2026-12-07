@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="dialog-backdrop"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml">
+
+    <VBox styleClass="dialog-card-sm"
+          spacing="10"
+          prefWidth="380" maxWidth="380" maxHeight="-Infinity">
+
+        <Label text="Close this message?" styleClass="dialog-title-sm"/>
+
+        <Label fx:id="messageLabel"
+               text="Closing removes Jordan Lee's message from the pending inbox. Closed messages cannot be opened or answered from this view."
+               styleClass="dialog-text"
+               wrapText="true"/>
+
+        <HBox alignment="CENTER_RIGHT" spacing="8">
+            <Button fx:id="cancelButton" text="Cancel" styleClass="dialog-btn-secondary"/>
+            <Button fx:id="closeButton" text="Close message" styleClass="dialog-btn-primary"/>
+        </HBox>
+
+    </VBox>
+</StackPane>

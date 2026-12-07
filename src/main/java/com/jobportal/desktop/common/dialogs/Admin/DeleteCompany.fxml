@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="dialog-backdrop"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml">
+
+    <VBox styleClass="dialog-card-sm"
+          spacing="10"
+          prefWidth="400" maxWidth="400" maxHeight="-Infinity">
+
+        <Label text="Delete Northstar?" styleClass="dialog-title-sm"/>
+
+        <Label text="This permanently deletes the company, its employer assignments and all associated job listings."
+               styleClass="dialog-text"
+               wrapText="true"/>
+
+        <VBox styleClass="dialog-warning">
+            <Label text="This action cannot be undone."
+                   styleClass="dialog-warning-text"
+                   wrapText="true"/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="8">
+            <Button fx:id="cancelButton" text="Cancel" styleClass="dialog-btn-secondary"/>
+            <Button fx:id="deleteButton" text="Delete company" styleClass="dialog-btn-danger"/>
+        </HBox>
+
+    </VBox>
+</StackPane>
