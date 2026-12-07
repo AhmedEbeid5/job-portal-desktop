@@ -1,6 +1,9 @@
-package com.jobportal.desktop.user.controller;
+package com.jobportal.desktop.user.admin.controller;
 
 import com.jobportal.desktop.common.components.UserCard;
+import com.jobportal.desktop.common.dialogs.DialogHelper;
+import com.jobportal.desktop.common.navigation.Screens;
+import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Role;
 import com.jobportal.desktop.models.User;
 import javafx.collections.FXCollections;
@@ -31,6 +34,8 @@ public class FindUserController {
     @FXML private VBox detailCard, employerBanner;
     @FXML private Label detailName, detailEmail, roleBadge, companyValue, eligibilityValue, accessText;
     @FXML private Button promoteButton, assignButton, lockedButton;
+
+    private User selectedUser;
 
     private final ObservableList<User> users = FXCollections.observableArrayList();
 
@@ -84,6 +89,7 @@ public class FindUserController {
     }
 
     private void onViewUser(User user) {
+        selectedUser = user;
         String role = roleName(user);
         String firstName = user.getName().split(" ")[0];
 
@@ -135,12 +141,36 @@ public class FindUserController {
 
     @FXML
     private void onPromote() {
-        System.out.println("Promote " + detailEmail.getText());
+        PromoteDialogController dialog = DialogHelper.show(Screens.PROMOTE_DIALOG,
+                (PromoteDialogController c) -> c.setUser(selectedUser));
+
+        if (dialog.isConfirmed()) {
+            // TODO: call your service to promote the user
+            Role role = new Role();
+            role.setName("EMPLOYER");
+            selectedUser.setRole(role);
+            userList.refresh();
+            onViewUser(selectedUser);
+        }
     }
 
     @FXML
     private void onAssign() {
-        System.out.println("Assign company to " + detailEmail.getText());
+        //temp
+        List<Company> companies = List.of(
+                company("Northstar"), company("Orbit Labs"));
+        AssignDialogController dialog = DialogHelper.show(Screens.ASSIGN_DIALOG,
+                (AssignDialogController c) -> {
+                    c.setUser(selectedUser);
+                    c.setCompanies(companies);
+                });
+
+        Company chosen = dialog.getSelected();
+        if (chosen != null) {
+            // TODO: call your service to assign the company
+            selectedUser.setCompany(chosen);
+            onViewUser(selectedUser);
+        }
     }
 
     @FXML
@@ -169,5 +199,11 @@ public class FindUserController {
         role.setName(roleName);
         u.setRole(role);
         return u;
+    }
+    // temporary
+    private Company company(String name) {
+        Company c = new Company();
+        c.setName(name);
+        return c;
     }
 }

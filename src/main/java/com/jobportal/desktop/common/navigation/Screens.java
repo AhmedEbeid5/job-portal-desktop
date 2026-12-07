@@ -12,6 +12,15 @@ public final class Screens {
     public static final String SEEKER_SIGN_UP = "/views/auth/seeker-sign-up.fxml";
     public static final String SEEKER_SIGN_UP_STEP2 = "/views/auth/filling-details.fxml";
 
-    public static final String FIND_USER = "/views/admin/find-user.fxml";
+    public static final String ADMIN_FIND_USER = "/views/admin/find-user.fxml";
+    public static final String PROMOTE_DIALOG = "/views/admin/promote-dialog.fxml";
+    public static final String ASSIGN_DIALOG  = "/views/admin/assign-dialog.fxml";
+    public static final String ADMIN_COMPANIES = "/views/admin/company-directory.fxml";
+    public static final String ADMIN_COMPANY_INFO = "/views/admin/company-info.fxml";
+    public static final String ADMIN_CREATE_COMPANY = "/views/admin/create-company.fxml";
+    public static final String ADMIN_EDIT_COMPANY = "/views/admin/edit-company.fxml";
+    public static final String ADMIN_MESSAGES_INBOX = "/views/admin/messages-inbox.fxml";
+    public static final String ADMIN_MESSAGES = "/views/admin/contact-masseges.fxml";
+
 
 }

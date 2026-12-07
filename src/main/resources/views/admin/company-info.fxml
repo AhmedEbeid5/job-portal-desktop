@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobportal.desktop.user.admin.controller.AdminCompaniesController"
+      styleClass="root" spacing="18">
+
+    <padding>
+        <Insets top="28" right="32" bottom="28" left="32"/>
+    </padding>
+
+    <!-- Page header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="4">
+            <Label fx:id="pageTitleLabel" styleClass="section-title"/>
+            <Label text="Company details, employer assignments and job listings." styleClass="muted"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="editCompanyBtn" text="Edit company" onAction="#onEditCompany"
+                style="-fx-background-color:white; -fx-border-color:#e2e8f0;
+                       -fx-border-radius:8; -fx-background-radius:8;
+                       -fx-text-fill:-fx-primary; -fx-font-weight:bold;
+                       -fx-padding:8 16; -fx-cursor:hand;"/>
+
+        <Button fx:id="deleteCompanyBtn" text="Delete" onAction="#onDeleteCompany"
+                style="-fx-background-color:white; -fx-border-color:#fecaca;
+                       -fx-border-radius:8; -fx-background-radius:8;
+                       -fx-text-fill:-fx-danger; -fx-font-weight:bold;
+                       -fx-padding:8 16; -fx-cursor:hand;"/>
+    </HBox>
+
+    <!-- Company overview -->
+    <VBox styleClass="card" spacing="14">
+        <HBox alignment="CENTER_LEFT" spacing="14">
+            <StackPane fx:id="logoBox"/>
+
+            <VBox spacing="4">
+                <Label fx:id="nameLabel" styleClass="preview-title"/>
+                <Label fx:id="metaLabel" styleClass="muted"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="activeJobsChip" styleClass="chip"/>
+        </HBox>
+
+        <Label fx:id="descriptionLabel" wrapText="true"/>
+
+        <GridPane hgap="40">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="20"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Company size" styleClass="muted-small"/>
+                <Label fx:id="sizeLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Founded" styleClass="muted-small"/>
+                <Label fx:id="foundedLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Employees" styleClass="muted-small"/>
+                <Label fx:id="employeesLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <Label text="Rating" styleClass="muted-small"/>
+                <Label fx:id="ratingLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="4">
+                <Label text="Website" styleClass="muted-small"/>
+                <Label fx:id="websiteLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Job listings -->
+    <VBox styleClass="card" spacing="14" VBox.vgrow="ALWAYS" minHeight="220">
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="preview-title" text="Job listings" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="muted-small" text="All jobs posted by this company" />
+        </HBox>
+
+        <!-- Column header (same widths as the cells) -->
+        <GridPane style="-fx-background-color:#f8fafc; -fx-background-radius:8;">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="32" />
+                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="22" />
+                <ColumnConstraints percentWidth="14" />
+                <ColumnConstraints percentWidth="16" />
+            </columnConstraints>
+
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Job title" GridPane.columnIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Type" GridPane.columnIndex="1" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Location" GridPane.columnIndex="2" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Salary" GridPane.columnIndex="3" />
+        </GridPane>
+
+        <ListView fx:id="jobsList" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color:transparent; -fx-background-insets:0; -fx-padding:0;" />
+    </VBox>
+
+    <!-- Company administration -->
+    <VBox styleClass="card" spacing="12">
+        <Label text="Company administration" styleClass="preview-title"/>
+
+        <Label text="Company profile changes appear in the directory immediately. Deleting a company also permanently deletes all associated jobs."
+               wrapText="true" styleClass="muted"/>
+
+        <Button text="Back to companies" onAction="#onBack"
+                style="-fx-background-color:white; -fx-border-color:#e2e8f0;
+                       -fx-border-radius:8; -fx-background-radius:8;
+                       -fx-text-fill:-fx-primary; -fx-font-weight:bold;
+                       -fx-padding:8 14; -fx-cursor:hand;"/>
+    </VBox>
+</VBox>
