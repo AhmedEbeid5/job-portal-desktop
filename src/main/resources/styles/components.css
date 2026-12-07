@@ -343,3 +343,111 @@
 .btn-muted:disabled {
     -fx-opacity: 1;
 }
+
+.hero-banner {
+    -fx-background-color: -fx-primary;
+    -fx-background-radius: 20;
+    -fx-padding: 32;
+}
+
+.hero-eyebrow {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter 24pt Medium";
+}
+
+.hero-heading {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-family: "Inter 24pt SemiBold";
+}
+
+.hero-subtitle {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.search-bar {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 12;
+    -fx-padding: 10 14;
+}
+
+.search-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.chip-category {
+    -fx-background-color: white;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 12px;
+    -fx-padding: 8 14;
+}
+
+.chip-category-active {
+    -fx-background-color: -fx-primary;
+    -fx-background-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 8 14;
+}
+
+.search-field {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12;
+    -fx-prompt-text-fill: -fx-text-muted;
+}
+
+.badge-active {
+    -fx-background-color: #e7f6ec;
+    -fx-text-fill: #16a34a;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-info {
+    -fx-background-color: #eff4ff;
+    -fx-text-fill: -fx-primary;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-urgent {
+    -fx-background-color: #fdecec;
+    -fx-text-fill: -fx-danger;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.closed-note {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 13px;
+}
+
+.dialog-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20;
+    -fx-padding: 32;
+}
+
+.dialog-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="page" xmlns:fx="http://javafx.com/fxml">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <VBox spacing="20" styleClass="dialog-card" prefWidth="600" maxWidth="600">
+
+        <Label text="Sign in to continue" styleClass="dialog-title"/>
+        <Label text="You can browse jobs without an account. Sign in when you’re ready to save a role or apply." styleClass="muted" wrapText="true"/>
+
+        <Button fx:id="signInButton" text="Sign in" styleClass="btn-primary" maxWidth="Infinity"/>
+        <Button fx:id="createAccountButton" text="Create an account" styleClass="btn-outline" maxWidth="Infinity"/>
+        <Button fx:id="keepBrowsingButton" text="Keep browsing" styleClass="btn-outline" maxWidth="Infinity"/>
+
+    </VBox>
+
+</StackPane>
