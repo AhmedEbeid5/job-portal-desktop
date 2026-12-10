@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobportal.desktop.user.seeker.controller.MyApplicationController"
+      styleClass="applications-page" spacing="24">
+
+    <padding>
+        <Insets bottom="32" left="64" right="64" top="32" />
+    </padding>
+
+    <!-- Page heading -->
+    <VBox spacing="6">
+        <Label styleClass="screen-title" text="My applications" />
+        <Label styleClass="screen-subtitle" text="Track your progress. Applications are shown newest first." />
+    </VBox>
+
+    <!-- Page content -->
+    <VBox spacing="20" VBox.vgrow="ALWAYS">
+        <Label styleClass="list-caption" text="Newest applications first" />
+        <ListView fx:id="applicationsList" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color:transparent; -fx-background-insets:0; -fx-padding:0;" />
+    </VBox>
+</VBox>

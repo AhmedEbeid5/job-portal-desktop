@@ -504,3 +504,427 @@
     -fx-font-family: "Inter 24pt Medium";
     -fx-text-fill: -fx-primary;
 }
+
+/* ---------- Seeker · My applications (Figma 27:418) ---------- */
+.applications-page {
+    -fx-background-color: #f7f9fd;
+}
+
+.screen-title {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14213d;
+}
+
+.screen-subtitle {
+    -fx-font-size: 15px;
+    -fx-text-fill: #637089;
+}
+
+.list-caption {
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-font-size: 13px;
+    -fx-text-fill: #637089;
+}
+
+.application-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-color: #e1e7f0;
+    -fx-border-radius: 16;
+    -fx-padding: 24;
+}
+
+.application-title {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 21px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 33;
+}
+
+.application-status {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 12px;
+    -fx-text-fill: #2459e0;
+    -fx-min-height: 19;
+}
+
+.application-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 20;
+}
+
+.application-note {
+    -fx-font-size: 14px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 22;
+}
+
+.btn-application {
+    -fx-background-color: #2459e0;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 13 28;
+    -fx-min-width: 190;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.btn-application:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* ============================================================
+   Member 3 · Job seeker account (Figma: screens 17-22, 48-54, 66, 69)
+   Palette: page #f7f9fd · card #ffffff · border #e1e7f0
+            ink #14213d · muted #637089 · primary #2459e0 · danger #d74350
+   ============================================================ */
+
+/* ---------- Page shell ---------- */
+.m3-page {
+    -fx-background-color: #f7f9fd;
+    -fx-padding: 32 64 32 64;
+}
+
+.screen-scroll,
+.screen-scroll > .viewport {
+    -fx-background-color: #f7f9fd;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.screen-scroll:focused {
+    -fx-background-insets: 0;
+    -fx-background-color: #f7f9fd;
+}
+
+.m3-title {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 48;
+}
+
+.m3-subtitle {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 15px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 23;
+}
+
+/* ---------- Cards ---------- */
+.m3-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-padding: 24;
+}
+
+.m3-card-empty {
+    -fx-padding: 56 24;
+}
+
+.m3-panel {
+    -fx-background-color: #f7f9fd;
+    -fx-background-radius: 16;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+}
+
+/* ---------- Typography ---------- */
+.m3-card-title {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 20px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 31;
+}
+
+.m3-heading {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 18px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 28;
+}
+
+.m3-heading-sm {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 22px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 34;
+}
+
+.m3-name {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 40;
+}
+
+.m3-role {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 16px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 25;
+}
+
+.m3-meta {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 14px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 22;
+}
+
+.m3-label {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 14px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 22;
+}
+
+.m3-value {
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 22;
+}
+
+.m3-body {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 16px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 25;
+}
+
+.m3-body-sm {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 15px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 23;
+}
+
+.m3-small {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 13px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 20;
+}
+
+.m3-field-label {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 13px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 20;
+}
+
+.m3-empty-title {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 43;
+}
+
+.m3-empty-title-sm {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 23px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 36;
+}
+
+.m3-job-title {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 24px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 37;
+}
+
+.m3-salary {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 18px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 28;
+}
+
+.m3-status {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2459e0;
+    -fx-min-height: 20;
+}
+
+/* ---------- Buttons ---------- */
+.m3-btn-primary {
+    -fx-background-color: #2459e0;
+    -fx-background-radius: 10;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 0 28;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.m3-btn-primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.m3-btn-secondary {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-text-fill: #2459e0;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 0 28;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.m3-btn-secondary:hover {
+    -fx-background-color: #f7f9fd;
+}
+
+.m3-btn-danger {
+    -fx-background-color: #d74350;
+    -fx-background-radius: 10;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 0 28;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.m3-btn-danger:hover {
+    -fx-background-color: #bf3542;
+}
+
+/* ---------- Inputs ---------- */
+.m3-input {
+    -fx-background-color: #f7f9fd;
+    -fx-background-radius: 9;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 14px;
+    -fx-text-fill: #14213d;
+    -fx-prompt-text-fill: #637089;
+    -fx-padding: 0 14;
+    -fx-min-height: 46;
+}
+
+.m3-input:focused {
+    -fx-border-color: #2459e0;
+}
+
+.m3-input-area {
+    -fx-padding: 12 14;
+}
+
+/* ---------- Dialogs ---------- */
+.m3-dialog-backdrop {
+    -fx-background-color: rgba(10, 20, 41, 0.35);
+}
+
+.m3-dialog {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(10, 20, 41, 0.28), 26, 0, 0, 10);
+}
+
+.m3-dialog-title {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 39;
+}
+
+.m3-dialog-body {
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 15px;
+    -fx-text-fill: #637089;
+    -fx-min-height: 23;
+}
+
+.m3-dialog-emphasis {
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 16px;
+    -fx-text-fill: #14213d;
+    -fx-min-height: 25;
+}
+
+.m3-dialog-btn-primary {
+    -fx-background-color: #2459e0;
+    -fx-background-radius: 10;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 0 28;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.m3-dialog-btn-primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.m3-dialog-btn-secondary {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-text-fill: #2459e0;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 0 28;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.m3-dialog-btn-secondary:hover {
+    -fx-background-color: #f7f9fd;
+}
+
+.m3-dialog-btn-danger {
+    -fx-background-color: #d74350;
+    -fx-background-radius: 10;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 0 28;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.m3-dialog-btn-danger:hover {
+    -fx-background-color: #bf3542;
+}
+
+.m3-dialog-file {
+    -fx-background-color: #f7f9fd;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 12 14;
+    -fx-font-family: "Inter 24pt";
+    -fx-font-size: 14px;
+    -fx-text-fill: #637089;
+    -fx-prompt-text-fill: #637089;
+    -fx-min-height: 58;
+}

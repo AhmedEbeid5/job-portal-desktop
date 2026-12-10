@@ -11,6 +11,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
@@ -24,11 +26,16 @@ public final class Router {
     private static Scene scene;
     private static Object navigationData;
     private static final BorderPane shell = new BorderPane();
+    private static final StackPane rootStack = new StackPane(shell);
 
     private Router() {}
 
     public static void init(Stage stage) {
-        scene = new Scene(shell, 1280, 700);   // starting size only
+        // The shell must never grow past the window: a taller page would make the
+        // StackPane centre an oversized shell and push the navbar off-screen.
+        shell.setMinSize(0, 0);
+        rootStack.setAlignment(Pos.TOP_LEFT);
+        scene = new Scene(rootStack, 1280, 700);   // starting size only
         stage.setMinWidth(700);
         stage.setMinHeight(700);
         ThemeConfig.apply(scene);
@@ -37,15 +44,17 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.ADMIN_MESSAGES);
+        goTo(Screens.SEEKER_CONTACT);
     }
 
     // Screen with navbar
     public static void goTo(String fxmlPath) {
         Parent content = load(fxmlPath);
         shell.setTop(Navbar.create(fxmlPath, mapScreenWithTabs(fxmlPath), mapScreenWithEndBtn(fxmlPath)));
-        shell.setCenter(content);
-        scene.setRoot(shell);
+        shell.setCenter(scrollable(content));
+        if (!rootStack.getChildren().contains(shell)) {
+            rootStack.getChildren().setAll(shell);
+        }
     }
 
     public static <T> void goTo(String fxmlPath, Consumer<T> init) {
@@ -60,8 +69,10 @@ public final class Router {
         init.accept(loader.getController());
 
         shell.setTop(Navbar.create(fxmlPath, mapScreenWithTabs(fxmlPath), mapScreenWithEndBtn(fxmlPath)));
-        shell.setCenter(content);
-        scene.setRoot(shell);
+        shell.setCenter(scrollable(content));
+        if (!rootStack.getChildren().contains(shell)) {
+            rootStack.getChildren().setAll(shell);
+        }
     }
 
     public static void goTo(String fxmlPath, Object data) {
@@ -73,7 +84,7 @@ public final class Router {
     }
     // Screen without navbar
     public static void goToFullScreen(String fxmlPath) {
-        scene.setRoot(load(fxmlPath));
+        rootStack.getChildren().setAll(load(fxmlPath));
     }
 
 
@@ -84,6 +95,22 @@ public final class Router {
         } catch (Exception e) {
             throw new RuntimeException("Cannot load " + fxmlPath, e);
         }
+    }
+
+    /**
+     * Seeker screens are designed for a 1440x960 canvas and can be taller than the
+     * window. Scrolling them keeps the navbar and the top of the page in place
+     * instead of letting the content push the shell out of view.
+     */
+    private static Parent scrollable(Parent content) {
+        if (!content.getStyleClass().contains("m3-page")) {
+            return content;
+        }
+        ScrollPane scroll = new ScrollPane(content);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.getStyleClass().add("screen-scroll");
+        return scroll;
     }
 
     private static boolean isOnboarding(String screen) {
@@ -110,7 +137,22 @@ public final class Router {
             tabs.put("Contact messages", Screens.ADMIN_MESSAGES);
             //   tabs.getStyleClass().add();
 
+        }else if (screen.equals(Screens.SEEKER_CONTACT) ||
+                screen.equals(Screens.SEEKER_PROFILE)||
+                screen.equals(Screens.SEEKER_PROFILE_EDIT)||
+                screen.equals(Screens.MY_APPLICATIONS) ||
+                screen.equals(Screens.SEEKER_SAVED) ||
+                screen.equals(Screens.APPLICATION_DETAILS)
+        )
+        {
+            tabs.put("Discover", Screens.SEEKER_PROFILE_EDIT);
+            tabs.put("Saved", Screens.SEEKER_SAVED);
+            tabs.put("Applications", Screens.MY_APPLICATIONS);
+            tabs.put("Profile", Screens.SEEKER_PROFILE);
+            tabs.put("Contact", Screens.SEEKER_CONTACT);
+            //   tabs.getStyleClass().add();
         }
+
         return tabs;
     }
 
@@ -162,7 +204,19 @@ public final class Router {
             Label admin = new Label("Admin");
             admin.getStyleClass().add("badge-admin");
             return admin;
+        }else if (screen.equals(Screens.SEEKER_CONTACT) ||
+                screen.equals(Screens.SEEKER_PROFILE)||
+                screen.equals(Screens.SEEKER_PROFILE_EDIT)||
+                screen.equals(Screens.MY_APPLICATIONS) ||
+                screen.equals(Screens.SEEKER_SAVED) ||
+                screen.equals(Screens.APPLICATION_DETAILS)
+        )
+        {
+            Label job_seeker = new Label("Job Seeker");
+            job_seeker.getStyleClass().add("badge-admin");
+            return job_seeker;
         }
+
         return null;
     }
 
