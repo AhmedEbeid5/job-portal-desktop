@@ -12,11 +12,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane styleClass="card" prefWidth="540.0"
-           
+<AnchorPane styleClass="m3-dialog" prefWidth="540.0"
+            maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
             xmlns="http://javafx.com/javafx/27.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.jobportal.desktop.employer.controller.UpdateApplicantStatus">
+            fx:controller="com.jobportal.desktop.user.controller.employer.UpdateApplicantStatus">
 
     <children>
         <VBox spacing="8.0"
@@ -66,7 +66,7 @@
                                     <children>
                                         <Label styleClass="m3-status" minWidth="88.0" text="PENDING">
                                         </Label>
-                                        <Label text="Received, awaiting review" wrapText="true">
+                                        <Label styleClass="m3-small" text="Received, awaiting review">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -86,7 +86,7 @@
                                     <children>
                                         <Label styleClass="m3-status" minWidth="88.0" text="IN_REVIEW">
                                         </Label>
-                                        <Label text="Your hiring team is reviewing" wrapText="true">
+                                        <Label styleClass="m3-small" text="Your hiring team is reviewing">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -106,7 +106,7 @@
                                     <children>
                                         <Label styleClass="m3-status" minWidth="88.0" text="INTERVIEW">
                                         </Label>
-                                        <Label text="Interview stage" wrapText="true">
+                                        <Label styleClass="m3-small" text="Interview stage">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -126,7 +126,7 @@
                                     <children>
                                         <Label styleClass="m3-status" minWidth="88.0" text="HIRED">
                                         </Label>
-                                        <Label text="Candidate hired" wrapText="true">
+                                        <Label styleClass="m3-small" text="Candidate hired">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -144,9 +144,9 @@
                             <graphic>
                                 <HBox alignment="CENTER_LEFT" spacing="18.0">
                                     <children>
-                                        <Label styleClass="m3-status" minWidth="88.0" text="REJECTED">
+                                        <Label styleClass="m3-status m3-status-danger" minWidth="88.0" text="REJECTED">
                                         </Label>
-                                        <Label text="Not moving forward" wrapText="true">
+                                        <Label styleClass="m3-small" text="Not moving forward">
                                         </Label>
                                     </children>
                                 </HBox>

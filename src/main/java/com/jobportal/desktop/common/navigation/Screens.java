@@ -16,6 +16,10 @@ public final class Screens {
     public static final String PROMOTE_DIALOG = "/views/admin/promote-dialog.fxml";
     public static final String ASSIGN_DIALOG  = "/views/admin/assign-dialog.fxml";
     public static final String ADMIN_COMPANIES = "/views/admin/company-directory.fxml";
+    public static final String DELETE_COMPANY_DIALOG  = "/views/admin/dialogs/delete-company.fxml";
+    public static final String COMPANY_DELETED_DIALOG = "/views/admin/dialogs/company-deleted.fxml";
+    public static final String REVIEW_COMPANY_DIALOG  = "/views/admin/dialogs/review-company-details.fxml";
+    public static final String COMPANY_LOGO_DIALOG    = "/views/admin/dialogs/company-logo.fxml";
     public static final String ADMIN_COMPANY_INFO = "/views/admin/company-info.fxml";
     public static final String ADMIN_CREATE_COMPANY = "/views/admin/create-company.fxml";
     public static final String ADMIN_EDIT_COMPANY = "/views/admin/edit-company.fxml";
@@ -44,7 +48,7 @@ public final class Screens {
     public static final String EMPLOYER_DASHBOARD = "/views/employer/employer-dashboard.fxml";
     public static final String EMPLOYER_JOB_OVERVIEW = "/views/employer/job-overview-active.fxml";
     public static final String EMPLOYER_JOB_APPLICANTS = "/views/employer/job-applicants.fxml";
-    public static final String ADMIN_CONTACT = "/views/employer/admin-contact.fxml";
+    public static final String EMPLOYER_CONTACT = "/views/employer/admin-contact.fxml";
     public static final String UPDATE_STATUS = "/views/employer/update-status.fxml";
     public static final String NOTES_STATUS = "/views/employer/notes-saved.fxml";
     public static final String EMPLOYER_VIEW_APPLICANT = "/views/employer/view-applicant.fxml";

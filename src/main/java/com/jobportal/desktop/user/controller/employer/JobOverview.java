@@ -1,6 +1,5 @@
-package com.jobportal.desktop.user.controller;
+package com.jobportal.desktop.user.controller.employer;
 
-import static com.jobportal.desktop.common.navigation.Screens.*;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Job;

@@ -6,13 +6,14 @@
 
 <StackPane styleClass="dialog-backdrop"
            xmlns="http://javafx.com/javafx/17.0.12"
-           xmlns:fx="http://javafx.com/fxml">
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.jobportal.desktop.user.controller.admin.DeleteCompanyController">
 
     <VBox styleClass="dialog-card-sm"
           spacing="10"
           prefWidth="400" maxWidth="400" maxHeight="-Infinity">
 
-        <Label text="Delete Northstar?" styleClass="dialog-title-sm"/>
+        <Label fx:id="titleLabel" text="Delete Northstar?" styleClass="dialog-title-sm"/>
 
         <Label text="This permanently deletes the company, its employer assignments and all associated job listings."
                styleClass="dialog-text"

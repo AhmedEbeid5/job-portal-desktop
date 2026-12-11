@@ -1,6 +1,5 @@
-package com.jobportal.desktop.user.controller;
+package com.jobportal.desktop.user.controller.employer;
 
-import static com.jobportal.desktop.common.navigation.Screens.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;

@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.controller;
+package com.jobportal.desktop.user.controller.employer;
 
 import static com.jobportal.desktop.common.navigation.Screens.*;
 import com.jobportal.desktop.common.navigation.Router;
@@ -17,7 +17,6 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
 import java.time.Instant;
 import java.time.ZoneId;

@@ -234,15 +234,26 @@
     -fx-border-color: -fx-border;
     -fx-border-radius: 8;
     -fx-padding: 4 4;
+    -fx-min-height: 38;
+}
+
+.input-combo:focused {
+    -fx-border-color: -fx-primary;
 }
 
 .input-combo .list-cell {
     -fx-text-fill: -fx-text;
     -fx-background-color: transparent;
+    -fx-padding: 0 8;
 }
 
 .input-combo .arrow-button {
     -fx-background-color: transparent;
+    -fx-padding: 0 8 0 4;
+}
+
+.input-combo .arrow {
+    -fx-background-color: -fx-text-muted;
 }
 
 .input-area {
@@ -675,6 +686,10 @@
     -fx-min-height: 20;
 }
 
+.m3-status-danger {
+    -fx-text-fill: #DC2626;
+}
+
 /* ---------- Buttons ---------- */
 .m3-btn-primary,
 .m3-dialog-btn-primary {
@@ -771,4 +786,66 @@
     -fx-text-fill: #637089;
     -fx-prompt-text-fill: #637089;
     -fx-min-height: 58;
+}
+
+/* ListView container */
+.list-view.applications-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0 12 0 0; /* breathing room before scrollbar */
+}
+
+.list-view.applications-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 20 0; /* 20px gap between cards */
+}
+
+/* Card */
+.application-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-color: #e1e7f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-padding: 24;
+}
+
+/* Title & status */
+.application-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0f172a;
+}
+
+.application-status {
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2563eb; /* matches blue uppercase status in screenshots */
+    -fx-letter-spacing: 0.04em;
+}
+
+/* Meta & note */
+.application-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.application-note {
+    -fx-font-size: 14px;
+    -fx-text-fill: #475569;
+}
+
+/* Button */
+.btn-application {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-application:hover {
+    -fx-background-color: #1e40af;
 }

@@ -8,11 +8,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane styleClass="card" prefWidth="520.0"
-           
+<AnchorPane styleClass="m3-dialog" prefWidth="520.0"
+            maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
             xmlns="http://javafx.com/javafx/27.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.jobportal.desktop.employer.controller.NotesSavedDialogController">
+            fx:controller="com.jobportal.desktop.user.controller.employer.NotesSavedDialogController">
 
     <children>
         <VBox spacing="12.0"

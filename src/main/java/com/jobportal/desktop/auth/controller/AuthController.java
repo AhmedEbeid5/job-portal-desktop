@@ -104,6 +104,8 @@ public class AuthController {
     private void onContinue() {
         if (seekerSelected) {
             Router.goTo(Screens.SEEKER_SIGN_UP_STEP2);
+        } else {
+            Router.goTo(Screens.EMPLOYER_ACCESS);   // a new employer has no company assigned yet
         }
         /*
         if (nameField.getText().isBlank() || emailField.getText().isBlank()
@@ -123,6 +125,7 @@ public class AuthController {
 
     @FXML
     private void onSignIn() {
+        Router.goTo(Screens.SEEKER_PROFILE);
         /*
         if (emailField.getText().isBlank() || passwordField.getText().isBlank()) {
             errorLabel.setText("Please enter your email and password.");

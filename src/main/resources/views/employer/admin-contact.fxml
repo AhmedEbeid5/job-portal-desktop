@@ -21,7 +21,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane styleClass="page" fx:controller="com.jobportal.desktop.employer.controller.ContactAdmin" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane styleClass="page" fx:controller="com.jobportal.desktop.user.controller.employer.ContactAdmin" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <ScrollPane fitToWidth="true" style="-fx-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
@@ -79,7 +79,7 @@
 
                                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                                             <children>
-                                                <Button mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Send message">
+                                                <Button mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Send message" onAction="#send">
                                                     <padding>
                                                         <Insets left="18.0" right="18.0" />
                                                     </padding>

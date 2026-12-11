@@ -37,7 +37,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.EMPLOYER_DASHBOARD);
+        goTo(Screens.SEEKER_CONTACT);
     }
 
     // Screen with navbar
@@ -129,7 +129,7 @@ public final class Router {
                 screen.equals(Screens.EMPLOYER_DASHBOARD) ||
                 screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
                 screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
-                screen.equals(Screens.ADMIN_CONTACT) ||
+                screen.equals(Screens.EMPLOYER_CONTACT) ||
                 screen.equals(Screens.UPDATE_STATUS) ||
                 screen.equals(Screens.NOTES_STATUS) ||
                 screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
@@ -137,7 +137,7 @@ public final class Router {
         {
             tabs.put("Company jobs", Screens.EMPLOYER_DASHBOARD);
             tabs.put("Create job", Screens.EMPLOYER_CREATE_JOB);
-            tabs.put("Contact", Screens.ADMIN_CONTACT);
+            tabs.put("Contact", Screens.EMPLOYER_CONTACT);
         }
 
         return tabs;
@@ -186,6 +186,7 @@ public final class Router {
                 screen.equals(Screens.ADMIN_MESSAGES_INBOX) ||
                 screen.equals(Screens.ADMIN_MESSAGES) ||
                 screen.equals(Screens.ADMIN_FIND_USER)
+
         )
         {
             Label admin = new Label("Admin");
@@ -208,7 +209,7 @@ public final class Router {
                 screen.equals(Screens.EMPLOYER_DASHBOARD) ||
                 screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
                 screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
-                screen.equals(Screens.ADMIN_CONTACT) ||
+                screen.equals(Screens.EMPLOYER_CONTACT) ||
                 screen.equals(Screens.UPDATE_STATUS) ||
                 screen.equals(Screens.NOTES_STATUS) ||
                 screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)

@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.admin.controller;
+package com.jobportal.desktop.user.controller.admin;
 
 import com.jobportal.desktop.common.components.CompanyCard;
 import com.jobportal.desktop.models.Company;
