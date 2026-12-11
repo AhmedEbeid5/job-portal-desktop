@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" styleClass="card" prefWidth="300" minWidth="300" xmlns:fx="http://javafx.com/fxml">
+    <Label text="Refine your search" styleClass="preview-title"/>
+
+    <VBox spacing="4">
+        <Label text="Location" styleClass="field-label"/>
+        <ComboBox fx:id="locationFilter" styleClass="input-combo" maxWidth="Infinity" promptText="Any location"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Category" styleClass="field-label"/>
+        <ComboBox fx:id="categoryFilter" styleClass="input-combo" maxWidth="Infinity" promptText="All categories"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Job type" styleClass="field-label"/>
+        <ComboBox fx:id="jobTypeFilter" styleClass="input-combo" maxWidth="Infinity" promptText="All job types"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Work type" styleClass="field-label"/>
+        <ComboBox fx:id="workTypeFilter" styleClass="input-combo" maxWidth="Infinity" promptText="All work types"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Experience level" styleClass="field-label"/>
+        <ComboBox fx:id="experienceFilter" styleClass="input-combo" maxWidth="Infinity" promptText="Any experience"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Remote flag" styleClass="field-label"/>
+        <ComboBox fx:id="remoteFilter" styleClass="input-combo" maxWidth="Infinity" promptText="All roles"/>
+    </VBox>
+
+    <VBox spacing="4">
+        <Label text="Status" styleClass="field-label"/>
+        <ComboBox fx:id="statusFilter" styleClass="input-combo" maxWidth="Infinity" promptText="Published jobs"/>
+    </VBox>
+
+    <Button fx:id="applyFiltersButton" text="Apply filters" styleClass="btn-primary" maxWidth="Infinity"/>
+</VBox>

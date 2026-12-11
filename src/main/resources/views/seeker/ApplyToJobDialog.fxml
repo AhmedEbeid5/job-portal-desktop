@@ -23,7 +23,7 @@
         <Button fx:id="changeResumeButton" text="Change resume" styleClass="btn-outline" maxWidth="Infinity"/>
 
         <Label text="Cover letter (optional)" styleClass="field-label"/>
-        <TextArea fx:id="coverLetterField" styleClass="input" prefHeight="110" wrapText="true"/>
+       <TextArea fx:id="coverLetterField" styleClass="input-area" prefHeight="110" wrapText="true"/>
 
         <Button fx:id="submitButton" text="Submit application" styleClass="btn-primary" maxWidth="Infinity"/>
         <Button fx:id="submitWithoutButton" text="Submit without a cover letter" styleClass="btn-outline" maxWidth="Infinity"/>

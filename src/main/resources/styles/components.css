@@ -344,6 +344,8 @@
     -fx-opacity: 1;
 }
 
+/* Seeker and job discovery styles, Member 2 */
+
 .hero-banner {
     -fx-background-color: -fx-primary;
     -fx-background-radius: 20;
@@ -389,6 +391,7 @@
     -fx-text-fill: -fx-text-muted;
     -fx-font-size: 12px;
     -fx-padding: 8 14;
+	-fx-cursor: hand;
 }
 
 .chip-category-active {
@@ -397,6 +400,7 @@
     -fx-text-fill: white;
     -fx-font-size: 12px;
     -fx-padding: 8 14;
+	-fx-cursor: hand;
 }
 
 .search-field {
@@ -408,9 +412,15 @@
     -fx-prompt-text-fill: -fx-text-muted;
 }
 
+
+.search-field:focused {
+    -fx-border-color: -fx-primary;
+}
+
+
 .badge-active {
     -fx-background-color: #e7f6ec;
-    -fx-text-fill: #16a34a;
+    -fx-text-fill: -fx-success;
     -fx-font-size: 11px;
     -fx-font-family: "Inter 24pt SemiBold";
     -fx-padding: 4 10;
@@ -435,13 +445,40 @@
     -fx-background-radius: 6;
 }
 
+.badge-closed {
+    -fx-background-color: #fdecec;
+    -fx-text-fill: -fx-danger;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-draft {
+    -fx-background-color: #eef2f7;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-warning {
+    -fx-background-color: #fdf3e3;
+    -fx-text-fill: -fx-warning;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
 .closed-note {
-    -fx-text-fill: #dc2626;
+    -fx-text-fill: -fx-danger;
     -fx-font-size: 13px;
 }
 
 .dialog-card {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -fx-surface;
     -fx-background-radius: 20;
     -fx-padding: 32;
 }
@@ -449,5 +486,17 @@
 .dialog-title {
     -fx-font-size: 25px;
     -fx-font-weight: bold;
-    -fx-text-fill: #0f172a;
+    -fx-text-fill: -fx-text;
+}
+
+.job-card-title {
+    -fx-font-size: 24px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-text-fill: -fx-text;
+}
+
+.job-card-salary {
+    -fx-font-size: 19px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-text-fill: -fx-text;
 }

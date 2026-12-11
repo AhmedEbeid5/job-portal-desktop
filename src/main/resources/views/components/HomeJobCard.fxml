@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" styleClass="card" xmlns:fx="http://javafx.com/fxml">
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label fx:id="companyLabel" styleClass="muted-small"/>
+        <Label fx:id="newLabel" styleClass="preview-new"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="saveButton" styleClass="eye-button">
+            <graphic>
+                <ImageView fitHeight="18" fitWidth="18" preserveRatio="true">
+                    <image>
+                        <Image url="@/icons/save_icon.png"/>
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <Label fx:id="jobTitle" styleClass="preview-title" wrapText="true"/>
+    <Label fx:id="metaLabel" styleClass="muted-small"/>
+
+    <HBox spacing="6" alignment="CENTER_LEFT">
+        <Label fx:id="salaryLabel" styleClass="info-value"/>
+        <Label text="/ year" styleClass="muted-small"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="postedLabel" styleClass="muted-small"/>
+    </HBox>
+
+</VBox>
