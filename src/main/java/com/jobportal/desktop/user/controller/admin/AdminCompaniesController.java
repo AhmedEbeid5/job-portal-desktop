@@ -2,6 +2,7 @@ package com.jobportal.desktop.user.admin.controller;
 
 import com.jobportal.desktop.common.components.CompanyCell;
 import com.jobportal.desktop.common.components.JobCell;
+import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import javafx.collections.FXCollections;
@@ -59,6 +60,11 @@ public class AdminCompaniesController {
     @FXML private Button deleteCompanyBtn;
     @FXML private ListView<Job> jobsList;
 
+    @FXML private Button cancelBtn;
+    @FXML private Button saveChangesBtn;
+    @FXML private Button uploadLogoBtn;
+    @FXML private Button previewValidationBtn;
+
     private final ObservableList<Company> companies = FXCollections.observableArrayList();
     private Company current;
 
@@ -69,6 +75,9 @@ public class AdminCompaniesController {
         }
         if (nameLabel != null) {              // details screen
             initDetails();
+        }
+        if (cancelBtn != null) {              // create / edit form screen
+            initForm();
         }
     }
 
@@ -84,6 +93,31 @@ public class AdminCompaniesController {
 
     private void openCompany(Company c) {
         Router.goTo(Screens.ADMIN_COMPANY_INFO, c);   // pass the clicked company
+    }
+
+    // ================= CREATE / EDIT FORM =================
+    private void initForm() {
+        uploadLogoBtn.setOnAction(e -> DialogHelper.show(Screens.COMPANY_LOGO_DIALOG, null));
+        previewValidationBtn.setOnAction(e -> DialogHelper.show(Screens.REVIEW_COMPANY_DIALOG, null));
+
+        if (saveChangesBtn != null) {         // edit screen
+            if (Router.getData() instanceof Company c) {
+                current = c;
+            }
+            cancelBtn.setOnAction(e -> backFromEdit());
+            saveChangesBtn.setOnAction(e -> backFromEdit());
+        } else {                              // create screen
+            cancelBtn.setOnAction(e -> Router.goTo(Screens.ADMIN_COMPANIES));
+            createCompanyBtn.setOnAction(e -> Router.goTo(Screens.ADMIN_COMPANIES));
+        }
+    }
+
+    private void backFromEdit() {
+        if (current != null) {
+            Router.goTo(Screens.ADMIN_COMPANY_INFO, current);
+        } else {
+            Router.goTo(Screens.ADMIN_COMPANIES);
+        }
     }
 
     // ================= DETAILS =================
@@ -123,22 +157,22 @@ public class AdminCompaniesController {
 
     @FXML
     private void onEditCompany() {
-        // TODO: open edit screen/dialog with `current`
+        if (current == null) return;
+        Router.goTo(Screens.ADMIN_EDIT_COMPANY, current);
     }
 
     @FXML
     private void onDeleteCompany() {
         if (current == null) return;
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
-                "Delete " + current.getName() + " and all of its jobs? This cannot be undone.",
-                ButtonType.CANCEL, ButtonType.OK);
-        confirm.setHeaderText("Delete company");
-        confirm.showAndWait().ifPresent(btn -> {
-            if (btn == ButtonType.OK) {
-                // companyService.delete(current.getId());
-                Router.goTo(Screens.ADMIN_COMPANIES);
-            }
-        });
+        DeleteCompanyController dialog = DialogHelper.show(Screens.DELETE_COMPANY_DIALOG,
+                (DeleteCompanyController c) -> c.setCompany(current));
+
+        if (dialog.isConfirmed()) {
+            // companyService.delete(current.getId());
+            DialogHelper.show(Screens.COMPANY_DELETED_DIALOG,
+                    (CompanyDeletedController c) -> c.setCompany(current));
+            Router.goTo(Screens.ADMIN_COMPANIES);
+        }
     }
 
     @FXML
