@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" styleClass="card" xmlns:fx="http://javafx.com/fxml">
+
+    <HBox spacing="16" alignment="TOP_LEFT">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label fx:id="companyLabel" styleClass="muted-small"/>
+            <Label fx:id="jobTitle" styleClass="job-card-title" wrapText="true"/>
+            <Label fx:id="metaLabel" styleClass="muted"/>
+        </VBox>
+        <VBox spacing="2" alignment="TOP_RIGHT">
+            <Label fx:id="salaryLabel" styleClass="job-card-salary"/>
+            <Label fx:id="salaryUnit" styleClass="muted-small"/>
+        </VBox>
+    </HBox>
+
+    <HBox fx:id="badgesRow" spacing="8"/>
+
+    <Label fx:id="descriptionLabel" styleClass="muted" wrapText="true"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <HBox spacing="6" alignment="CENTER_LEFT">
+            <Label text="Applications" styleClass="muted-small"/>
+            <Label fx:id="applicationsCount" styleClass="muted-small"/>
+            <Label fx:id="closesLabel" styleClass="muted-small"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="viewDetailsButton" text="View details" styleClass="btn-primary" prefWidth="160" prefHeight="44"/>
+        <Button fx:id="saveButton" text="Save job" styleClass="btn-outline" prefWidth="160" prefHeight="44"/>
+    </HBox>
+
+</VBox>

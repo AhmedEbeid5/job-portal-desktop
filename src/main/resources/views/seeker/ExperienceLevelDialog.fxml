@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600" xmlns:fx="http://javafx.com/fxml">
+
+        <Label text="Experience level" styleClass="seeker-dialog-title"/>
+        <Label text="Choose the experience level you want to browse." styleClass="muted"/>
+
+        <Button fx:id="entryLevelButton" text="Entry Level" styleClass="btn-primary" maxWidth="Infinity"/>
+		<Button fx:id="midLevelButton" text="Mid Level" styleClass="btn-primary" maxWidth="Infinity"/>
+		<Button fx:id="seniorButton" text="Senior Level" styleClass="btn-primary" maxWidth="Infinity"/>
+		<Button fx:id="cancelButton" text="Cancel" styleClass="btn-outline" maxWidth="Infinity"/>
+
+    </VBox>

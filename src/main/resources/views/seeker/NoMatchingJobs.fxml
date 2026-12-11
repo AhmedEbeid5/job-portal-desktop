@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="page" xmlns:fx="http://javafx.com/fxml">
+    <content>
+    <VBox spacing="18">
+    <padding>
+        <Insets top="24" right="40" bottom="24" left="40"/>
+    </padding>
+
+    <Label text="No matching jobs" styleClass="page-title"/>
+    <Label text="Try a broader title, company or set of filters." styleClass="muted"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by job title or company name" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="searchButton" text="Search" styleClass="btn-primary"/>
+        <Button fx:id="clearButton" text="Clear all" styleClass="btn-outline"/>
+    </HBox>
+
+    <HBox spacing="20" alignment="TOP_LEFT">
+
+        <fx:include fx:id="filtersSidebar" source="FiltersSidebar.fxml"/>
+
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <VBox spacing="8" styleClass="card">
+                <Label text="No roles match these filters" styleClass="preview-title"/>
+                <Label fx:id="emptyMessage" styleClass="muted" wrapText="true"/>
+                <VBox spacing="8" alignment="TOP_LEFT">
+                    <Button fx:id="clearFiltersButton" text="Clear filters" styleClass="btn-primary"/>
+                    <Button fx:id="browseMidLevelButton" text="Browse mid-level roles" styleClass="btn-outline"/>
+                </VBox>
+            </VBox>
+        </VBox>
+
+    </HBox>
+
+    </VBox>
+    </content>
+</ScrollPane>

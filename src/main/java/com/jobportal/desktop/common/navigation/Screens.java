@@ -12,6 +12,19 @@ public final class Screens {
     public static final String SEEKER_SIGN_UP = "/views/auth/seeker-sign-up.fxml";
     public static final String SEEKER_SIGN_UP_STEP2 = "/views/auth/filling-details.fxml";
 
+    public static final String SEEKER_HOME = "/views/seeker/JobSeekerHome.fxml";
+    public static final String FIND_JOBS = "/views/seeker/FindJobs.fxml";
+    public static final String SEARCH_RESULTS = "/views/seeker/SearchResults.fxml";
+    public static final String NO_MATCHING_JOBS = "/views/seeker/NoMatchingJobs.fxml";
+    public static final String JOB_DETAILS = "/views/seeker/JobDetails.fxml";
+    public static final String JOB_DETAILS_SEEKER = "/views/seeker/JobDetailsSeeker.fxml";
+    public static final String JOB_DETAILS_CLOSED = "/views/seeker/JobDetailsClosed.fxml";
+    public static final String APPLY_DIALOG = "/views/seeker/ApplyToJobDialog.fxml";
+    public static final String APPLICATION_SENT_DIALOG = "/views/seeker/ApplicationSentDialog.fxml";
+    public static final String ALREADY_APPLIED_DIALOG = "/views/seeker/AlreadyAppliedDialog.fxml";
+    public static final String SIGN_IN_REQUIRED_DIALOG = "/views/seeker/SignInRequiredDialog.fxml";
+    public static final String EXPERIENCE_LEVEL_DIALOG = "/views/seeker/ExperienceLevelDialog.fxml";
+
     public static final String ADMIN_FIND_USER = "/views/admin/find-user.fxml";
     public static final String PROMOTE_DIALOG = "/views/admin/promote-dialog.fxml";
     public static final String ASSIGN_DIALOG  = "/views/admin/assign-dialog.fxml";

@@ -341,7 +341,148 @@
 .btn-muted:disabled {
     -fx-opacity: 1;
 }
+/* Seeker and job discovery styles, Member 2 */
 
+.hero-banner {
+    -fx-background-color: -fx-primary;
+    -fx-background-radius: 20;
+    -fx-padding: 32;
+}
+
+.hero-eyebrow {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter 24pt Medium";
+}
+
+.hero-heading {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-family: "Inter 24pt SemiBold";
+}
+
+.hero-subtitle {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.search-bar {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 12;
+    -fx-padding: 10 14;
+}
+
+.search-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.chip-category {
+    -fx-background-color: white;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 12px;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.chip-category-active {
+    -fx-background-color: -fx-primary;
+    -fx-background-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.search-field {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12;
+    -fx-prompt-text-fill: -fx-text-muted;
+}
+
+.search-field:focused {
+    -fx-border-color: -fx-primary;
+}
+
+.badge-active {
+    -fx-background-color: #e7f6ec;
+    -fx-text-fill: -fx-success;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-info {
+    -fx-background-color: #eff4ff;
+    -fx-text-fill: -fx-primary;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-urgent {
+    -fx-background-color: #fdecec;
+    -fx-text-fill: -fx-danger;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-closed {
+    -fx-background-color: #fdecec;
+    -fx-text-fill: -fx-danger;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-draft {
+    -fx-background-color: #eef2f7;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.badge-warning {
+    -fx-background-color: #fdf3e3;
+    -fx-text-fill: -fx-warning;
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-padding: 4 10;
+    -fx-background-radius: 6;
+}
+
+.closed-note {
+    -fx-text-fill: -fx-danger;
+    -fx-font-size: 13px;
+}
+
+.seeker-dialog-card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 20;
+    -fx-padding: 32;
+}
+
+.seeker-dialog-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text;
+}
 
 .dialog-card {
     -fx-background-color: white;
@@ -352,6 +493,12 @@
 .dialog-title {
     -fx-font-size: 22px;
     -fx-font-weight: bold;
+    -fx-text-fill: -fx-text;
+}
+
+.job-card-title {
+    -fx-font-size: 24px;
+    -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: -fx-text;
 }
 
@@ -461,9 +608,16 @@
 .dialog-btn-danger:hover {
     -fx-background-color: #b91c1c;
 }
+
 /* ---------- Review Company Details dialog (Fig. 65) ---------- */
 .dialog-label {
     -fx-font-size: 10px;
+    -fx-font-family: "Inter 24pt SemiBold";
+    -fx-text-fill: -fx-text;
+}
+
+.job-card-salary {
+    -fx-font-size: 19px;
     -fx-font-family: "Inter 24pt SemiBold";
     -fx-text-fill: -fx-text;
 }
@@ -490,6 +644,7 @@
     -fx-font-size: 9px;
     -fx-text-fill: -fx-danger;
 }
+
 /* ---------- Company Logo dialog (Fig. 71) ---------- */
 .dialog-file-name {
     -fx-font-size: 11px;

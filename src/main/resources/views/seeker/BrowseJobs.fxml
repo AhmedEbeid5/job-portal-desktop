@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="page" xmlns:fx="http://javafx.com/fxml">
+    <content>
+    <VBox spacing="18">
+    <padding>
+        <Insets top="24" right="40" bottom="24" left="40"/>
+    </padding>
+
+    <Label text="Explore your next opportunity" styleClass="page-title"/>
+    <Label text="Browse open roles before you create an account." styleClass="muted"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by job title or company name" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="searchButton" text="Search" styleClass="btn-primary"/>
+        <Button fx:id="clearButton" text="Clear all" styleClass="btn-outline"/>
+    </HBox>
+
+    <HBox spacing="20" alignment="TOP_LEFT">
+
+        <fx:include fx:id="filtersSidebar" source="FiltersSidebar.fxml"/>
+
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <Label text="Open roles · Most recent first" styleClass="muted-small"/>
+            <VBox fx:id="jobsList" spacing="12"/>
+            <VBox spacing="8" styleClass="card">
+                <Label text="Your next chapter starts here." styleClass="preview-title"/>
+                <Label text="Browse freely. Sign in when you're ready to save a role or apply." styleClass="muted" wrapText="true"/>
+                <HBox>
+                    <Button fx:id="ctaSignInButton" text="Sign in to get started" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+    </HBox>
+
+    </VBox>
+    </content>
+</ScrollPane>
