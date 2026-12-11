@@ -20,11 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #F8FAFC;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
-    <stylesheets>
-        <URL value="@../../styles/scrollbar-style.css" />
-        <URL value="@../../styles/checkbox-style.css" />
-    </stylesheets>
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <ScrollPane fitToWidth="true" style="-fx-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
@@ -33,40 +29,28 @@
                         <Insets bottom="48.0" left="64.0" right="64.0" top="36.0" />
                     </padding>
                     <children>
-                        <Label text="Create a job" textFill="#0F172A">
-                            <font>
-                                <Font name="Calibri Bold" size="30.0" />
-                            </font>
+                        <Label styleClass="hero-title" text="Create a job">
                             <VBox.margin>
                                 <Insets bottom="8.0" />
                             </VBox.margin>
                         </Label>
-                        <Label text="New jobs start as DRAFT with 0 applications and belong to Northstar." textFill="#64748B">
-                            <font>
-                                <Font name="Calibri" size="14.0" />
-                            </font>
+                        <Label styleClass="m3-meta" text="New jobs start as DRAFT with 0 applications and belong to Northstar.">
                             <VBox.margin>
                                 <Insets bottom="24.0" />
                             </VBox.margin>
                         </Label>
 
-                        <VBox styleClass="pane-primary" stylesheets="@../../styles/pane-style.css" VBox.vgrow="ALWAYS">
+                        <VBox styleClass="card" VBox.vgrow="ALWAYS">
                             <padding>
                                 <Insets bottom="32.0" left="32.0" right="32.0" top="24.0" />
                             </padding>
                             <children>
                                 <HBox alignment="CENTER_LEFT">
                                     <children>
-                                        <Label text="Northstar · New listing" textFill="#0F172A">
-                                            <font>
-                                                <Font name="Calibri Bold" size="16.0" />
-                                            </font>
+                                        <Label styleClass="m3-role" text="Northstar · New listing">
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Label text="* Required fields · Saves as DRAFT" textFill="#64748B">
-                                            <font>
-                                                <Font name="Calibri" size="12.0" />
-                                            </font>
+                                        <Label styleClass="m3-small" text="* Required fields · Saves as DRAFT">
                                         </Label>
                                     </children>
                                     <VBox.margin>
@@ -90,115 +74,67 @@
                                     <children>
                                         <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
                                             <children>
-                                                <Label text="Job title *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Job title *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Product designer — New role" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Product designer — New role">
                                                 </TextField>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
                                             <children>
-                                                <Label text="Location *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Location *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Washington, DC" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Washington, DC">
                                                 </TextField>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
                                             <children>
-                                                <Label text="Work type *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Work type *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Hybrid ▾" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Hybrid ▾">
                                                 </TextField>
                                             </children>
                                         </VBox>
 
                                         <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                             <children>
-                                                <Label text="Job type *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Job type *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Full-time ▾" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Full-time ▾">
                                                 </TextField>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                             <children>
-                                                <Label text="Category *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Category *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Design ▾" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Design ▾">
                                                 </TextField>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                             <children>
-                                                <Label text="Experience *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Experience *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="3-5 years ▾" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="3-5 years ▾">
                                                 </TextField>
                                             </children>
                                         </VBox>
 
                                         <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
                                             <children>
-                                                <Label text="Minimum salary *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Minimum salary *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="95000" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="95000">
                                                 </TextField>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                             <children>
-                                                <Label text="Maximum salary *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Maximum salary *">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="125000" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="125000">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -213,29 +149,17 @@
                                             <children>
                                                 <VBox spacing="6.0" GridPane.columnIndex="0">
                                                     <children>
-                                                        <Label text="Currency *" textFill="#0F172A">
-                                                            <font>
-                                                                <Font name="Calibri Bold" size="13.0" />
-                                                            </font>
+                                                        <Label text="Currency *">
                                                         </Label>
-                                                        <TextField maxWidth="Infinity" prefHeight="38.0" promptText="USD ▾" stylesheets="@../../styles/textfield-style.css">
-                                                            <font>
-                                                                <Font name="Calibri" size="14.0" />
-                                                            </font>
+                                                        <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="USD ▾">
                                                         </TextField>
                                                     </children>
                                                 </VBox>
                                                 <VBox spacing="6.0" GridPane.columnIndex="1">
                                                     <children>
-                                                        <Label text="Salary period *" textFill="#0F172A">
-                                                            <font>
-                                                                <Font name="Calibri Bold" size="13.0" />
-                                                            </font>
+                                                        <Label text="Salary period *">
                                                         </Label>
-                                                        <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Year ▾" stylesheets="@../../styles/textfield-style.css">
-                                                            <font>
-                                                                <Font name="Calibri" size="14.0" />
-                                                            </font>
+                                                        <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Year ▾">
                                                         </TextField>
                                                     </children>
                                                 </VBox>
@@ -244,70 +168,40 @@
 
                                         <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
                                             <children>
-                                                <Label text="Description *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Description *">
                                                 </Label>
-                                                <TextArea maxWidth="Infinity" prefHeight="90.0" promptText="Design thoughtful digital products with our collaborative product and engineering teams." stylesheets="@../../styles/textfield-style.css" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="Design thoughtful digital products with our collaborative product and engineering teams." wrapText="true">
                                                 </TextArea>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
                                             <children>
-                                                <Label text="Requirements *" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Requirements *">
                                                 </Label>
-                                                <TextArea maxWidth="Infinity" prefHeight="90.0" promptText="3+ years in product design; strong interaction design, research and Figma skills." stylesheets="@../../styles/textfield-style.css" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="3+ years in product design; strong interaction design, research and Figma skills." wrapText="true">
                                                 </TextArea>
                                             </children>
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
                                             <children>
-                                                <Label text="Benefits" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Benefits">
                                                 </Label>
-                                                <TextArea maxWidth="Infinity" prefHeight="90.0" promptText="Health coverage, flexible hours and an annual learning budget." stylesheets="@../../styles/textfield-style.css" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="Health coverage, flexible hours and an annual learning budget." wrapText="true">
                                                 </TextArea>
                                             </children>
                                         </VBox>
 
                                         <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="4">
                                             <children>
-                                                <Label text="Listing options" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Listing options">
                                                 </Label>
                                                 <HBox alignment="CENTER_LEFT" spacing="16.0">
                                                     <children>
-                                                        <CheckBox mnemonicParsing="false" stylesheets="@../../styles/checkbox-style.css" text="Featured" textFill="#1E293B">
-                                                            <font>
-                                                                <Font name="Calibri" size="13.0" />
-                                                            </font>
+                                                        <CheckBox mnemonicParsing="false" text="Featured">
                                                         </CheckBox>
-                                                        <CheckBox mnemonicParsing="false" stylesheets="@../../styles/checkbox-style.css" text="Urgent" textFill="#1E293B">
-                                                            <font>
-                                                                <Font name="Calibri" size="13.0" />
-                                                            </font>
+                                                        <CheckBox mnemonicParsing="false" text="Urgent">
                                                         </CheckBox>
-                                                        <CheckBox mnemonicParsing="false" stylesheets="@../../styles/checkbox-style.css" text="Remote" textFill="#1E293B">
-                                                            <font>
-                                                                <Font name="Calibri" size="13.0" />
-                                                            </font>
+                                                        <CheckBox mnemonicParsing="false" text="Remote">
                                                         </CheckBox>
                                                     </children>
                                                     <padding>
@@ -318,15 +212,9 @@
                                         </VBox>
                                         <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="4">
                                             <children>
-                                                <Label text="Application deadline" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.0" />
-                                                    </font>
+                                                <Label text="Application deadline">
                                                 </Label>
-                                                <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Dec 31, 2026" stylesheets="@../../styles/textfield-style.css">
-                                                    <font>
-                                                        <Font name="Calibri" size="14.0" />
-                                                    </font>
+                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Dec 31, 2026">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -338,34 +226,14 @@
 
                                 <HBox alignment="CENTER_LEFT" spacing="12.0">
                                     <children>
-                                        <Label text="Drafts are private until activated." textFill="#64748B">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Drafts are private until activated.">
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-primary" text="Cancel">
-                                            <stylesheets>
-                                                <URL value="@../../styles/button-style.css" />
-                                                <URL value="@../../styles/button-style2.css" />
-                                            </stylesheets>
-                                            <font>
-                                                <Font size="10.0" />
-                                            </font>
+                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Cancel">
                                         </Button>
-                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="145.0" styleClass="btn-primary" text="Check validation">
-                                            <stylesheets>
-                                                <URL value="@../../styles/button-style.css" />
-                                                <URL value="@../../styles/button-style2.css" />
-                                            </stylesheets>
-                                            <font>
-                                                <Font size="10.0" />
-                                            </font>
+                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="145.0" styleClass="btn-outline" text="Check validation">
                                         </Button>
-                                        <Button id="button-style" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" stylesheets="@../../styles/button-style.css" text="Save draft" textFill="#FFFFFF">
-                                            <font>
-                                                <Font name="Calibri Bold" size="14.0" />
-                                            </font>
+                                        <Button mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Save draft">
                                             <padding>
                                                 <Insets left="18.0" right="18.0" />
                                             </padding>

@@ -13,6 +13,6 @@
       <Label prefHeight="39.0" prefWidth="536.0" styleClass="m3-dialog-title" text="Application withdrawn" />
       <Label prefHeight="46.0" styleClass="m3-dialog-body" text="Your application has been removed from this process. The job’s application count has decreased by one." wrapText="true" />
       <Button fx:id="backToAppBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Back to my applications" />
-      <Button fx:id="doneBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Done" />
+      <Button fx:id="doneBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Done" />
    </children>
 </VBox>

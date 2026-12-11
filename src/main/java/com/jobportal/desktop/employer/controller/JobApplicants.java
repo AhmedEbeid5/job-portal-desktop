@@ -180,28 +180,23 @@ public class JobApplicants {
             private final Button viewApplicationButton = new Button("View application");
 
             {
-                candidateLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 14));
+                candidateLabel.setFont(Font.font("Inter 24pt SemiBold", 14));
                 candidateLabel.setTextFill(Color.web("#0F172A"));
                 candidateLabel.setAlignment(Pos.CENTER_LEFT);
 
-                emailLabel.setFont(Font.font("Calibri", 13.5));
+                emailLabel.setFont(Font.font("Inter 24pt", 13.5));
                 emailLabel.setTextFill(Color.web("#64748B"));
                 emailLabel.setAlignment(Pos.CENTER_LEFT);
 
-                appliedAtLabel.setFont(Font.font("Calibri", 13.5));
+                appliedAtLabel.setFont(Font.font("Inter 24pt", 13.5));
                 appliedAtLabel.setTextFill(Color.web("#64748B"));
                 appliedAtLabel.setAlignment(Pos.CENTER_LEFT);
 
-                statusLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 12.5));
+                statusLabel.setFont(Font.font("Inter 24pt SemiBold", 12.5));
                 statusLabel.setTextFill(Color.web("#2563EB"));
                 statusLabel.setAlignment(Pos.CENTER_LEFT);
-
-                var btnCss = getClass().getResource("/styles/button-style2.css");
-                if (btnCss != null) {
-                    viewApplicationButton.getStylesheets().add(btnCss.toExternalForm());
-                }
-                viewApplicationButton.getStyleClass().add("btn-primary");
-                viewApplicationButton.setFont(Font.font("Calibri", FontWeight.BOLD, 13));
+                viewApplicationButton.getStyleClass().add("btn-outline");
+                viewApplicationButton.setFont(Font.font("Inter 24pt SemiBold", 13));
 
                 GridPane.setHalignment(candidateLabel, HPos.LEFT);
                 GridPane.setHalignment(emailLabel, HPos.LEFT);

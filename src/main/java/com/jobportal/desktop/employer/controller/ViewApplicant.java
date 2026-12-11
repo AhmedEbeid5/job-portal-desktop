@@ -1,21 +1,15 @@
 package com.jobportal.desktop.employer.controller;
 
+import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.paint.Color;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -146,28 +140,13 @@ public class ViewApplicant {
 
     @FXML
     private void handleUpdateStatus(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(UPDATE_STATUS));
-            Parent root = loader.load();
-
-            UpdateApplicantStatus dialogController = loader.getController();
+        DialogHelper.show(UPDATE_STATUS, (UpdateApplicantStatus dialogController) -> {
             String name = candidateNameLabel.getText();
             UpdateApplicantStatus.ApplicantStatus initialStatus =
                     UpdateApplicantStatus.parseStatus(applicantStatusLabel.getText());
-
             dialogController.setApplicantInfo(name, jobTitle, initialStatus);
             dialogController.setOnSave(newStatus -> applyStatusStyle(newStatus.name()));
-
-            Stage dialogStage = new Stage();
-            dialogStage.initModality(Modality.APPLICATION_MODAL);
-            if (Router.getWindow() != null) {
-                dialogStage.initOwner(Router.getWindow());
-            }
-            dialogStage.setScene(new Scene(root));
-            dialogStage.showAndWait();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+        });
     }
 
     @FXML
@@ -188,29 +167,8 @@ public class ViewApplicant {
     }
 
     private void showNotesSavedDialog(String applicantName) {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/employer/notes-saved-dialog.fxml")
-            );
-            Parent root = loader.load();
-
-            NotesSavedDialogController dialogController = loader.getController();
-            dialogController.setApplicantName(applicantName);
-
-            Stage dialogStage = new Stage();
-            dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.initStyle(StageStyle.TRANSPARENT);
-            if (Router.getWindow() != null) {
-                dialogStage.initOwner(Router.getWindow());
-            }
-
-            Scene scene = new Scene(root);
-            scene.setFill(Color.TRANSPARENT);
-            dialogStage.setScene(scene);
-            dialogStage.showAndWait();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+        DialogHelper.show(NOTES_STATUS, (NotesSavedDialogController dialogController) ->
+                dialogController.setApplicantName(applicantName));
     }
 
     @FXML

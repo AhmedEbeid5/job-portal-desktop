@@ -13,6 +13,6 @@
         <Label prefHeight="39.0" prefWidth="536.0" styleClass="m3-dialog-title" text="Profile updated" />
         <Label prefHeight="46.0" styleClass="m3-dialog-body" text="Your job title, location, experience, bio and portfolio are ready for employers to view." wrapText="true" />
         <Button fx:id="viewProfileBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="View my profile" />
-        <Button fx:id="doneBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Done" />
+        <Button fx:id="doneBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Done" />
     </children>
 </VBox>

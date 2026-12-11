@@ -21,10 +21,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane fx:controller="com.jobportal.desktop.employer.controller.ContactAdmin" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #F8FAFC;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
-    <stylesheets>
-        <URL value="@../../styles/scrollbar-style.css" />
-    </stylesheets>
+<AnchorPane styleClass="page" fx:controller="com.jobportal.desktop.employer.controller.ContactAdmin" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <ScrollPane fitToWidth="true" style="-fx-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
@@ -33,18 +30,12 @@
                         <Insets bottom="48.0" left="64.0" right="64.0" top="0.0" />
                     </padding>
                     <children>
-                        <Label text="Contact Jobify" textFill="#0F172A" wrapText="true">
-                            <font>
-                                <Font name="Calibri Bold" size="30.0" />
-                            </font>
+                        <Label styleClass="hero-title" text="Contact Jobify" wrapText="true">
                             <VBox.margin>
                                 <Insets bottom="8.0" />
                             </VBox.margin>
                         </Label>
-                        <Label text="Have a question or an issue? Send the team a message." textFill="#64748B" wrapText="true">
-                            <font>
-                                <Font name="Calibri" size="14.0" />
-                            </font>
+                        <Label styleClass="m3-meta" text="Have a question or an issue? Send the team a message." wrapText="true">
                             <VBox.margin>
                                 <Insets bottom="24.0" />
                             </VBox.margin>
@@ -59,43 +50,28 @@
                                 <RowConstraints vgrow="ALWAYS" />
                             </rowConstraints>
                             <children>
-                                <VBox spacing="0.0" styleClass="pane-primary" stylesheets="@../../styles/pane-style.css" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <VBox spacing="0.0" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
                                     <padding>
                                         <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
                                     </padding>
                                     <children>
-                                        <Label text="Jordan Lee · jordan.lee@example.com" textFill="#64748B" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Jordan Lee · jordan.lee@example.com" wrapText="true">
                                             <VBox.margin>
                                                 <Insets bottom="16.0" />
                                             </VBox.margin>
                                         </Label>
 
-                                        <Label styleClass="input-label" stylesheets="@../../styles/textfield-style.css" text="Subject" textFill="#0F172A">
-                                            <font>
-                                                <Font name="Calibri Bold" size="13.0" />
-                                            </font>
+                                        <Label styleClass="field-label" text="Subject">
                                         </Label>
-                                        <TextField maxWidth="Infinity" prefHeight="38.0" promptText="Question about my application" stylesheets="@../../styles/textfield-style.css">
-                                            <font>
-                                                <Font name="Calibri" size="14.0" />
-                                            </font>
+                                        <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Question about my application">
                                             <VBox.margin>
                                                 <Insets bottom="18.0" />
                                             </VBox.margin>
                                         </TextField>
 
-                                        <Label styleClass="input-label" stylesheets="@../../styles/textfield-style.css" text="Message" textFill="#0F172A">
-                                            <font>
-                                                <Font name="Calibri Bold" size="13.0" />
-                                            </font>
+                                        <Label styleClass="field-label" text="Message">
                                         </Label>
-                                        <TextArea maxWidth="Infinity" prefHeight="110.0" promptText="Hi Jobify team, I have a question about my application. Could you help me understand the next steps?" stylesheets="@../../styles/textfield-style.css" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="14.0" />
-                                            </font>
+                                        <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="110.0" promptText="Hi Jobify team, I have a question about my application. Could you help me understand the next steps?" wrapText="true">
                                             <VBox.margin>
                                                 <Insets bottom="22.0" />
                                             </VBox.margin>
@@ -103,54 +79,35 @@
 
                                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                                             <children>
-                                                <Button id="button-style" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" stylesheets="@../../styles/button-style.css" text="Send message" textFill="#FFFFFF">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="14.0" />
-                                                    </font>
+                                                <Button mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Send message">
                                                     <padding>
                                                         <Insets left="18.0" right="18.0" />
                                                     </padding>
                                                 </Button>
                                                 <Button fx:id="cancel" onAction="#cancel"
-                                                        mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-primary" text="Cancel">
-                                                    <stylesheets>
-                                                        <URL value="@../../styles/button-style.css" />
-                                                        <URL value="@../../styles/button-style2.css" />
-                                                    </stylesheets>
-                                                    <font>
-                                                        <Font size="10.0" />
-                                                    </font>
+                                                        mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Cancel">
                                                 </Button>
                                             </children>
                                         </HBox>
                                     </children>
                                 </VBox>
 
-                                <VBox spacing="12.0" styleClass="pane-primary" stylesheets="@../../styles/pane-style.css" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
                                     <padding>
                                         <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
                                     </padding>
                                     <children>
-                                        <Label text="I'm here to help." textFill="#0F172A" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri Bold" size="17.0" />
-                                            </font>
+                                        <Label text="I'm here to help." wrapText="true">
                                         </Label>
                                         <TextFlow>
                                             <children>
                                                 <Text fill="#64748B" text="Send a question or report an issue while you're signed in. Your name and email are included so the team can follow up.">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.5" />
-                                                    </font>
                                                 </Text>
                                             </children>
                                         </TextFlow>
                                         <TextFlow>
                                             <children>
                                                 <Text fill="#64748B" text="Please don't include your password or sensitive account details.">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
                                                 </Text>
                                             </children>
                                         </TextFlow>

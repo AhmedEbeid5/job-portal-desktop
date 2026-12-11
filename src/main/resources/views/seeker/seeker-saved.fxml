@@ -23,7 +23,7 @@
                 <Insets top="24.0" />
             </VBox.margin>
             <children>
-                <VBox fx:id="contentVbox" VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="16.0" styleClass="m3-card">
+                <VBox fx:id="contentVbox" VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="16.0" styleClass="card">
                     <children>
                         <Label fx:id="noAppLabel" prefHeight="36.0" styleClass="m3-empty-title" text="Keep your next move close.">
                         </Label>

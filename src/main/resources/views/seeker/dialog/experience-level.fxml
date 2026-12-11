@@ -15,6 +15,6 @@
         <Button fx:id="entryBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Entry-level" />
         <Button fx:id="midBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Mid-level" />
       <Button fx:id="seniorBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Senior" />
-      <Button fx:id="cancelBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Cancel" />
+      <Button fx:id="cancelBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Cancel" />
     </children>
 </VBox>

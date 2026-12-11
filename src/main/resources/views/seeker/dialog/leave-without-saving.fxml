@@ -13,6 +13,6 @@
         <Label prefHeight="39.0" prefWidth="536.0" styleClass="m3-dialog-title" text="Leave without saving?" />
         <Label styleClass="m3-dialog-body" text="Your unsaved profile changes will be discarded. Stay here to keep editing." wrapText="true" />
         <Button fx:id="discardBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-danger" text="Discard changes" />
-        <Button fx:id="keepEditingBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Keep editing" />
+        <Button fx:id="keepEditingBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Keep editing" />
     </children>
 </VBox>

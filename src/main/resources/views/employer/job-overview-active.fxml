@@ -14,13 +14,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0"
-            xmlns="http://javafx.com/javafx/27.0.1.1"
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/27.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.jobportal.desktop.employer.controller.JobOverview">
-    <stylesheets>
-        <URL value="@../../styles/scrollbar-style.css" />
-    </stylesheets>
 
     <children>
         <ScrollPane fitToWidth="true"
@@ -40,18 +37,11 @@
                         <!-- Page Header -->
                         <VBox spacing="4.0">
                             <children>
-                                <Label fx:id="pageTitleLabel" text="Product designer" wrapText="true">
-                                    <font>
-                                        <Font name="Calibri Bold" size="24.0" />
-                                    </font>
+                                <Label styleClass="m3-job-title" fx:id="pageTitleLabel" text="Product designer" wrapText="true">
                                 </Label>
-                                <Label fx:id="breadcrumbSubtitleLabel"
+                                <Label styleClass="m3-small" fx:id="breadcrumbSubtitleLabel"
                                        text="Northstar · Job overview"
-                                       textFill="#949494"
                                        wrapText="true">
-                                    <font>
-                                        <Font name="Calibri" size="13.0" />
-                                    </font>
                                 </Label>
                             </children>
                         </VBox>
@@ -65,14 +55,10 @@
                                 <Insets top="12.0" right="18.0" bottom="12.0" left="18.0" />
                             </padding>
                             <children>
-                                <Label fx:id="statusBannerLabel"
+                                <Label styleClass="m3-field-label text-primary" fx:id="statusBannerLabel"
                                        text="Your job is private, Activate when you are ready."
-                                       textFill="#2563eb"
                                        wrapText="true"
                                        HBox.hgrow="ALWAYS">
-                                    <font>
-                                        <Font name="Calibri Bold" size="14.0" />
-                                    </font>
                                 </Label>
                             </children>
                         </HBox>
@@ -80,8 +66,7 @@
                         <!-- Summary Card -->
                         <VBox maxWidth="Infinity"
                               spacing="16.0"
-                              styleClass="pane-primary"
-                              stylesheets="@../../styles/pane-style.css">
+                              styleClass="card">
                             <padding>
                                 <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
                             </padding>
@@ -90,18 +75,11 @@
                                     <children>
                                         <VBox spacing="4.0" HBox.hgrow="ALWAYS">
                                             <children>
-                                                <Label fx:id="jobTitleCardLabel" text="Product designer" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="20.0" />
-                                                    </font>
+                                                <Label styleClass="m3-card-title" fx:id="jobTitleCardLabel" text="Product designer" wrapText="true">
                                                 </Label>
                                                 <Label fx:id="jobMetaLabel"
                                                        text="Northstar · Remote · Full-time"
-                                                       textFill="#838383"
                                                        wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
                                                 </Label>
                                             </children>
                                         </VBox>
@@ -122,63 +100,38 @@
                                     <children>
                                         <VBox spacing="4.0" GridPane.columnIndex="0">
                                             <children>
-                                                <Label text="Status" textFill="#838383">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
+                                                <Label text="Status">
                                                 </Label>
                                                 <Label fx:id="status"
                                                        text="DRAFT"
-                                                       textFill="#2563eb"
                                                        wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="15.0" />
-                                                    </font>
                                                 </Label>
                                             </children>
                                         </VBox>
 
                                         <VBox spacing="4.0" GridPane.columnIndex="1">
                                             <children>
-                                                <Label text="Applicants" textFill="#838383">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
+                                                <Label text="Applicants">
                                                 </Label>
                                                 <Label fx:id="applicantsCountLabel" text="24" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="15.0" />
-                                                    </font>
                                                 </Label>
                                             </children>
                                         </VBox>
 
                                         <VBox spacing="4.0" GridPane.columnIndex="2">
                                             <children>
-                                                <Label text="Salary" textFill="#838383">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
+                                                <Label text="Salary">
                                                 </Label>
                                                 <Label fx:id="salaryValueLabel" text="USD 95,000–125,000 / year" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="15.0" />
-                                                    </font>
                                                 </Label>
                                             </children>
                                         </VBox>
 
                                         <VBox spacing="4.0" GridPane.columnIndex="3">
                                             <children>
-                                                <Label text="Deadline" textFill="#838383">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
+                                                <Label text="Deadline">
                                                 </Label>
                                                 <Label fx:id="deadlineValueLabel" text="Dec 20, 2026" wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="15.0" />
-                                                    </font>
                                                 </Label>
                                             </children>
                                         </VBox>
@@ -201,48 +154,29 @@
                                 <!-- About the role Card -->
                                 <VBox maxWidth="Infinity"
                                       spacing="12.0"
-                                      styleClass="pane-primary"
-                                      stylesheets="@../../styles/pane-style.css"
+                                      styleClass="card"
                                       GridPane.columnIndex="0">
                                     <padding>
                                         <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
                                     </padding>
                                     <children>
                                         <Label text="About the role">
-                                            <font>
-                                                <Font name="Calibri Bold" size="18.0" />
-                                            </font>
                                         </Label>
                                         <Label fx:id="aboutRoleLabel"
                                                text="Help Northstar make complex work feel simple. Partner with product and engineering to take new experiences from discovery through launch."
-                                               textFill="#555555"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="14.0" />
-                                            </font>
                                         </Label>
                                         <Label fx:id="experienceLabel"
                                                text="Design · 3-5 years experience"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri Bold" size="14.0" />
-                                            </font>
                                         </Label>
                                         <Label fx:id="requirementsLabel"
                                                text="Requirements: interaction design, research, prototyping and a portfolio of shipped digital products."
-                                               textFill="#555555"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.5" />
-                                            </font>
                                         </Label>
                                         <Label fx:id="benefitsLabel"
                                                text="Benefits: health coverage, flexible hours and a learning budget."
-                                               textFill="#555555"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.5" />
-                                            </font>
                                         </Label>
                                     </children>
                                 </VBox>
@@ -250,25 +184,17 @@
                                 <!-- Manage this listing Card -->
                                 <VBox maxWidth="Infinity"
                                       spacing="12.0"
-                                      styleClass="pane-primary"
-                                      stylesheets="@../../styles/pane-style.css"
+                                      styleClass="card"
                                       GridPane.columnIndex="1">
                                     <padding>
                                         <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
                                     </padding>
                                     <children>
                                         <Label text="Manage this listing">
-                                            <font>
-                                                <Font name="Calibri Bold" size="18.0" />
-                                            </font>
                                         </Label>
                                         <Label fx:id="manageNoteLabel"
                                                text="Status changes preserve all existing applications. You can only manage jobs assigned to Northstar."
-                                               textFill="#838383"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
                                         </Label>
 
                                         <Button fx:id="reviewApplicantsButton"
@@ -276,10 +202,6 @@
                                                 onAction="#handleReviewApplicants"
                                                 styleClass="btn-primary"
                                                 text="Review applicants">
-                                            <stylesheets>
-                                                <URL value="@../../styles/button-style.css" />
-                                                <URL value="@../../styles/button-style2.css" />
-                                            </stylesheets>
                                         </Button>
 
                                         <HBox spacing="8.0" alignment="CENTER_LEFT">
@@ -289,30 +211,18 @@
                                                         onAction="#handleActivate"
                                                         styleClass="btn-primary"
                                                         text="Activate">
-                                                    <stylesheets>
-                                                        <URL value="@../../styles/button-style.css" />
-                                                        <URL value="@../../styles/button-style2.css" />
-                                                    </stylesheets>
                                                 </Button>
                                                 <Button fx:id="closeJobButton"
                                                         mnemonicParsing="false"
                                                         onAction="#handleCloseJob"
-                                                        styleClass="btn-primary"
+                                                        styleClass="btn-outline"
                                                         text="Close job">
-                                                    <stylesheets>
-                                                        <URL value="@../../styles/button-style.css" />
-                                                        <URL value="@../../styles/button-style2.css" />
-                                                    </stylesheets>
                                                 </Button>
                                                 <Button fx:id="moveToDraftButton"
                                                         mnemonicParsing="false"
                                                         onAction="#handleMoveToDraft"
-                                                        styleClass="btn-primary"
+                                                        styleClass="btn-outline"
                                                         text="Move to draft">
-                                                    <stylesheets>
-                                                        <URL value="@../../styles/button-style.css" />
-                                                        <URL value="@../../styles/button-style2.css" />
-                                                    </stylesheets>
                                                 </Button>
                                             </children>
                                         </HBox>
@@ -320,12 +230,8 @@
                                         <Button fx:id="backToCompanyJobsButton"
                                                 mnemonicParsing="false"
                                                 onAction="#handleBackToCompanyJobs"
-                                                styleClass="btn-primary"
+                                                styleClass="btn-outline"
                                                 text="Back to company jobs">
-                                            <stylesheets>
-                                                <URL value="@../../styles/button-style.css" />
-                                                <URL value="@../../styles/button-style2.css" />
-                                            </stylesheets>
                                         </Button>
                                     </children>
                                 </VBox>

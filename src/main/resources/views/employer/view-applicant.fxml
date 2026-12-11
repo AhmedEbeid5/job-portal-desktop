@@ -14,17 +14,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0"
-            xmlns="http://javafx.com/javafx/27.0.1.1"
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/27.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.jobportal.desktop.employer.controller.ViewApplicant"
             >
-    <stylesheets>
-        <URL value="@../../styles/scrollbar-style.css" />
-        <URL value="@../../styles/button-style.css" />
-        <URL value="@../../styles/button-style2.css" />
-        <URL value="@../../styles/pane-style.css" />
-    </stylesheets>
 
     <children>
         <ScrollPane fitToWidth="true"
@@ -44,18 +38,11 @@
                         <!-- Page Header -->
                         <VBox spacing="3.0">
                             <children>
-                                <Label text="Candidate application" textFill="#0F172A">
-                                    <font>
-                                        <Font name="Calibri Bold" size="24.0" />
-                                    </font>
+                                <Label styleClass="m3-job-title" text="Candidate application">
                                 </Label>
-                                <Label fx:id="headerSubtitleLabel"
+                                <Label styleClass="m3-small" fx:id="headerSubtitleLabel"
                                        text="Sam Rivera · Product designer · Northstar"
-                                       textFill="#64748B"
                                        wrapText="true">
-                                    <font>
-                                        <Font name="Calibri" size="13.0" />
-                                    </font>
                                 </Label>
                             </children>
                         </VBox>
@@ -74,52 +61,33 @@
                                 <!-- Left Column: Applicant Card Only -->
                                 <VBox maxWidth="Infinity"
                                       spacing="12.0"
-                                      styleClass="pane-primary"
+                                      styleClass="card"
                                       GridPane.columnIndex="0">
                                     <padding>
                                         <Insets top="22.0" right="24.0" bottom="22.0" left="24.0" />
                                     </padding>
                                     <children>
-                                        <Label fx:id="candidateNameLabel"
-                                               text="Sam Rivera"
-                                               textFill="#0F172A">
-                                            <font>
-                                                <Font name="Calibri Bold" size="20.0" />
-                                            </font>
+                                        <Label styleClass="m3-card-title" fx:id="candidateNameLabel"
+                                               text="Sam Rivera">
                                         </Label>
 
-                                        <Label fx:id="candidateMetaLabel"
+                                        <Label styleClass="m3-small" fx:id="candidateMetaLabel"
                                                text="Product designer · Washington, DC · 5 years experience"
-                                               textFill="#64748B"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.5" />
-                                            </font>
                                         </Label>
 
                                         <HBox spacing="18.0" alignment="CENTER_LEFT">
                                             <children>
                                                 <Label fx:id="candidateEmailLabel"
-                                                       text="sam.rivera@example.com"
-                                                       textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
+                                                       text="sam.rivera@example.com">
                                                 </Label>
                                                 <Label fx:id="candidatePhoneLabel"
-                                                       text="+1 202 555 0146"
-                                                       textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
+                                                       text="+1 202 555 0146">
                                                 </Label>
                                             </children>
                                         </HBox>
 
-                                        <Label text="Profile" textFill="#0F172A">
-                                            <font>
-                                                <Font name="Calibri Bold" size="13.5" />
-                                            </font>
+                                        <Label text="Profile">
                                             <VBox.margin>
                                                 <Insets top="4.0" />
                                             </VBox.margin>
@@ -127,11 +95,7 @@
 
                                         <Label fx:id="candidateProfileLabel"
                                                text="Product designer focused on accessible, thoughtful tools. I bring research and interaction design together to help teams ship useful, inclusive products."
-                                               textFill="#475569"
                                                wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.5" />
-                                            </font>
                                         </Label>
 
                                         <HBox spacing="10.0" alignment="CENTER_LEFT">
@@ -141,28 +105,18 @@
                                             <children>
                                                 <Button fx:id="portfolioButton"
                                                         mnemonicParsing="false"
-
-                                                        style="-fx-background-color: #FFFFFF; -fx-text-fill: #0F172A; -fx-border-color: #CBD5E1; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-cursor: hand;"
-                                                        text="Portfolio: samrivera.design">
+                                                        text="Portfolio: samrivera.design" styleClass="btn-outline">
                                                     <padding>
                                                         <Insets top="8.0" right="14.0" bottom="8.0" left="14.0" />
                                                     </padding>
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="12.5" />
-                                                    </font>
                                                 </Button>
 
                                                 <Button fx:id="resumeButton"
                                                         mnemonicParsing="false"
-
-                                                        style="-fx-background-color: #FFFFFF; -fx-text-fill: #0F172A; -fx-border-color: #CBD5E1; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-cursor: hand;"
-                                                        text="Sam_Rivera_Resume.pdf">
+                                                        text="Sam_Rivera_Resume.pdf" styleClass="btn-outline">
                                                     <padding>
                                                         <Insets top="8.0" right="14.0" bottom="8.0" left="14.0" />
                                                     </padding>
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="12.5" />
-                                                    </font>
                                                 </Button>
                                             </children>
                                         </HBox>
@@ -174,23 +128,16 @@
                                     <children>
 
                                         <!-- Application Status Card -->
-                                        <VBox spacing="10.0" styleClass="pane-primary">
+                                        <VBox spacing="10.0" styleClass="card">
                                             <padding>
                                                 <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
                                             </padding>
                                             <children>
-                                                <Label text="Application status" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="17.0" />
-                                                    </font>
+                                                <Label text="Application status">
                                                 </Label>
 
                                                 <Label fx:id="applicantStatusLabel"
-                                                       text="PENDING"
-                                                       textFill="#2563EB">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="13.5" />
-                                                    </font>
+                                                       text="PENDING">
                                                 </Label>
 
                                                 <Button fx:id="changeApplicantStatusButton"
@@ -204,43 +151,28 @@
                                                 </Button>
 
                                                 <Label text="PENDING → IN_REVIEW → INTERVIEW&#10;Then HIRED or REJECTED."
-                                                       textFill="#64748B"
                                                        wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="12.0" />
-                                                    </font>
                                                 </Label>
                                             </children>
                                         </VBox>
 
                                         <!-- Employer Notes Card -->
-                                        <VBox spacing="10.0" styleClass="pane-primary">
+                                        <VBox spacing="10.0" styleClass="card">
                                             <padding>
                                                 <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
                                             </padding>
                                             <children>
-                                                <Label text="Employer notes" textFill="#0F172A">
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="17.0" />
-                                                    </font>
+                                                <Label text="Employer notes">
                                                 </Label>
 
                                                 <Label text="Visible only to your hiring team."
-                                                       textFill="#64748B"
                                                        wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="12.5" />
-                                                    </font>
                                                 </Label>
 
-                                                <TextArea fx:id="employerNotesArea"
+                                                <TextArea styleClass="input-area" fx:id="employerNotesArea"
                                                           prefRowCount="4"
                                                           promptText="Resume received. Review the portfolio before scheduling a conversation."
-                                                          stylesheets="@../../styles/textfield-style.css"
                                                           wrapText="true">
-                                                    <font>
-                                                        <Font name="Calibri" size="13.0" />
-                                                    </font>
                                                 </TextArea>
 
                                                 <Button fx:id="saveNotesButton"
@@ -256,15 +188,12 @@
                                             <children>
                                                 <Button fx:id="backToApplicantsButton"
                                                         mnemonicParsing="false"
-                                                        styleClass="btn-primary"
+                                                        styleClass="btn-outline"
                                                         onAction="#handleBackToApplicants"
                                                         text="Back to applicants">
                                                     <padding>
                                                         <Insets top="8.0" right="14.0" bottom="8.0" left="14.0" />
                                                     </padding>
-                                                    <font>
-                                                        <Font name="Calibri Bold" size="12.5" />
-                                                    </font>
                                                 </Button>
                                             </children>
                                         </HBox>

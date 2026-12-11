@@ -14,6 +14,6 @@
       <Label prefHeight="46.0" styleClass="m3-dialog-body" text="This removes your application from the hiring process and reduces this job’s application count by one. Cancelling leaves everything unchanged." wrapText="true" />
       <Label styleClass="m3-dialog-emphasis" text="Product designer · Northstar" />
       <Button fx:id="withdrawBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-danger" text="Withdraw application" />
-      <Button fx:id="keepBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Keep application" />
+      <Button fx:id="keepBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Keep application" />
    </children>
 </VBox>

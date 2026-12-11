@@ -12,16 +12,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefWidth="540.0"
-            prefHeight="450.0"
-            style="-fx-background-color: #FFFFFF; -fx-background-radius: 10.0; -fx-border-color: #E2E8F0; -fx-border-radius: 10.0;"
-            xmlns="http://javafx.com/javafx/27.0.1.1"
+<AnchorPane styleClass="card" prefWidth="540.0"
+           
+            xmlns="http://javafx.com/javafx/27.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.jobportal.desktop.employer.controller.UpdateApplicantStatus">
-    <stylesheets>
-        <URL value="@../../styles/button-style.css" />
-        <URL value="@../../styles/button-style2.css" />
-    </stylesheets>
 
     <children>
         <VBox spacing="8.0"
@@ -35,27 +30,16 @@
             <children>
 
                 <!-- Header -->
-                <Label text="Update applicant status" textFill="#0F172A">
-                    <font>
-                        <Font name="Calibri Bold" size="20.0" />
-                    </font>
+                <Label styleClass="m3-card-title" text="Update applicant status">
                 </Label>
 
-                <Label fx:id="applicantSubtitleLabel"
+                <Label styleClass="m3-field-label" fx:id="applicantSubtitleLabel"
                        text="Sam Rivera · Product designer"
-                       textFill="#0F172A"
                        wrapText="true">
-                    <font>
-                        <Font name="Calibri Bold" size="13.5" />
-                    </font>
                 </Label>
 
-                <Label text="Only this application is updated. Other candidates and application counts do not change."
-                       textFill="#64748B"
+                <Label styleClass="m3-small" text="Only this application is updated. Other candidates and application counts do not change."
                        wrapText="true">
-                    <font>
-                        <Font name="Calibri" size="12.5" />
-                    </font>
                     <VBox.margin>
                         <Insets bottom="6.0" />
                     </VBox.margin>
@@ -73,23 +57,16 @@
                         <ToggleButton fx:id="pendingToggle"
                                       maxWidth="Infinity"
                                       mnemonicParsing="false"
-                                      toggleGroup="$statusToggleGroup"
-                                      style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;">
+                                      toggleGroup="$statusToggleGroup">
                             <padding>
                                 <Insets top="10.0" right="14.0" bottom="10.0" left="14.0" />
                             </padding>
                             <graphic>
                                 <HBox alignment="CENTER_LEFT" spacing="18.0">
                                     <children>
-                                        <Label minWidth="88.0" text="PENDING" textFill="#2563EB">
-                                            <font>
-                                                <Font name="Calibri Bold" size="12.0" />
-                                            </font>
+                                        <Label styleClass="m3-status" minWidth="88.0" text="PENDING">
                                         </Label>
-                                        <Label text="Received, awaiting review" textFill="#64748B" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Received, awaiting review" wrapText="true">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -100,23 +77,16 @@
                         <ToggleButton fx:id="inReviewToggle"
                                       maxWidth="Infinity"
                                       mnemonicParsing="false"
-                                      toggleGroup="$statusToggleGroup"
-                                      style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;">
+                                      toggleGroup="$statusToggleGroup">
                             <padding>
                                 <Insets top="10.0" right="14.0" bottom="10.0" left="14.0" />
                             </padding>
                             <graphic>
                                 <HBox alignment="CENTER_LEFT" spacing="18.0">
                                     <children>
-                                        <Label minWidth="88.0" text="IN_REVIEW" textFill="#2563EB">
-                                            <font>
-                                                <Font name="Calibri Bold" size="12.0" />
-                                            </font>
+                                        <Label styleClass="m3-status" minWidth="88.0" text="IN_REVIEW">
                                         </Label>
-                                        <Label text="Your hiring team is reviewing" textFill="#64748B" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Your hiring team is reviewing" wrapText="true">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -127,23 +97,16 @@
                         <ToggleButton fx:id="interviewToggle"
                                       maxWidth="Infinity"
                                       mnemonicParsing="false"
-                                      toggleGroup="$statusToggleGroup"
-                                      style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;">
+                                      toggleGroup="$statusToggleGroup">
                             <padding>
                                 <Insets top="10.0" right="14.0" bottom="10.0" left="14.0" />
                             </padding>
                             <graphic>
                                 <HBox alignment="CENTER_LEFT" spacing="18.0">
                                     <children>
-                                        <Label minWidth="88.0" text="INTERVIEW" textFill="#2563EB">
-                                            <font>
-                                                <Font name="Calibri Bold" size="12.0" />
-                                            </font>
+                                        <Label styleClass="m3-status" minWidth="88.0" text="INTERVIEW">
                                         </Label>
-                                        <Label text="Interview stage" textFill="#64748B" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Interview stage" wrapText="true">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -154,23 +117,16 @@
                         <ToggleButton fx:id="hiredToggle"
                                       maxWidth="Infinity"
                                       mnemonicParsing="false"
-                                      toggleGroup="$statusToggleGroup"
-                                      style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;">
+                                      toggleGroup="$statusToggleGroup">
                             <padding>
                                 <Insets top="10.0" right="14.0" bottom="10.0" left="14.0" />
                             </padding>
                             <graphic>
                                 <HBox alignment="CENTER_LEFT" spacing="18.0">
                                     <children>
-                                        <Label minWidth="88.0" text="HIRED" textFill="#2563EB">
-                                            <font>
-                                                <Font name="Calibri Bold" size="12.0" />
-                                            </font>
+                                        <Label styleClass="m3-status" minWidth="88.0" text="HIRED">
                                         </Label>
-                                        <Label text="Candidate hired" textFill="#64748B" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Candidate hired" wrapText="true">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -181,23 +137,16 @@
                         <ToggleButton fx:id="rejectedToggle"
                                       maxWidth="Infinity"
                                       mnemonicParsing="false"
-                                      toggleGroup="$statusToggleGroup"
-                                      style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;">
+                                      toggleGroup="$statusToggleGroup">
                             <padding>
                                 <Insets top="10.0" right="14.0" bottom="10.0" left="14.0" />
                             </padding>
                             <graphic>
                                 <HBox alignment="CENTER_LEFT" spacing="18.0">
                                     <children>
-                                        <Label minWidth="88.0" text="REJECTED" textFill="#DC2626">
-                                            <font>
-                                                <Font name="Calibri Bold" size="12.0" />
-                                            </font>
+                                        <Label styleClass="m3-status" minWidth="88.0" text="REJECTED">
                                         </Label>
-                                        <Label text="Not moving forward" textFill="#64748B" wrapText="true">
-                                            <font>
-                                                <Font name="Calibri" size="13.0" />
-                                            </font>
+                                        <Label text="Not moving forward" wrapText="true">
                                         </Label>
                                     </children>
                                 </HBox>
@@ -217,27 +166,19 @@
                                 mnemonicParsing="false"
                                 onAction="#handleSave"
                                 styleClass="btn-primary"
-                                style="-fx-background-color: #2563EB; -fx-text-fill: #FFFFFF; -fx-background-radius: 6.0; -fx-cursor: hand;"
                                 text="Save">
                             <padding>
                                 <Insets top="8.0" right="18.0" bottom="8.0" left="18.0" />
                             </padding>
-                            <font>
-                                <Font name="Calibri Bold" size="13.5" />
-                            </font>
                         </Button>
 
                         <Button fx:id="cancelButton"
                                 mnemonicParsing="false"
                                 onAction="#handleCancel"
-                                style="-fx-background-color: #FFFFFF; -fx-text-fill: #0F172A; -fx-border-color: #CBD5E1; -fx-border-radius: 6.0; -fx-background-radius: 6.0; -fx-cursor: hand;"
-                                text="Cancel">
+                                text="Cancel" styleClass="btn-outline">
                             <padding>
                                 <Insets top="8.0" right="18.0" bottom="8.0" left="18.0" />
                             </padding>
-                            <font>
-                                <Font name="Calibri" size="13.5" />
-                            </font>
                         </Button>
 
                         <Region HBox.hgrow="ALWAYS" />

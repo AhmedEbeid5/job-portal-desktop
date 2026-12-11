@@ -66,32 +66,27 @@ public class EmployerDashboard {
             private final Button manageButton = new Button("Manage job");
 
             {
-                titleLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 16));
+                titleLabel.setFont(Font.font("Inter 24pt SemiBold", 16));
                 titleLabel.setTextFill(javafx.scene.paint.Color.web("#0F172A"));
 
-                subtitleLabel.setFont(Font.font("Calibri", 13));
+                subtitleLabel.setFont(Font.font("Inter 24pt", 13));
                 subtitleLabel.setTextFill(javafx.scene.paint.Color.web("#64748B"));
 
                 VBox jobInfoBox = new VBox(2, titleLabel, subtitleLabel);
                 jobInfoBox.setAlignment(Pos.CENTER_LEFT);
 
-                statusLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 13));
+                statusLabel.setFont(Font.font("Inter 24pt SemiBold", 13));
                 statusLabel.setTextFill(javafx.scene.paint.Color.web("#2563EB"));
                 statusLabel.setAlignment(Pos.CENTER_LEFT);
 
-                applicantsLabel.setFont(Font.font("Calibri", 14));
+                applicantsLabel.setFont(Font.font("Inter 24pt", 14));
                 applicantsLabel.setTextFill(javafx.scene.paint.Color.web("#0F172A"));
                 applicantsLabel.setAlignment(Pos.CENTER_LEFT);
 
-                postedLabel.setFont(Font.font("Calibri", 14));
+                postedLabel.setFont(Font.font("Inter 24pt", 14));
                 postedLabel.setTextFill(javafx.scene.paint.Color.web("#64748B"));
                 postedLabel.setAlignment(Pos.CENTER_LEFT);
-
-                var btnCss = getClass().getResource("/styles/button-style2.css");
-                if (btnCss != null) {
-                    manageButton.getStylesheets().add(btnCss.toExternalForm());
-                }
-                manageButton.getStyleClass().add("btn-primary");
+                manageButton.getStyleClass().add("btn-outline");
 
                 GridPane.setHalignment(jobInfoBox, HPos.LEFT);
                 GridPane.setHalignment(statusLabel, HPos.LEFT);
