@@ -9,9 +9,9 @@
         <Insets top="24" right="24" bottom="24" left="24"/>
     </padding>
 
-    <VBox spacing="20" styleClass="dialog-card" prefWidth="600" maxWidth="600">
+    <VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600">
 
-        <Label text="Sign in to continue" styleClass="dialog-title"/>
+        <Label text="Sign in to continue" styleClass="seeker-dialog-title"/>
         <Label text="You can browse jobs without an account. Sign in when you’re ready to save a role or apply." styleClass="muted" wrapText="true"/>
 
         <Button fx:id="signInButton" text="Sign in" styleClass="btn-primary" maxWidth="Infinity"/>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           style="-fx-background-color: rgba(15, 23, 42, 0.45);"
+           fx:controller="com.jobportal.desktop.user.admin.controller.PromoteDialogController">
+    <VBox maxWidth="520" maxHeight="-Infinity" spacing="16" styleClass="dialog-card">
+        <Label fx:id="titleLabel" styleClass="dialog-title"/>
+        <Label fx:id="bodyLabel" wrapText="true" styleClass="muted"/>
+
+        <VBox spacing="4" styleClass="banner">
+            <Label fx:id="changeLabel" styleClass="banner-title"/>
+            <Label text="Company assignment is a separate admin action." styleClass="preview-small"/>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Cancel" styleClass="btn-outline" onAction="#onCancel"/>
+            <Button text="Promote to employer" styleClass="btn-primary" onAction="#onConfirm"/>
+        </HBox>
+    </VBox>
+</StackPane>

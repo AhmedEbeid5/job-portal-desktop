@@ -9,9 +9,9 @@
         <Insets top="24" right="24" bottom="24" left="24"/>
     </padding>
 
-    <VBox spacing="20" styleClass="dialog-card" prefWidth="600" maxWidth="600">
+    <VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600">
 
-        <Label text="You’ve already applied" styleClass="dialog-title"/>
+        <Label text="You’ve already applied" styleClass="seeker-dialog-title"/>
         <Label text="Your original application is unchanged. A second application cannot be submitted, and the job’s application count has not changed." styleClass="muted" wrapText="true"/>
 
         <Button fx:id="viewApplicationButton" text="View existing application" styleClass="btn-primary" maxWidth="Infinity"/>

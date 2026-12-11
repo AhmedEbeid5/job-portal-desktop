@@ -9,9 +9,9 @@
         <Insets top="24" right="24" bottom="24" left="24"/>
     </padding>
 
-    <VBox spacing="20" styleClass="dialog-card" prefWidth="600" maxWidth="600">
+    <VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600">
 
-        <Label text="Application sent" styleClass="dialog-title"/>
+        <Label text="Application sent" styleClass="seeker-dialog-title"/>
         <Label text="Your application is PENDING. You can follow its progress in My applications." styleClass="muted" wrapText="true"/>
 
         <HBox spacing="14" alignment="CENTER_LEFT">

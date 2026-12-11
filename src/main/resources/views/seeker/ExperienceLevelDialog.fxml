@@ -9,9 +9,9 @@
         <Insets top="24" right="24" bottom="24" left="24"/>
     </padding>
 
-    <VBox spacing="16" styleClass="dialog-card" prefWidth="600" maxWidth="600">
+    <VBox spacing="16" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600">
 
-        <Label text="Experience level" styleClass="dialog-title"/>
+        <Label text="Experience level" styleClass="seeker-dialog-title"/>
         <Label text="Choose the experience level you want to browse." styleClass="muted"/>
 
         <Button fx:id="anyExperienceButton" text="Any experience" styleClass="btn-primary" maxWidth="Infinity"/>

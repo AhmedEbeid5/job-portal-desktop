@@ -9,9 +9,9 @@
         <Insets top="24" right="24" bottom="24" left="24"/>
     </padding>
 
-    <VBox spacing="20" styleClass="dialog-card" prefWidth="600" maxWidth="600">
+    <VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600">
 
-        <Label fx:id="applyTitle" styleClass="dialog-title"/>
+        <Label fx:id="applyTitle" styleClass="seeker-dialog-title"/>
         <Label fx:id="companyLine" styleClass="muted"/>
         <Label fx:id="applicantLine" styleClass="info-value"/>
 

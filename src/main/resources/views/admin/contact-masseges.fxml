@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobportal.desktop.user.admin.controller.AdminContactsController"
+      spacing="18">
+
+    <padding>
+        <Insets bottom="28" left="32" right="32" top="28" />
+    </padding>
+
+    <!-- Page header -->
+    <VBox spacing="4">
+        <Label styleClass="section-title" text="Contact messages" />
+        <Label styleClass="muted" text="Pending messages that need a response." />
+    </VBox>
+
+    <!-- Pending messages card -->
+    <VBox styleClass="card" spacing="14" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="preview-title" text="Pending messages" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="muted-small" text="Pending-only inbox" />
+        </HBox>
+
+        <!-- Column header (same widths as the cells) -->
+        <GridPane style="-fx-background-color:#f8fafc; -fx-background-radius:8;">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="22" />
+                <ColumnConstraints percentWidth="18" />
+                <ColumnConstraints percentWidth="26" />
+                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="18" />
+            </columnConstraints>
+
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Sender" GridPane.columnIndex="0" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Subject" GridPane.columnIndex="1" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Message" GridPane.columnIndex="2" />
+            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Date" GridPane.columnIndex="3" />
+        </GridPane>
+
+        <ListView fx:id="contactsList" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color:transparent; -fx-background-insets:0; -fx-padding:0;
+                 -fx-hbar-policy:never;" />
+    </VBox>
+
+    <!-- Caption -->
+    <Label styleClass="muted-small" text="Pending messages refresh automatically. Responded messages move to the thread." />
+</VBox>
