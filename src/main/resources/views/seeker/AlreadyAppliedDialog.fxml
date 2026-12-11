@@ -4,12 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane styleClass="page" xmlns:fx="http://javafx.com/fxml">
-    <padding>
-        <Insets top="24" right="24" bottom="24" left="24"/>
-    </padding>
-
-    <VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600">
+<VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600" xmlns:fx="http://javafx.com/fxml">
 
         <Label text="You’ve already applied" styleClass="seeker-dialog-title"/>
         <Label text="Your original application is unchanged. A second application cannot be submitted, and the job’s application count has not changed." styleClass="muted" wrapText="true"/>
@@ -18,5 +13,3 @@
         <Button fx:id="keepBrowsingButton" text="Keep browsing" styleClass="btn-outline" maxWidth="Infinity"/>
 
     </VBox>
-
-</StackPane>
