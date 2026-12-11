@@ -1,0 +1,43 @@
+.check-box {
+    -fx-font-family: "Calibri", "Segoe UI", system-ui;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E293B;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -fx-text;
+    -fx-border-width: 1.2px;
+    -fx-background-radius: 4px;
+    -fx-padding: 3px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+}
+
+.check-box:hover .box {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: -fx-primary;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -fx-primary-dark;
+    -fx-border-color: -fx-primary-dark;
+}
+
+.check-box:selected:hover .box {
+    -fx-background-color: -fx-primary;
+    -fx-border-color: -fx-primary;
+}
+
+.check-box .mark {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+    -fx-shape: "M1.5 5.5 L4.5 8.5 L10.5 2.5 L12 4 L4.5 11.5 L0 7 Z";
+    -fx-scale-x: 0.85;
+    -fx-scale-y: 0.85;
+}

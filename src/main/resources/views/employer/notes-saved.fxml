@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="520.0"
+            style="-fx-background-color: #FFFFFF; -fx-background-radius: 16.0; -fx-border-color: #E2E8F0; -fx-border-radius: 16.0;"
+            xmlns="http://javafx.com/javafx/27.0.1.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.jobportal.desktop.employer.controller.NotesSavedDialogController">
+    <stylesheets>
+        <URL value="@../../styles/button-style.css" />
+        <URL value="@../../styles/button-style2.css" />
+    </stylesheets>
+
+    <children>
+        <VBox spacing="12.0"
+              AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0"
+              AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets top="24.0" right="28.0" bottom="24.0" left="28.0" />
+            </padding>
+            <children>
+
+                <Label fx:id="titleLabel" text="Notes saved" textFill="#0F172A">
+                    <font>
+                        <Font name="Calibri Bold" size="22.0" />
+                    </font>
+                </Label>
+
+                <Label fx:id="messageLabel"
+                       text="Your hiring notes have been saved for Sam Rivera. The application status and total application count are unchanged."
+                       textFill="#64748B"
+                       wrapText="true">
+                    <font>
+                        <Font name="Calibri" size="13.5" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="6.0" />
+                    </VBox.margin>
+                </Label>
+
+                <Button fx:id="doneButton"
+                        maxWidth="Infinity"
+                        mnemonicParsing="false"
+                        onAction="#handleDone"
+                        styleClass="btn-primary"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: #FFFFFF; -fx-background-radius: 8.0; -fx-cursor: hand;"
+                        text="Done">
+                    <padding>
+                        <Insets top="10.0" right="18.0" bottom="10.0" left="18.0" />
+                    </padding>
+                    <font>
+                        <Font name="Calibri Bold" size="14.0" />
+                    </font>
+                </Button>
+
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

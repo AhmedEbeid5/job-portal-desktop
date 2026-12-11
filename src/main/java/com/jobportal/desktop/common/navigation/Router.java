@@ -37,7 +37,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.SEEKER_CONTACT);
+        goTo(Screens.EMPLOYER_DASHBOARD);
     }
 
     // Screen with navbar
@@ -124,6 +124,20 @@ public final class Router {
             tabs.put("Profile", Screens.SEEKER_PROFILE);
             tabs.put("Contact", Screens.SEEKER_CONTACT);
             //   tabs.getStyleClass().add();
+        }else if (screen.equals(Screens.EMPLOYER_ACCESS) ||
+                screen.equals(Screens.EMPLOYER_CREATE_JOB) ||
+                screen.equals(Screens.EMPLOYER_DASHBOARD) ||
+                screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
+                screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
+                screen.equals(Screens.ADMIN_CONTACT) ||
+                screen.equals(Screens.UPDATE_STATUS) ||
+                screen.equals(Screens.NOTES_STATUS) ||
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+        )
+        {
+            tabs.put("Company jobs", Screens.EMPLOYER_DASHBOARD);
+            tabs.put("Create job", Screens.EMPLOYER_CREATE_JOB);
+            tabs.put("Contact", Screens.ADMIN_CONTACT);
         }
 
         return tabs;
@@ -189,7 +203,21 @@ public final class Router {
             job_seeker.getStyleClass().add("badge-admin");
             return job_seeker;
         }
-
+        if(screen.equals(Screens.EMPLOYER_ACCESS) ||
+                screen.equals(Screens.EMPLOYER_CREATE_JOB) ||
+                screen.equals(Screens.EMPLOYER_DASHBOARD) ||
+                screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
+                screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
+                screen.equals(Screens.ADMIN_CONTACT) ||
+                screen.equals(Screens.UPDATE_STATUS) ||
+                screen.equals(Screens.NOTES_STATUS) ||
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+        )
+        {
+            Label employer = new Label("Employer");
+            employer.getStyleClass().add("badge-admin");
+            return employer;
+        }
         return null;
     }
 

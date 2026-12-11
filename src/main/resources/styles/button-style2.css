@@ -1,0 +1,24 @@
+.btn-primary {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #000000;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-border-color: #c1c8d7;
+    -fx-border-radius: 8px;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2563EB;
+    -fx-background-insets: 0;
+    -fx-text-fill:#FFFFFF;
+
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #1E40AF;
+    -fx-background-insets: 0;
+}

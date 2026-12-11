@@ -1,0 +1,17 @@
+.role-pill-field {
+    -fx-background-color: #F2F5FC;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: -fx-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-text-fill: -fx-primary-dark;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 16px;
+}
+
+.role-pill-field:focused {
+    -fx-background-color: #EEF2FF;
+    -fx-border-color: #93C5FD;
+}
