@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.employer.controller.EmployerDashboard">
+
+   <children>
+
+
+
+      <VBox layoutY="51.0" style="-fx-background-color: #F4F6FB;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+         <children>
+
+            <HBox prefHeight="24.0" prefWidth="1283.0" style="-fx-background-color: #F4F6FB;" />
+
+            <HBox prefHeight="37.0" prefWidth="1283.0" style="-fx-background-color: #F4F6FB;">
+
+               <children>
+
+                  <Region prefHeight="55.0" prefWidth="63.0" />
+
+                  <Label prefHeight="101.0" prefWidth="157.0" text="Company jobs">
+
+                     <font>
+
+                        <Font name="Calibre Bold" size="24.0" />
+
+                     </font>
+
+                  </Label>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="24.0" prefWidth="1283.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Label text="Company name - manage jobs belonging to your company " textFill="#949494">
+
+                     <font>
+
+                        <Font name="Calibre" size="13.0" />
+
+                     </font>
+
+                  </Label>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="24.0" prefWidth="1283.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Label text="Company name " textFill="#2563eb">
+
+                     <font>
+
+                        <Font name="Calibre Bold" size="18.0" />
+
+                     </font>
+
+                  </Label>
+
+                  <Region prefHeight="35.0" HBox.hgrow="ALWAYS" />
+
+                  <Button fx:id="create_job" onAction="#handleCreateJob"
+                          id="botton-style" mnemonicParsing="false" styleClass="btn-primary" stylesheets="@../../styles/button-style.css" text="Create Job" />
+
+                  <Region prefHeight="35.0" prefWidth="14.0" />
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="24.0" prefWidth="1283.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Label text="Your company, your hiring pipeline">
+
+                     <font>
+
+                        <Font name="Calibre Bold" size="14.0" />
+
+                     </font>
+
+                  </Label>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="29.0" prefWidth="1283.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Button mnemonicParsing="false" prefHeight="29.0" prefWidth="105.0" styleClass="btn-primary" text="Active jobs">
+
+                     <stylesheets>
+
+                        <URL value="@../../styles/button-style.css" />
+
+                        <URL value="@../../styles/button-style2.css" />
+
+                     </stylesheets>
+
+                  </Button>
+
+                  <Region prefHeight="25.0" prefWidth="12.0" />
+
+                  <Button mnemonicParsing="false" styleClass="btn-primary" text="Draft jobs">
+
+                     <stylesheets>
+
+                        <URL value="@../../styles/button-style.css" />
+
+                        <URL value="@../../styles/button-style2.css" />
+
+                     </stylesheets>
+
+                  </Button>
+
+                  <Region prefHeight="25.0" prefWidth="12.0" />
+
+                  <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-primary" text="Closed jobs">
+
+                     <stylesheets>
+
+                        <URL value="@../../styles/button-style.css" />
+
+                        <URL value="@../../styles/button-style2.css" />
+
+                     </stylesheets>
+
+                     <font>
+
+                        <Font size="10.0" />
+
+                     </font>
+
+                  </Button>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="8.0" prefWidth="1283.0" />
+
+
+            <GridPane prefHeight="132.0" prefWidth="1280.0">
+
+               <padding>
+
+                  <Insets bottom="0.0" left="63.0" right="24.0" top="0.0" />
+
+               </padding>
+
+               <columnConstraints>
+
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+
+               </columnConstraints>
+
+               <rowConstraints>
+
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+
+               </rowConstraints>
+
+               <children>
+
+                  <Pane prefHeight="132.0" prefWidth="368.0" styleClass="pane-primary" stylesheets="@../../styles/pane-style.css">
+
+                     <GridPane.margin>
+
+                        <Insets bottom="0.0" left="0.0" right="12.0" top="0.0" />
+
+                     </GridPane.margin>
+
+                     <children>
+
+                        <Label layoutX="23.0" layoutY="14.0" text="Published jobs" textFill="#838383">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="14.0" />
+
+                           </font>
+
+                        </Label>
+
+                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Some Number">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="28.0" />
+
+                           </font>
+
+                        </Label>
+
+                     </children>
+
+                  </Pane>
+
+                  <Pane prefHeight="114.0" prefWidth="380.0" styleClass="pane-primary" stylesheets="@../../styles/pane-style.css" GridPane.columnIndex="1">
+
+                     <GridPane.margin>
+
+                        <Insets bottom="0.0" left="12.0" right="12.0" top="0.0" />
+
+                     </GridPane.margin>
+
+                     <children>
+
+                        <Label layoutX="23.0" layoutY="14.0" text="Total applicants" textFill="#838383">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="14.0" />
+
+                           </font>
+
+                        </Label>
+
+                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Some Number">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="28.0" />
+
+                           </font>
+
+                        </Label>
+
+                     </children>
+
+                  </Pane>
+
+                  <Pane prefHeight="114.0" prefWidth="380.0" styleClass="pane-primary" stylesheets="@../../styles/pane-style.css" GridPane.columnIndex="2">
+
+                     <GridPane.margin>
+
+                        <Insets bottom="0.0" left="12.0" right="0.0" top="0.0" />
+
+                     </GridPane.margin>
+
+                     <children>
+
+                        <Label layoutX="23.0" layoutY="14.0" text="Company access" textFill="#838383">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="14.0" />
+
+                           </font>
+
+                        </Label>
+
+                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Assigned by Admin">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="28.0" />
+
+                           </font>
+
+                        </Label>
+
+                     </children>
+
+                  </Pane>
+
+               </children>
+
+            </GridPane>
+
+
+            <HBox prefHeight="15.0" prefWidth="1283.0" />
+
+
+            <GridPane maxHeight="Infinity" maxWidth="Infinity" prefHeight="302.0" prefWidth="1171.0" VBox.vgrow="ALWAYS">
+
+               <padding>
+
+                  <Insets bottom="0.0" left="63.0" right="24.0" top="0.0" />
+
+               </padding>
+
+               <columnConstraints>
+
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="Infinity" minWidth="10.0" prefWidth="100.0" />
+
+               </columnConstraints>
+
+               <rowConstraints>
+
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
+
+               </rowConstraints>
+
+               <children>
+
+                  <AnchorPane maxHeight="Infinity" maxWidth="Infinity" styleClass="pane-primary" stylesheets="@../../styles/pane-style.css" AnchorPane.bottomAnchor="0.0">
+
+                     <children>
+
+                        <Label text="Company jobs" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+
+                           <font>
+
+                              <Font name="Calibre Bold" size="24.0" />
+
+                           </font>
+
+                        </Label>
+
+
+                        <Label fx:id="companyNameLabel" alignment="TOP_RIGHT" text="company name only" textAlignment="RIGHT" textFill="#838383" wrapText="true" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="14.0">
+
+                           <font>
+
+                              <Font name="Calibre" size="18.0" />
+
+                           </font>
+
+                        </Label>
+
+
+                        <HBox fx:id="headerHBox" maxWidth="Infinity" prefHeight="35.0" style="-fx-background-color: #F4F6FB;" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="55.0">
+
+                           <children>
+
+                              <GridPane maxHeight="Infinity" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+
+                                 <padding>
+
+                                    <Insets left="24.0" right="24.0" />
+
+                                 </padding>
+
+                                 <columnConstraints>
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="34.0" />
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="16.0" />
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="16.0" />
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="16.0" />
+
+                                    <ColumnConstraints halignment="RIGHT" percentWidth="18.0" />
+
+                                 </columnConstraints>
+
+                                 <rowConstraints>
+
+                                    <RowConstraints vgrow="ALWAYS" />
+
+                                 </rowConstraints>
+
+                                 <children>
+
+                                    <Label text="Job title" textFill="#838383" GridPane.columnIndex="0" GridPane.halignment="LEFT">
+
+                                       <font>
+
+                                          <Font name="System Bold" size="14.0" />
+
+                                       </font>
+
+                                    </Label>
+
+                                    <Label text="Status" textFill="#838383" GridPane.columnIndex="1" GridPane.halignment="LEFT">
+
+                                       <font>
+
+                                          <Font name="System Bold" size="14.0" />
+
+                                       </font>
+
+                                    </Label>
+
+                                    <Label text="Applicants" textFill="#838383" GridPane.columnIndex="2" GridPane.halignment="LEFT">
+
+                                       <font>
+
+                                          <Font name="System Bold" size="14.0" />
+
+                                       </font>
+
+                                    </Label>
+
+                                    <Label text="Posted" textFill="#838383" GridPane.columnIndex="3" GridPane.halignment="LEFT">
+
+                                       <font>
+
+                                          <Font name="System Bold" size="14.0" />
+
+                                       </font>
+
+                                    </Label>
+
+                                    <Label text="Manage" textFill="#838383" GridPane.columnIndex="4" GridPane.halignment="RIGHT">
+
+                                       <font>
+
+                                          <Font name="System Bold" size="14.0" />
+
+                                       </font>
+
+                                    </Label>
+
+                                 </children>
+
+                              </GridPane>
+
+                           </children>
+
+                        </HBox>
+
+
+                        <ListView fx:id="jobsListView"
+                                  maxWidth="Infinity"
+                                  maxHeight="Infinity"
+                                  AnchorPane.topAnchor="98.0"
+                                  AnchorPane.leftAnchor="25.0"
+                                  AnchorPane.rightAnchor="25.0"
+                                  AnchorPane.bottomAnchor="64.0"
+                                  style="-fx-background-color: transparent; -fx-control-inner-background: transparent; -fx-padding: 0;" />
+
+                        <Label fx:id="jobsBelongingLabel"
+                               text="Jobs belonging to Northstar"
+                               textFill="#838383"
+                               AnchorPane.leftAnchor="25.0"
+                               AnchorPane.bottomAnchor="24.0">
+                           <font>
+                              <Font name="Calibri" size="13.0" />
+                           </font>
+                        </Label>
+
+                     </children>
+
+                  </AnchorPane>
+
+               </children>
+
+            </GridPane>
+            <HBox prefHeight="51.0" prefWidth="1280.0" style="-fx-background-color: #F4F6FB;">
+               <children>
+                  <Region prefHeight="55.0" prefWidth="63.0" />
+
+                  <Label prefHeight="51.0" prefWidth="998.0" text="Only jobs belonging to Northstar are available in this workspace. Copmany assignment is managed by your administrator" textFill="#808080" />
+
+               </children>
+            </HBox>
+
+
+         </children>
+
+      </VBox>
+
+   </children>
+
+</AnchorPane>

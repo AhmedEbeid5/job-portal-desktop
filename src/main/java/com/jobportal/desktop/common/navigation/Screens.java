@@ -22,5 +22,15 @@ public final class Screens {
     public static final String ADMIN_MESSAGES_INBOX = "/views/admin/messages-inbox.fxml";
     public static final String ADMIN_MESSAGES = "/views/admin/contact-masseges.fxml";
 
+    public static final String EMPLOYER_ACCESS= "/views/employer/company-access.fxml";
+    public static final String EMPLOYER_CREATE_JOB = "/views/employer/create-job.fxml";
+    public static final String EMPLOYER_DASHBOARD = "/views/employer/employer-dashboard.fxml";
+    public static final String EMPLOYER_JOB_OVERVIEW = "/views/employer/job-overview-active.fxml";
+    public static final String EMPLOYER_JOB_APPLICANTS = "/views/employer/job-applicants.fxml";
+    public static final String ADMIN_CONTACT = "/views/employer/admin-contact.fxml";
+    public static final String UPDATE_STATUS = "/views/employer/update-status.fxml";
+    public static final String NOTES_STATUS = "/views/employer/notes-saved.fxml";
+    public static final String EMPLOYER_VIEW_APPLICANT = "/views/employer/view-applicant.fxml";
+
 
 }

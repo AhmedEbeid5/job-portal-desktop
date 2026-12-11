@@ -36,9 +36,7 @@ public final class Router {
         stage.show();
     }
 
-    public static void start() {
-        goTo(Screens.ADMIN_MESSAGES);
-    }
+    public static void start() {goTo(Screens.EMPLOYER_DASHBOARD);}
 
     // Screen with navbar
     public static void goTo(String fxmlPath) {
@@ -110,7 +108,23 @@ public final class Router {
             tabs.put("Contact messages", Screens.ADMIN_MESSAGES);
             //   tabs.getStyleClass().add();
 
+        }else if (screen.equals(Screens.EMPLOYER_ACCESS) ||
+                screen.equals(Screens.EMPLOYER_CREATE_JOB) ||
+                screen.equals(Screens.EMPLOYER_DASHBOARD) ||
+                screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
+                screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
+                screen.equals(Screens.ADMIN_CONTACT) ||
+                screen.equals(Screens.UPDATE_STATUS) ||
+                screen.equals(Screens.NOTES_STATUS) ||
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+
+        )
+        {
+            tabs.put("Company jobs",Screens.EMPLOYER_DASHBOARD);
+            tabs.put("Create job",Screens.EMPLOYER_CREATE_JOB);
+            tabs.put("Contact",Screens.ADMIN_CONTACT);
         }
+
         return tabs;
     }
 
@@ -160,6 +174,23 @@ public final class Router {
         )
         {
             Label admin = new Label("Admin");
+            admin.getStyleClass().add("badge-admin");
+            return admin;
+        }
+        if(screen.equals(Screens.EMPLOYER_ACCESS) ||
+                screen.equals(Screens.EMPLOYER_CREATE_JOB) ||
+                screen.equals(Screens.EMPLOYER_DASHBOARD) ||
+                screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
+                screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
+                screen.equals(Screens.ADMIN_CONTACT) ||
+                screen.equals(Screens.UPDATE_STATUS) ||
+                screen.equals(Screens.NOTES_STATUS) ||
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+
+
+        )
+        {
+            Label admin = new Label("Employer");
             admin.getStyleClass().add("badge-admin");
             return admin;
         }
