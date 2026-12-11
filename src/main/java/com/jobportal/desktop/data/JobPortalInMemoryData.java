@@ -81,6 +81,10 @@ public final class JobPortalInMemoryData {
         return jobApplicationDataSource.findAll();
     }
 
+    public List<JobApplicationDto> jobApplications(Long userId) {
+        return jobApplicationDataSource.findByUserId(userId);
+    }
+
     public List<JobDto> savedJobs(Long userId) {
         return savedJobDataSource.findByUserId(userId);
     }

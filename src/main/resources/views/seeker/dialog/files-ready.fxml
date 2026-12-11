@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.FilesReadyController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="397.0" prefWidth="600.0" styleClass="m3-dialog" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+    </padding>
+    <children>
+        <Label prefHeight="39.0" prefWidth="536.0" styleClass="m3-dialog-title" text="Your files are ready" />
+        <Label prefHeight="46.0" styleClass="m3-dialog-body" text="Your profile photo and resume have been updated. The resume is ready to use with your next application." wrapText="true">
+         <VBox.margin>
+            <Insets top="20.0" />
+         </VBox.margin>
+        </Label>
+      <ImageView fx:id="myImage" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+         <VBox.margin>
+            <Insets top="20.0" />
+         </VBox.margin>
+      </ImageView>
+      <Label fx:id="imageNameLabel" styleClass="m3-meta" text="jordan-photo.jpg · Uploaded" wrapText="true">
+         <VBox.margin>
+            <Insets top="20.0" />
+         </VBox.margin>
+      </Label>
+      <Label fx:id="resumeNameLabel" styleClass="m3-meta" text="Jordan_Lee_Resume.pdf · Uploaded" />
+        <Button fx:id="doneBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Done">
+         <VBox.margin>
+            <Insets top="20.0" />
+         </VBox.margin>
+        </Button>
+    </children>
+</VBox>

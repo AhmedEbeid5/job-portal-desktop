@@ -37,7 +37,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.ADMIN_MESSAGES);
+        goTo(Screens.SEEKER_CONTACT);
     }
 
     // Screen with navbar
@@ -110,7 +110,22 @@ public final class Router {
             tabs.put("Contact messages", Screens.ADMIN_MESSAGES);
             //   tabs.getStyleClass().add();
 
+        }else if (screen.equals(Screens.SEEKER_CONTACT) ||
+                screen.equals(Screens.SEEKER_PROFILE)||
+                screen.equals(Screens.SEEKER_PROFILE_EDIT)||
+                screen.equals(Screens.MY_APPLICATIONS) ||
+                screen.equals(Screens.SEEKER_SAVED) ||
+                screen.equals(Screens.APPLICATION_DETAILS)
+        )
+        {
+            tabs.put("Discover", Screens.SEEKER_PROFILE_EDIT);
+            tabs.put("Saved", Screens.SEEKER_SAVED);
+            tabs.put("Applications", Screens.MY_APPLICATIONS);
+            tabs.put("Profile", Screens.SEEKER_PROFILE);
+            tabs.put("Contact", Screens.SEEKER_CONTACT);
+            //   tabs.getStyleClass().add();
         }
+
         return tabs;
     }
 
@@ -162,7 +177,19 @@ public final class Router {
             Label admin = new Label("Admin");
             admin.getStyleClass().add("badge-admin");
             return admin;
+        }else if (screen.equals(Screens.SEEKER_CONTACT) ||
+                screen.equals(Screens.SEEKER_PROFILE)||
+                screen.equals(Screens.SEEKER_PROFILE_EDIT)||
+                screen.equals(Screens.MY_APPLICATIONS) ||
+                screen.equals(Screens.SEEKER_SAVED) ||
+                screen.equals(Screens.APPLICATION_DETAILS)
+        )
+        {
+            Label job_seeker = new Label("Job Seeker");
+            job_seeker.getStyleClass().add("badge-admin");
+            return job_seeker;
         }
+
         return null;
     }
 

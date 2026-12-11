@@ -22,5 +22,21 @@ public final class Screens {
     public static final String ADMIN_MESSAGES_INBOX = "/views/admin/messages-inbox.fxml";
     public static final String ADMIN_MESSAGES = "/views/admin/contact-masseges.fxml";
 
+    public static final String APPLICATION_DETAILS = "/views/seeker/application-details.fxml";
+    public static final String MY_APPLICATIONS = "/views/seeker/my-applications.fxml";
+    public static final String SEEKER_CONTACT = "/views/seeker/seeker-contact.fxml";
+    public static final String SEEKER_PROFILE = "/views/seeker/seeker-profile.fxml";
+    public static final String SEEKER_PROFILE_EDIT = "/views/seeker/seeker-profile-edit.fxml";
+    public static final String SEEKER_SAVED = "/views/seeker/seeker-saved.fxml";
+
+    public static final String APPLICATION_WITHDRAWN = "/views/seeker/dialog/application-withdrawn.fxml";
+    public static final String EXPERIENCE_LEVEL = "/views/seeker/dialog/experience-level.fxml";
+    public static final String FILES_READY = "/views/seeker/dialog/files-ready.fxml";
+    public static final String LEAVE_WITHOUT_SAVING = "/views/seeker/dialog/leave-without-saving.fxml";
+    public static final String PROFILE_UPDATED = "/views/seeker/dialog/profile-updated.fxml";
+    public static final String SEEKER_MESSAGE_SENT = "/views/seeker/dialog/seeker-message-sent.fxml";
+    public static final String UPDATE_FILE_FAILED = "/views/seeker/dialog/update-file-failed.fxml";
+    public static final String UPDATE_PROFILE_FILE = "/views/seeker/dialog/update-profile-file.fxml";
+    public static final String WITHDRAW_APPLICATION = "/views/seeker/dialog/withdraw-application.fxml";
 
 }
