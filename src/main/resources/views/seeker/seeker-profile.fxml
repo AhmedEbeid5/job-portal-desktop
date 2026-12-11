@@ -11,24 +11,24 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.MyProfileController" spacing="24.0" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.MyProfileController" spacing="15.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
 
    <VBox>
-      <Label fx:id="myProfileLabel" prefHeight="48.0" prefWidth="294.0" styleClass="m3-title" text="My profile">
+      <Label fx:id="myProfileLabel" styleClass="m3-title" text="My profile">
       </Label>
       <Label fx:id="info1Label" styleClass="m3-subtitle" text="Your professional story, all in one place.">
 
       </Label>
       <VBox.margin>
-         <Insets left="10" top="15.0" />
+         <Insets left="10" />
       </VBox.margin>
    </VBox>
-   <GridPane alignment="TOP_CENTER" hgap="24.0">
+   <GridPane alignment="TOP_CENTER" hgap="24.0" maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS">
       <columnConstraints>
-         <ColumnConstraints maxWidth="360.0" minWidth="360.0" prefWidth="360.0" />
+         <ColumnConstraints minWidth="280.0" prefWidth="360.0" maxWidth="400.0" />
          <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
       </columnConstraints>
-      <VBox maxHeight="401.0" spacing="16.0" styleClass="m3-card" GridPane.columnIndex="0" GridPane.valignment="TOP">
+      <VBox maxWidth="Infinity" spacing="16.0" styleClass="m3-card" GridPane.columnIndex="0" GridPane.valignment="TOP">
          <padding>
             <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
          </padding>
@@ -44,19 +44,19 @@
          <Button fx:id="photoAndResumeBtn" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="m3-btn-secondary" text="Photo and resume">
          </Button>
       </VBox>
-      <VBox spacing="16.0" GridPane.columnIndex="1">
-         <VBox spacing="16.0" styleClass="m3-card">
+      <VBox maxWidth="Infinity" spacing="12.0" GridPane.columnIndex="1" GridPane.valignment="TOP">
+         <VBox maxWidth="Infinity" spacing="10.0" styleClass="m3-card">
             <padding>
-               <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
             <Label fx:id="aboutMELabel" styleClass="m3-card-title" text="About me">
             </Label>
             <Label fx:id="aboutMeTextField" styleClass="m3-body" text="I’m a product designer focused on accessible, thoughtful digital experiences. I enjoy research, systems thinking and partnering with engineers to make complex products feel simple." wrapText="true">
             </Label>
          </VBox>
-         <VBox prefHeight="186.0" spacing="16.0" styleClass="m3-card">
+         <VBox maxWidth="Infinity" spacing="10.0" styleClass="m3-card">
             <padding>
-               <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
             <HBox maxHeight="22.0" pickOnBounds="false" prefHeight="22.0">
                <Label fx:id="infoJobLabel" prefHeight="22.0" styleClass="m3-label" text="Job title">
@@ -87,9 +87,9 @@
                </Label>
             </HBox>
          </VBox>
-         <VBox prefHeight="179.0" spacing="16.0" styleClass="m3-card">
+         <VBox maxWidth="Infinity" spacing="10.0" styleClass="m3-card">
             <padding>
-               <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
             <Label fx:id="resumeLabel" styleClass="m3-card-title" text="Resume">
             </Label>
@@ -99,16 +99,7 @@
          </VBox>
       </VBox>
       <rowConstraints>
-         <RowConstraints />
+         <RowConstraints vgrow="ALWAYS" />
       </rowConstraints>
    </GridPane>
-   <VBox>
-      <VBox.margin>
-         <Insets top="24.0" />
-      </VBox.margin>
-      <HBox>
-
-
-      </HBox>
-   </VBox>
 </VBox>

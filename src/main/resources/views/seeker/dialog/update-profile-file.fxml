@@ -6,7 +6,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.UpdateProfileFileController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="597.0" prefWidth="600.0" spacing="20.0" styleClass="m3-dialog" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.UpdateProfileFileController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="597.0" prefWidth="600.0" spacing="20.0" styleClass="m3-dialog" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
     </padding>

@@ -5,9 +5,9 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.ApplicationDetailsController" alignment="TOP_LEFT" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.ApplicationDetailsController" alignment="TOP_LEFT" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox prefHeight="77.0">
+      <VBox>
          <children>
             <Label fx:id="appDetailsLabel" prefHeight="48.0" prefWidth="294.0" styleClass="m3-title" text="Application details">
             </Label>
@@ -18,12 +18,12 @@
             </Label>
          </children>
       </VBox>
-      <VBox>
+      <VBox VBox.vgrow="ALWAYS" maxHeight="Infinity">
          <VBox.margin>
             <Insets top="24.0" />
          </VBox.margin>
          <children>
-            <VBox fx:id="contentVbox" prefHeight="185.0" spacing="16.0" styleClass="m3-card">
+            <VBox fx:id="contentVbox" VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="16.0" styleClass="m3-card">
                <children>
                   <Label fx:id="noAppLabel" prefHeight="36.0" styleClass="m3-empty-title-sm" text="You don’t have an application for this role.">
                   </Label>
@@ -39,7 +39,4 @@
          </children>
       </VBox>
    </children>
-   <padding>
-      <Insets left="20.0" top="15.0" />
-   </padding>
 </VBox>

@@ -274,13 +274,15 @@
 
 .table-head-label { -fx-font-size: 11px; -fx-text-fill: -fx-text-muted; }
 
-.user-list { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.user-list,
+.company-list { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
 .user-list .list-cell,
 .user-list .list-cell:filled:hover,
 .user-list .list-cell:filled:selected { -fx-background-color: transparent; -fx-padding: 0; }
 .user-list .placeholder .label { -fx-text-fill: -fx-text-muted; }
 
-.cell-name { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -fx-text; }
+.cell-name,
+.info-value { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -fx-text; }
 .cell-text { -fx-font-size: 13px; -fx-text-fill: -fx-text; }
 .role-text { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -fx-primary; }
 
@@ -308,12 +310,6 @@
     -fx-background-color: #f6f8fc;
     -fx-background-radius: 6;
     -fx-padding: 12 14;
-}
-
-.info-value {
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -fx-text;
 }
 
 .banner {
@@ -361,12 +357,6 @@
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-text-fill: -fx-primary;
-}
-
-.company-list {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
 }
 
 .company-list .list-cell,
@@ -510,30 +500,10 @@
     -fx-background-color: #f7f9fd;
 }
 
-.screen-title {
-    -fx-font-family: "Inter 24pt";
-    -fx-font-size: 32px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #14213d;
-}
-
-.screen-subtitle {
-    -fx-font-size: 15px;
-    -fx-text-fill: #637089;
-}
-
 .list-caption {
     -fx-font-family: "Inter 24pt Medium";
     -fx-font-size: 13px;
     -fx-text-fill: #637089;
-}
-
-.application-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 16;
-    -fx-border-color: #e1e7f0;
-    -fx-border-radius: 16;
-    -fx-padding: 24;
 }
 
 .application-title {
@@ -548,18 +518,6 @@
     -fx-font-size: 12px;
     -fx-text-fill: #2459e0;
     -fx-min-height: 19;
-}
-
-.application-meta {
-    -fx-font-size: 13px;
-    -fx-text-fill: #637089;
-    -fx-min-height: 20;
-}
-
-.application-note {
-    -fx-font-size: 14px;
-    -fx-text-fill: #637089;
-    -fx-min-height: 22;
 }
 
 .btn-application {
@@ -587,22 +545,11 @@
 /* ---------- Page shell ---------- */
 .m3-page {
     -fx-background-color: #f7f9fd;
-    -fx-padding: 32 64 32 64;
+    -fx-padding: 24 40;
 }
 
-.screen-scroll,
-.screen-scroll > .viewport {
-    -fx-background-color: #f7f9fd;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
-}
-
-.screen-scroll:focused {
-    -fx-background-insets: 0;
-    -fx-background-color: #f7f9fd;
-}
-
-.m3-title {
+.m3-title,
+.screen-title {
     -fx-font-family: "Inter 24pt";
     -fx-font-size: 32px;
     -fx-font-weight: bold;
@@ -610,7 +557,10 @@
     -fx-min-height: 48;
 }
 
-.m3-subtitle {
+.m3-subtitle,
+.m3-body-sm,
+.m3-dialog-body,
+.screen-subtitle {
     -fx-font-family: "Inter 24pt";
     -fx-font-size: 15px;
     -fx-text-fill: #637089;
@@ -618,7 +568,8 @@
 }
 
 /* ---------- Cards ---------- */
-.m3-card {
+.m3-card,
+.application-card {
     -fx-background-color: #ffffff;
     -fx-background-radius: 16;
     -fx-border-color: #e1e7f0;
@@ -647,7 +598,8 @@
     -fx-min-height: 31;
 }
 
-.m3-heading {
+.m3-heading,
+.m3-salary {
     -fx-font-family: "Inter 24pt SemiBold";
     -fx-font-size: 18px;
     -fx-text-fill: #14213d;
@@ -676,14 +628,9 @@
     -fx-min-height: 25;
 }
 
-.m3-meta {
-    -fx-font-family: "Inter 24pt";
-    -fx-font-size: 14px;
-    -fx-text-fill: #637089;
-    -fx-min-height: 22;
-}
-
-.m3-label {
+.m3-meta,
+.m3-label,
+.application-note {
     -fx-font-family: "Inter 24pt";
     -fx-font-size: 14px;
     -fx-text-fill: #637089;
@@ -704,14 +651,8 @@
     -fx-min-height: 25;
 }
 
-.m3-body-sm {
-    -fx-font-family: "Inter 24pt";
-    -fx-font-size: 15px;
-    -fx-text-fill: #637089;
-    -fx-min-height: 23;
-}
-
-.m3-small {
+.m3-small,
+.application-meta {
     -fx-font-family: "Inter 24pt";
     -fx-font-size: 13px;
     -fx-text-fill: #637089;
@@ -747,13 +688,6 @@
     -fx-min-height: 37;
 }
 
-.m3-salary {
-    -fx-font-family: "Inter 24pt SemiBold";
-    -fx-font-size: 18px;
-    -fx-text-fill: #14213d;
-    -fx-min-height: 28;
-}
-
 .m3-status {
     -fx-font-family: "Inter 24pt";
     -fx-font-size: 13px;
@@ -763,7 +697,8 @@
 }
 
 /* ---------- Buttons ---------- */
-.m3-btn-primary {
+.m3-btn-primary,
+.m3-dialog-btn-primary {
     -fx-background-color: #2459e0;
     -fx-background-radius: 10;
     -fx-text-fill: #ffffff;
@@ -774,11 +709,13 @@
     -fx-cursor: hand;
 }
 
-.m3-btn-primary:hover {
+.m3-btn-primary:hover,
+.m3-dialog-btn-primary:hover {
     -fx-background-color: #1d4ed8;
 }
 
-.m3-btn-secondary {
+.m3-btn-secondary,
+.m3-dialog-btn-secondary {
     -fx-background-color: #ffffff;
     -fx-background-radius: 10;
     -fx-border-color: #e1e7f0;
@@ -792,11 +729,13 @@
     -fx-cursor: hand;
 }
 
-.m3-btn-secondary:hover {
+.m3-btn-secondary:hover,
+.m3-dialog-btn-secondary:hover {
     -fx-background-color: #f7f9fd;
 }
 
-.m3-btn-danger {
+.m3-btn-danger,
+.m3-dialog-btn-danger {
     -fx-background-color: #d74350;
     -fx-background-radius: 10;
     -fx-text-fill: #ffffff;
@@ -807,7 +746,8 @@
     -fx-cursor: hand;
 }
 
-.m3-btn-danger:hover {
+.m3-btn-danger:hover,
+.m3-dialog-btn-danger:hover {
     -fx-background-color: #bf3542;
 }
 
@@ -853,66 +793,11 @@
     -fx-min-height: 39;
 }
 
-.m3-dialog-body {
-    -fx-font-family: "Inter 24pt";
-    -fx-font-size: 15px;
-    -fx-text-fill: #637089;
-    -fx-min-height: 23;
-}
-
 .m3-dialog-emphasis {
     -fx-font-family: "Inter 24pt SemiBold";
     -fx-font-size: 16px;
     -fx-text-fill: #14213d;
     -fx-min-height: 25;
-}
-
-.m3-dialog-btn-primary {
-    -fx-background-color: #2459e0;
-    -fx-background-radius: 10;
-    -fx-text-fill: #ffffff;
-    -fx-font-family: "Inter 24pt SemiBold";
-    -fx-font-size: 14px;
-    -fx-padding: 0 28;
-    -fx-min-height: 44;
-    -fx-cursor: hand;
-}
-
-.m3-dialog-btn-primary:hover {
-    -fx-background-color: #1d4ed8;
-}
-
-.m3-dialog-btn-secondary {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-border-color: #e1e7f0;
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-text-fill: #2459e0;
-    -fx-font-family: "Inter 24pt SemiBold";
-    -fx-font-size: 14px;
-    -fx-padding: 0 28;
-    -fx-min-height: 44;
-    -fx-cursor: hand;
-}
-
-.m3-dialog-btn-secondary:hover {
-    -fx-background-color: #f7f9fd;
-}
-
-.m3-dialog-btn-danger {
-    -fx-background-color: #d74350;
-    -fx-background-radius: 10;
-    -fx-text-fill: #ffffff;
-    -fx-font-family: "Inter 24pt SemiBold";
-    -fx-font-size: 14px;
-    -fx-padding: 0 28;
-    -fx-min-height: 44;
-    -fx-cursor: hand;
-}
-
-.m3-dialog-btn-danger:hover {
-    -fx-background-color: #bf3542;
 }
 
 .m3-dialog-file {

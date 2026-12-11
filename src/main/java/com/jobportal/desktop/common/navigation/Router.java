@@ -11,8 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
-import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
@@ -26,16 +24,11 @@ public final class Router {
     private static Scene scene;
     private static Object navigationData;
     private static final BorderPane shell = new BorderPane();
-    private static final StackPane rootStack = new StackPane(shell);
 
     private Router() {}
 
     public static void init(Stage stage) {
-        // The shell must never grow past the window: a taller page would make the
-        // StackPane centre an oversized shell and push the navbar off-screen.
-        shell.setMinSize(0, 0);
-        rootStack.setAlignment(Pos.TOP_LEFT);
-        scene = new Scene(rootStack, 1280, 700);   // starting size only
+        scene = new Scene(shell, 1280, 700);   // starting size only
         stage.setMinWidth(700);
         stage.setMinHeight(700);
         ThemeConfig.apply(scene);
@@ -51,10 +44,8 @@ public final class Router {
     public static void goTo(String fxmlPath) {
         Parent content = load(fxmlPath);
         shell.setTop(Navbar.create(fxmlPath, mapScreenWithTabs(fxmlPath), mapScreenWithEndBtn(fxmlPath)));
-        shell.setCenter(scrollable(content));
-        if (!rootStack.getChildren().contains(shell)) {
-            rootStack.getChildren().setAll(shell);
-        }
+        shell.setCenter(content);
+        scene.setRoot(shell);
     }
 
     public static <T> void goTo(String fxmlPath, Consumer<T> init) {
@@ -69,10 +60,8 @@ public final class Router {
         init.accept(loader.getController());
 
         shell.setTop(Navbar.create(fxmlPath, mapScreenWithTabs(fxmlPath), mapScreenWithEndBtn(fxmlPath)));
-        shell.setCenter(scrollable(content));
-        if (!rootStack.getChildren().contains(shell)) {
-            rootStack.getChildren().setAll(shell);
-        }
+        shell.setCenter(content);
+        scene.setRoot(shell);
     }
 
     public static void goTo(String fxmlPath, Object data) {
@@ -84,7 +73,7 @@ public final class Router {
     }
     // Screen without navbar
     public static void goToFullScreen(String fxmlPath) {
-        rootStack.getChildren().setAll(load(fxmlPath));
+        scene.setRoot(load(fxmlPath));
     }
 
 
@@ -95,22 +84,6 @@ public final class Router {
         } catch (Exception e) {
             throw new RuntimeException("Cannot load " + fxmlPath, e);
         }
-    }
-
-    /**
-     * Seeker screens are designed for a 1440x960 canvas and can be taller than the
-     * window. Scrolling them keeps the navbar and the top of the page in place
-     * instead of letting the content push the shell out of view.
-     */
-    private static Parent scrollable(Parent content) {
-        if (!content.getStyleClass().contains("m3-page")) {
-            return content;
-        }
-        ScrollPane scroll = new ScrollPane(content);
-        scroll.setFitToWidth(true);
-        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        scroll.getStyleClass().add("screen-scroll");
-        return scroll;
     }
 
     private static boolean isOnboarding(String screen) {

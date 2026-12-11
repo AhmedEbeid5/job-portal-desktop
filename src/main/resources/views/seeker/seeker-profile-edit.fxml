@@ -11,9 +11,9 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.ProfileEditController" spacing="24.0" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="com.jobportal.desktop.user.seeker.controller.ProfileEditController" spacing="24.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox prefHeight="77.0">
+      <VBox>
          <children>
             <Label fx:id="myProfileLabel" prefHeight="48.0" prefWidth="294.0" styleClass="m3-title" text="Edit profile">
             </Label>
@@ -24,14 +24,14 @@
             </Label>
          </children>
       </VBox>
-      <VBox>
+      <VBox VBox.vgrow="ALWAYS" maxHeight="Infinity">
          <VBox.margin>
             <Insets top="24.0" />
          </VBox.margin>
          <children>
-            <HBox alignment="TOP_LEFT" prefHeight="432.0" spacing="24.0">
+            <HBox alignment="TOP_LEFT" spacing="24.0" VBox.vgrow="ALWAYS" maxHeight="Infinity">
                <children>
-                  <GridPane hgap="20.0" maxHeight="425.0" minHeight="425.0" prefHeight="425.0" prefWidth="928.0" styleClass="m3-card" vgap="16.0" HBox.hgrow="ALWAYS">
+                  <GridPane hgap="20.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-card" vgap="16.0" HBox.hgrow="ALWAYS">
                      <columnConstraints>
                         <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
                         <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
@@ -91,7 +91,7 @@
                         </HBox>
                      </children>
                   </GridPane>
-                  <VBox maxHeight="432.0" maxWidth="360.0" minHeight="432.0" minWidth="360.0" prefHeight="432.0" prefWidth="360.0" spacing="16.0" styleClass="m3-card">
+                  <VBox minWidth="280.0" prefWidth="340.0" maxWidth="380.0" maxHeight="Infinity" spacing="16.0" styleClass="m3-card">
                      <children>
                         <ImageView fx:id="profileImageView" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true" />
                         <Label fx:id="photoHeadingLabel" styleClass="m3-heading" text="Profile photo" />
@@ -107,7 +107,4 @@
          </children>
       </VBox>
    </children>
-   <padding>
-      <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
-   </padding>
 </VBox>
