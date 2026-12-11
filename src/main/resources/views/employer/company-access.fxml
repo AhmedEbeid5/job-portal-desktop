@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #F8FAFC; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox spacing="0.0">
+                    <padding>
+                        <Insets bottom="48.0" left="64.0" right="64.0" top="48.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="hero-title" text="A company is required">
+                            <VBox.margin>
+                                <Insets bottom="8.0" />
+                            </VBox.margin>
+                        </Label>
+                        <Label styleClass="m3-subtitle" text="An admin needs to assign you to a company before you can manage jobs." wrapText="true">
+                            <VBox.margin>
+                                <Insets bottom="32.0" />
+                            </VBox.margin>
+                        </Label>
+                        <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets bottom="36.0" left="36.0" right="36.0" top="36.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="m3-card-title" text="Company access is not assigned">
+                                    <VBox.margin>
+                                        <Insets bottom="14.0" />
+                                    </VBox.margin>
+                                </Label>
+                                <TextFlow>
+                                    <VBox.margin>
+                                        <Insets bottom="24.0" />
+                                    </VBox.margin>
+                                    <children>
+                                        <Text fill="#64748B" text="An administrator must assign your employer account to a company before you can create jobs, manage listings or view applicants.">
+                                        </Text>
+                                    </children>
+                                </TextFlow>
+                                <VBox style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-width: 1px; -fx-background-radius: 8px; -fx-border-radius: 8px;" VBox.vgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+                                    </padding>
+                                    <VBox.margin>
+                                        <Insets bottom="28.0" />
+                                    </VBox.margin>
+                                    <children>
+                                        <Label styleClass="m3-field-label" text="Your company is assigned, not selected">
+                                            <VBox.margin>
+                                                <Insets bottom="6.0" />
+                                            </VBox.margin>
+                                        </Label>
+                                        <TextFlow>
+                                            <children>
+                                                <Text fill="#64748B" text="There is no self-service company picker. Ask your administrator to connect your account to Northstar or the correct company.">
+                                                </Text>
+                                            </children>
+                                        </TextFlow>
+                                    </children>
+                                </VBox>
+                                <HBox spacing="12.0">
+                                    <VBox.margin>
+                                        <Insets bottom="24.0" />
+                                    </VBox.margin>
+                                    <children>
+                                        <Button mnemonicParsing="false" styleClass="btn-primary" text="Contact administrator">
+                                        </Button>
+                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Closed jobs">
+                                        </Button>
+                                    </children>
+                                </HBox>
+                                <TextFlow>
+                                    <children>
+                                        <Text fill="#64748B" text="Already assigned? ">
+                                        </Text>
+                                        <Hyperlink styleClass="signin-link" text="Sign in again">
+                                        </Hyperlink>
+                                        <Text fill="#64748B" text=" after your administrator confirms the change.">
+                                        </Text>
+                                    </children>
+                                </TextFlow>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

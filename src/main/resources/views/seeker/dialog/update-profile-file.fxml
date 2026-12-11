@@ -18,7 +18,7 @@
       <Label styleClass="m3-field-label" text="Resume" />
       <TextField fx:id="resumeTextField" prefHeight="58.0" promptText="Jordan_Lee_Resume.pdf · Selected" styleClass="m3-dialog-file" />
         <Button fx:id="uploadBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Upload selected files" />
-        <Button fx:id="chooseDiffBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Choose a different file" />
-      <Button fx:id="cancelBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Cancel" />
+        <Button fx:id="chooseDiffBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Choose a different file" />
+      <Button fx:id="cancelBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Cancel" />
     </children>
 </VBox>

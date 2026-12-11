@@ -28,7 +28,7 @@
          <ColumnConstraints minWidth="280.0" prefWidth="360.0" maxWidth="400.0" />
          <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
       </columnConstraints>
-      <VBox maxWidth="Infinity" spacing="16.0" styleClass="m3-card" GridPane.columnIndex="0" GridPane.valignment="TOP">
+      <VBox maxWidth="Infinity" spacing="16.0" styleClass="card" GridPane.columnIndex="0" GridPane.valignment="TOP">
          <padding>
             <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
          </padding>
@@ -41,11 +41,11 @@
          </Label>
          <Button fx:id="editProfileBtn" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="m3-btn-primary" text="Edit profile">
          </Button>
-         <Button fx:id="photoAndResumeBtn" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="m3-btn-secondary" text="Photo and resume">
+         <Button fx:id="photoAndResumeBtn" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="btn-outline" text="Photo and resume">
          </Button>
       </VBox>
       <VBox maxWidth="Infinity" spacing="12.0" GridPane.columnIndex="1" GridPane.valignment="TOP">
-         <VBox maxWidth="Infinity" spacing="10.0" styleClass="m3-card">
+         <VBox maxWidth="Infinity" spacing="10.0" styleClass="card">
             <padding>
                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
@@ -54,7 +54,7 @@
             <Label fx:id="aboutMeTextField" styleClass="m3-body" text="I’m a product designer focused on accessible, thoughtful digital experiences. I enjoy research, systems thinking and partnering with engineers to make complex products feel simple." wrapText="true">
             </Label>
          </VBox>
-         <VBox maxWidth="Infinity" spacing="10.0" styleClass="m3-card">
+         <VBox maxWidth="Infinity" spacing="10.0" styleClass="card">
             <padding>
                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
@@ -87,7 +87,7 @@
                </Label>
             </HBox>
          </VBox>
-         <VBox maxWidth="Infinity" spacing="10.0" styleClass="m3-card">
+         <VBox maxWidth="Infinity" spacing="10.0" styleClass="card">
             <padding>
                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
@@ -95,7 +95,7 @@
             </Label>
             <Label fx:id="resumeUploadedLabel" styleClass="m3-meta" text="Jordan_Lee_Resume.pdf · Uploaded">
             </Label>
-            <Button fx:id="replaceResumeBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="190.0" styleClass="m3-btn-secondary" text="Replace resume" />
+            <Button fx:id="replaceResumeBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="190.0" styleClass="btn-outline" text="Replace resume" />
          </VBox>
       </VBox>
       <rowConstraints>

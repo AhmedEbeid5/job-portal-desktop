@@ -13,6 +13,6 @@
         <Label prefHeight="39.0" prefWidth="536.0" styleClass="m3-dialog-title" text="That file can’t be uploaded" />
         <Label prefHeight="46.0" styleClass="m3-dialog-body" text="The selected file isn’t a supported profile image or resume document. Your previous files are unchanged. Choose another file and try again." wrapText="true" />
         <Button fx:id="chooseAnotherBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-primary" text="Choose another file" />
-        <Button fx:id="cancelBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="m3-dialog-btn-secondary" text="Cancel" />
+        <Button fx:id="cancelBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="536.0" styleClass="btn-outline" text="Cancel" />
     </children>
 </VBox>

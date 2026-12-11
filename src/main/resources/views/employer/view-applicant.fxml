@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/27.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.jobportal.desktop.employer.controller.ViewApplicant"
+            >
+
+    <children>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: #F4F6FB; -fx-background: #F4F6FB;"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0"
+                    AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox maxWidth="Infinity" spacing="16.0" style="-fx-background-color: #F4F6FB;">
+                    <padding>
+                        <Insets top="24.0" right="28.0" bottom="28.0" left="63.0" />
+                    </padding>
+                    <children>
+
+                        <!-- Page Header -->
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label styleClass="m3-job-title" text="Candidate application">
+                                </Label>
+                                <Label styleClass="m3-small" fx:id="headerSubtitleLabel"
+                                       text="Sam Rivera · Product designer · Northstar"
+                                       wrapText="true">
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Main Two-Column Content -->
+                        <GridPane hgap="16.0" vgap="16.0" maxWidth="Infinity">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="64.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="36.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="SOMETIMES" />
+                            </rowConstraints>
+                            <children>
+
+                                <!-- Left Column: Applicant Card Only -->
+                                <VBox maxWidth="Infinity"
+                                      spacing="12.0"
+                                      styleClass="card"
+                                      GridPane.columnIndex="0">
+                                    <padding>
+                                        <Insets top="22.0" right="24.0" bottom="22.0" left="24.0" />
+                                    </padding>
+                                    <children>
+                                        <Label styleClass="m3-card-title" fx:id="candidateNameLabel"
+                                               text="Sam Rivera">
+                                        </Label>
+
+                                        <Label styleClass="m3-small" fx:id="candidateMetaLabel"
+                                               text="Product designer · Washington, DC · 5 years experience"
+                                               wrapText="true">
+                                        </Label>
+
+                                        <HBox spacing="18.0" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label fx:id="candidateEmailLabel"
+                                                       text="sam.rivera@example.com">
+                                                </Label>
+                                                <Label fx:id="candidatePhoneLabel"
+                                                       text="+1 202 555 0146">
+                                                </Label>
+                                            </children>
+                                        </HBox>
+
+                                        <Label text="Profile">
+                                            <VBox.margin>
+                                                <Insets top="4.0" />
+                                            </VBox.margin>
+                                        </Label>
+
+                                        <Label fx:id="candidateProfileLabel"
+                                               text="Product designer focused on accessible, thoughtful tools. I bring research and interaction design together to help teams ship useful, inclusive products."
+                                               wrapText="true">
+                                        </Label>
+
+                                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                            <VBox.margin>
+                                                <Insets top="6.0" />
+                                            </VBox.margin>
+                                            <children>
+                                                <Button fx:id="portfolioButton"
+                                                        mnemonicParsing="false"
+                                                        text="Portfolio: samrivera.design" styleClass="btn-outline">
+                                                    <padding>
+                                                        <Insets top="8.0" right="14.0" bottom="8.0" left="14.0" />
+                                                    </padding>
+                                                </Button>
+
+                                                <Button fx:id="resumeButton"
+                                                        mnemonicParsing="false"
+                                                        text="Sam_Rivera_Resume.pdf" styleClass="btn-outline">
+                                                    <padding>
+                                                        <Insets top="8.0" right="14.0" bottom="8.0" left="14.0" />
+                                                    </padding>
+                                                </Button>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Right Column: Application Status Card + Employer Notes Card + Back Button -->
+                                <VBox maxWidth="Infinity" spacing="14.0" GridPane.columnIndex="1">
+                                    <children>
+
+                                        <!-- Application Status Card -->
+                                        <VBox spacing="10.0" styleClass="card">
+                                            <padding>
+                                                <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
+                                            </padding>
+                                            <children>
+                                                <Label text="Application status">
+                                                </Label>
+
+                                                <Label fx:id="applicantStatusLabel"
+                                                       text="PENDING">
+                                                </Label>
+
+                                                <Button fx:id="changeApplicantStatusButton"
+                                                        mnemonicParsing="false"
+                                                        onAction="#handleUpdateStatus"
+                                                        styleClass="btn-primary"
+                                                        text="Change applicant status">
+                                                    <VBox.margin>
+                                                        <Insets top="2.0" bottom="2.0" />
+                                                    </VBox.margin>
+                                                </Button>
+
+                                                <Label text="PENDING → IN_REVIEW → INTERVIEW&#10;Then HIRED or REJECTED."
+                                                       wrapText="true">
+                                                </Label>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Employer Notes Card -->
+                                        <VBox spacing="10.0" styleClass="card">
+                                            <padding>
+                                                <Insets top="20.0" right="22.0" bottom="20.0" left="22.0" />
+                                            </padding>
+                                            <children>
+                                                <Label text="Employer notes">
+                                                </Label>
+
+                                                <Label text="Visible only to your hiring team."
+                                                       wrapText="true">
+                                                </Label>
+
+                                                <TextArea styleClass="input-area" fx:id="employerNotesArea"
+                                                          prefRowCount="4"
+                                                          promptText="Resume received. Review the portfolio before scheduling a conversation."
+                                                          wrapText="true">
+                                                </TextArea>
+
+                                                <Button fx:id="saveNotesButton"
+                                                        mnemonicParsing="false"
+                                                        onAction="#handleSaveNotes"
+                                                        styleClass="btn-primary"
+                                                        text="Save notes" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Back to Applicants Button -->
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Button fx:id="backToApplicantsButton"
+                                                        mnemonicParsing="false"
+                                                        styleClass="btn-outline"
+                                                        onAction="#handleBackToApplicants"
+                                                        text="Back to applicants">
+                                                    <padding>
+                                                        <Insets top="8.0" right="14.0" bottom="8.0" left="14.0" />
+                                                    </padding>
+                                                </Button>
+                                            </children>
+                                        </HBox>
+
+                                    </children>
+                                </VBox>
+
+                            </children>
+                        </GridPane>
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

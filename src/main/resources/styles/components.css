@@ -286,8 +286,10 @@
 .cell-text { -fx-font-size: 13px; -fx-text-fill: -fx-text; }
 .role-text { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -fx-primary; }
 
-.btn-outline { -fx-background-color: white; -fx-border-color: -fx-border; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: -fx-primary; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 16; -fx-cursor: hand; }
-.btn-outline:hover { -fx-background-color: #f6f8fc; }
+.btn-outline,
+.btn-secondary { -fx-background-color: white; -fx-border-color: -fx-border; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: -fx-primary; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 16; -fx-cursor: hand; }
+.btn-outline:hover,
+.btn-secondary:hover { -fx-background-color: #f6f8fc; }
 
 
 
@@ -567,29 +569,6 @@
     -fx-min-height: 23;
 }
 
-/* ---------- Cards ---------- */
-.m3-card,
-.application-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 16;
-    -fx-border-color: #e1e7f0;
-    -fx-border-width: 1;
-    -fx-border-radius: 16;
-    -fx-padding: 24;
-}
-
-.m3-card-empty {
-    -fx-padding: 56 24;
-}
-
-.m3-panel {
-    -fx-background-color: #f7f9fd;
-    -fx-background-radius: 16;
-    -fx-border-color: #e1e7f0;
-    -fx-border-width: 1;
-    -fx-border-radius: 16;
-}
-
 /* ---------- Typography ---------- */
 .m3-card-title {
     -fx-font-family: "Inter 24pt SemiBold";
@@ -712,26 +691,6 @@
 .m3-btn-primary:hover,
 .m3-dialog-btn-primary:hover {
     -fx-background-color: #1d4ed8;
-}
-
-.m3-btn-secondary,
-.m3-dialog-btn-secondary {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-border-color: #e1e7f0;
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-text-fill: #2459e0;
-    -fx-font-family: "Inter 24pt SemiBold";
-    -fx-font-size: 14px;
-    -fx-padding: 0 28;
-    -fx-min-height: 44;
-    -fx-cursor: hand;
-}
-
-.m3-btn-secondary:hover,
-.m3-dialog-btn-secondary:hover {
-    -fx-background-color: #f7f9fd;
 }
 
 .m3-btn-danger,

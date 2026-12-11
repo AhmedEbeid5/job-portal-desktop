@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.employer.controller.EmployerDashboard">
+
+   <children>
+
+
+
+      <VBox layoutY="51.0" style="-fx-background-color: #F4F6FB;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+         <children>
+
+            <HBox prefHeight="24.0" style="-fx-background-color: #F4F6FB;" />
+
+             <HBox prefHeight="37.0" style="-fx-background-color: #F4F6FB;">
+
+               <children>
+
+                  <Region prefHeight="55.0" prefWidth="63.0" />
+
+                  <Label styleClass="m3-job-title" text="Company jobs">
+
+                  </Label>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="24.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Label styleClass="m3-small" text="Company name - manage jobs belonging to your company ">
+
+                  </Label>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="24.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Label styleClass="m3-heading text-primary" text="Company name ">
+
+                  </Label>
+
+                  <Region prefHeight="35.0" HBox.hgrow="ALWAYS" />
+
+                  <Button fx:id="create_job" onAction="#handleCreateJob" mnemonicParsing="false" styleClass="btn-outline" text="Create Job" />
+
+                  <Region prefHeight="35.0" prefWidth="14.0" />
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="24.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Label styleClass="m3-field-label" text="Your company, your hiring pipeline">
+
+                  </Label>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="29.0">
+
+               <children>
+
+                  <Region prefHeight="24.0" prefWidth="63.0" />
+
+                  <Button mnemonicParsing="false" prefHeight="29.0" prefWidth="105.0" styleClass="btn-outline" text="Active jobs">
+
+                  </Button>
+
+                  <Region prefHeight="25.0" prefWidth="12.0" />
+
+                  <Button mnemonicParsing="false" styleClass="btn-outline" text="Draft jobs">
+
+                  </Button>
+
+                  <Region prefHeight="25.0" prefWidth="12.0" />
+
+                  <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Closed jobs">
+
+                  </Button>
+
+               </children>
+
+            </HBox>
+
+            <HBox prefHeight="8.0" />
+
+
+            <GridPane prefHeight="132.0" maxWidth="Infinity">
+
+               <padding>
+
+                  <Insets bottom="0.0" left="63.0" right="24.0" top="0.0" />
+
+               </padding>
+
+               <columnConstraints>
+
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.0" />
+
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.0" />
+
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="34.0" />
+
+               </columnConstraints>
+
+               <rowConstraints>
+
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+
+               </rowConstraints>
+
+               <children>
+
+                  <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card">
+
+                     <GridPane.margin>
+
+                        <Insets bottom="0.0" left="0.0" right="12.0" top="0.0" />
+
+                     </GridPane.margin>
+
+                     <children>
+
+                        <Label layoutX="23.0" layoutY="14.0" text="Published jobs">
+
+                        </Label>
+
+                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Some Number">
+
+                        </Label>
+
+                     </children>
+
+                  </Pane>
+
+                  <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card" GridPane.columnIndex="1">
+
+                     <GridPane.margin>
+
+                        <Insets bottom="0.0" left="12.0" right="12.0" top="0.0" />
+
+                     </GridPane.margin>
+
+                     <children>
+
+                        <Label layoutX="23.0" layoutY="14.0" text="Total applicants">
+
+                        </Label>
+
+                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Some Number">
+
+                        </Label>
+
+                     </children>
+
+                  </Pane>
+
+                  <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card" GridPane.columnIndex="2">
+
+                     <GridPane.margin>
+
+                        <Insets bottom="0.0" left="12.0" right="0.0" top="0.0" />
+
+                     </GridPane.margin>
+
+                     <children>
+
+                        <Label layoutX="23.0" layoutY="14.0" text="Company access">
+
+                        </Label>
+
+                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Assigned by Admin">
+
+                        </Label>
+
+                     </children>
+
+                  </Pane>
+
+               </children>
+
+            </GridPane>
+
+
+            <HBox prefHeight="15.0" />
+
+
+            <GridPane maxHeight="Infinity" maxWidth="Infinity" prefHeight="302.0" VBox.vgrow="ALWAYS">
+
+               <padding>
+
+                  <Insets bottom="0.0" left="63.0" right="24.0" top="0.0" />
+
+               </padding>
+
+               <columnConstraints>
+
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="Infinity" minWidth="10.0" prefWidth="100.0" />
+
+               </columnConstraints>
+
+               <rowConstraints>
+
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
+
+               </rowConstraints>
+
+               <children>
+
+                  <AnchorPane maxHeight="Infinity" maxWidth="Infinity" styleClass="card" AnchorPane.bottomAnchor="0.0">
+
+                     <children>
+
+                        <Label text="Company jobs" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0">
+
+                        </Label>
+
+
+                        <Label fx:id="companyNameLabel" alignment="TOP_RIGHT" text="company name only" textAlignment="RIGHT" wrapText="true" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="14.0">
+
+                        </Label>
+
+
+                        <HBox fx:id="headerHBox" maxWidth="Infinity" prefHeight="35.0" style="-fx-background-color: #F4F6FB;" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="55.0">
+
+                           <children>
+
+                              <GridPane maxHeight="Infinity" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+
+                                 <padding>
+
+                                    <Insets left="24.0" right="24.0" />
+
+                                 </padding>
+
+                                 <columnConstraints>
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="34.0" />
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="16.0" />
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="16.0" />
+
+                                    <ColumnConstraints halignment="LEFT" percentWidth="16.0" />
+
+                                    <ColumnConstraints halignment="RIGHT" percentWidth="18.0" />
+
+                                 </columnConstraints>
+
+                                 <rowConstraints>
+
+                                    <RowConstraints vgrow="ALWAYS" />
+
+                                 </rowConstraints>
+
+                                 <children>
+
+                                    <Label text="Job title" GridPane.columnIndex="0" GridPane.halignment="LEFT">
+
+                                    </Label>
+
+                                    <Label text="Status" GridPane.columnIndex="1" GridPane.halignment="LEFT">
+
+                                    </Label>
+
+                                    <Label text="Applicants" GridPane.columnIndex="2" GridPane.halignment="LEFT">
+
+                                    </Label>
+
+                                    <Label text="Posted" GridPane.columnIndex="3" GridPane.halignment="LEFT">
+
+                                    </Label>
+
+                                    <Label text="Manage" GridPane.columnIndex="4" GridPane.halignment="RIGHT">
+
+                                    </Label>
+
+                                 </children>
+
+                              </GridPane>
+
+                           </children>
+
+                        </HBox>
+
+
+                        <ListView fx:id="jobsListView"
+                                  maxWidth="Infinity"
+                                  maxHeight="Infinity"
+                                  AnchorPane.topAnchor="98.0"
+                                  AnchorPane.leftAnchor="25.0"
+                                  AnchorPane.rightAnchor="25.0"
+                                  AnchorPane.bottomAnchor="64.0"
+                                  style="-fx-background-color: transparent; -fx-control-inner-background: transparent; -fx-padding: 0;" />
+
+                        <Label fx:id="jobsBelongingLabel"
+                               text="Jobs belonging to Northstar"
+                               AnchorPane.leftAnchor="25.0"
+                               AnchorPane.bottomAnchor="24.0">
+                        </Label>
+
+                     </children>
+
+                  </AnchorPane>
+
+               </children>
+
+            </GridPane>
+            <HBox prefHeight="51.0" maxWidth="Infinity" style="-fx-background-color: #F4F6FB;">
+               <children>
+                  <Region prefHeight="55.0" prefWidth="63.0" />
+
+                  <Label prefHeight="51.0" wrapText="true" HBox.hgrow="ALWAYS" text="Only jobs belonging to Northstar are available in this workspace. Copmany assignment is managed by your administrator" />
+
+               </children>
+            </HBox>
+
+
+         </children>
+
+      </VBox>
+
+   </children>
+
+</AnchorPane>

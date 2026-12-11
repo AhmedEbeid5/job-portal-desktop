@@ -22,7 +22,7 @@
       </VBox>
       <HBox alignment="TOP_LEFT" spacing="24.0" VBox.vgrow="ALWAYS" maxHeight="Infinity">
          <children>
-            <VBox maxWidth="Infinity" spacing="16.0" styleClass="m3-card" HBox.hgrow="ALWAYS">
+            <VBox maxWidth="Infinity" spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS">
                <children>
                   <Label fx:id="emailLabel" prefHeight="22.0" styleClass="m3-meta" text="Jordan Lee · jordan.lee@example.com" />
                   <VBox spacing="7.0">
@@ -40,12 +40,12 @@
                   <HBox prefHeight="44.0" spacing="16.0">
                      <children>
                         <Button fx:id="sendMessageBtn" maxWidth="190.0" minWidth="190.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="190.0" styleClass="m3-btn-primary" text="Send message" textAlignment="CENTER" />
-                        <Button fx:id="cancelMessageBtn" maxWidth="150.0" minWidth="150.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="150.0" styleClass="m3-btn-secondary" text="Cancel" textAlignment="CENTER" />
+                        <Button fx:id="cancelMessageBtn" maxWidth="150.0" minWidth="150.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="150.0" styleClass="btn-outline" text="Cancel" textAlignment="CENTER" />
                      </children>
                   </HBox>
                </children>
             </VBox>
-            <VBox minWidth="260.0" prefWidth="380.0" maxWidth="420.0" spacing="16.0" styleClass="m3-card">
+            <VBox minWidth="260.0" prefWidth="380.0" maxWidth="420.0" spacing="16.0" styleClass="card">
                <children>
                   <Label fx:id="info1Label" styleClass="m3-heading-sm" text="I'm here to help." />
                   <Label fx:id="info2Label" styleClass="m3-body-sm" text="Send a question or report an issue while you’re signed in. Your name and email are included so the team can follow up." wrapText="true" />
