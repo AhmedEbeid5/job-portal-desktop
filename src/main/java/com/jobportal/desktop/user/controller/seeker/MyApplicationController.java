@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.seeker.controller;
+package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.components.JobApplicationCell;
 import com.jobportal.desktop.common.mapper.ModelMapper;

@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.admin.controller;
+package com.jobportal.desktop.user.controller.admin;
 
 import com.jobportal.desktop.models.User;
 import javafx.fxml.FXML;

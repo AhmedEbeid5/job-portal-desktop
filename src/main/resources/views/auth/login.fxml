@@ -61,7 +61,7 @@
 
 
         <Label fx:id="errorLabel" styleClass="error-text"/>
-        <Button fx:id="signInButton" text="Sign in  →" maxWidth="Infinity" styleClass="btn-primary" />
+        <Button fx:id="signInButton" text="Sign in  →" maxWidth="Infinity" styleClass="btn-primary" onAction="#onSignIn" />
 <!--        onAction="#onSignIn"-->
 
         <HBox alignment="CENTER" spacing="6">

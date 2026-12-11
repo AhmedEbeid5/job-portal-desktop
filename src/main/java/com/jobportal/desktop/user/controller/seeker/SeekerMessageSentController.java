@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.seeker.controller;
+package com.jobportal.desktop.user.controller.seeker;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

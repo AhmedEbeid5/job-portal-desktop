@@ -17,7 +17,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane styleClass="page" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.user.controller.employer.CompanyAccess">
     <children>
         <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #F8FAFC; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
@@ -81,7 +81,7 @@
                                         <Insets bottom="24.0" />
                                     </VBox.margin>
                                     <children>
-                                        <Button mnemonicParsing="false" styleClass="btn-primary" text="Contact administrator">
+                                        <Button mnemonicParsing="false" onAction="#handleContactAdmin" styleClass="btn-primary" text="Contact administrator">
                                         </Button>
                                         <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Closed jobs">
                                         </Button>
@@ -91,7 +91,7 @@
                                     <children>
                                         <Text fill="#64748B" text="Already assigned? ">
                                         </Text>
-                                        <Hyperlink styleClass="signin-link" text="Sign in again">
+                                        <Hyperlink onAction="#handleSignInAgain" styleClass="signin-link" text="Sign in again">
                                         </Hyperlink>
                                         <Text fill="#64748B" text=" after your administrator confirms the change.">
                                         </Text>

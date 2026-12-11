@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.admin.controller;
+package com.jobportal.desktop.user.controller.admin;
 
 import com.jobportal.desktop.common.components.CompanyCell;
 import com.jobportal.desktop.common.components.JobCell;
@@ -17,26 +17,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.jobportal.desktop.common.components.CompanyCell;
 import com.jobportal.desktop.common.components.CompanyLogo;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.models.Company;
-import com.jobportal.desktop.models.Job;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.layout.StackPane;
-
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 public class AdminCompaniesController {
 

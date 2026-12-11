@@ -7,7 +7,8 @@
 <VBox xmlns="http://javafx.com/javafx/17.0.12"
       xmlns:fx="http://javafx.com/fxml/1"
       styleClass="root"
-      spacing="18">
+      spacing="18"
+      fx:controller="com.jobportal.desktop.user.controller.admin.AdminCompaniesController">
 
     <padding>
         <Insets top="28" right="32" bottom="28" left="32"/>

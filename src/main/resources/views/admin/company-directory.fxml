@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="18" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.user.admin.controller.AdminCompaniesController">
+<VBox spacing="18" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.user.controller.admin.AdminCompaniesController">
 
     <padding>
         <Insets bottom="28" left="32" right="32" top="28" />

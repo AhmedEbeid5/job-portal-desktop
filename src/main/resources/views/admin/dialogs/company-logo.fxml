@@ -6,7 +6,8 @@
 
 <StackPane styleClass="dialog-backdrop"
            xmlns="http://javafx.com/javafx/17.0.12"
-           xmlns:fx="http://javafx.com/fxml">
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.jobportal.desktop.user.controller.admin.CompanyLogoController">
 
     <VBox styleClass="dialog-card-sm"
           spacing="10"

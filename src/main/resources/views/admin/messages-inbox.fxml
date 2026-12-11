@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.jobportal.desktop.user.admin.controller.AdminContactsController"
+      fx:controller="com.jobportal.desktop.user.controller.admin.AdminContactsController"
       spacing="18">
 
     <padding>

@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.controller;
+package com.jobportal.desktop.user.controller.employer;
 
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;

@@ -3,13 +3,14 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane styleClass="dialog-backdrop" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane styleClass="dialog-backdrop" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.jobportal.desktop.user.controller.admin.CompanyDeletedController">
 
     <VBox maxHeight="-Infinity" maxWidth="400" prefWidth="400" spacing="10" styleClass="dialog-card-sm">
 
         <Label styleClass="dialog-title-sm" text="Company deleted" />
 
-        <Label styleClass="dialog-text" text="Northstar has been removed from the company directory. All associated job listings and employer assignments were deleted." wrapText="true" />
+        <Label fx:id="messageLabel" styleClass="dialog-text" text="Northstar has been removed from the company directory. All associated job listings and employer assignments were deleted." wrapText="true" />
 
         <HBox alignment="CENTER_RIGHT" spacing="8">
             <Button fx:id="doneButton" styleClass="dialog-btn-primary" text="Return to companies" />

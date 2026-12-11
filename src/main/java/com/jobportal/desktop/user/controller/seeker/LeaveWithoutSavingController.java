@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.seeker.controller;
+package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
