@@ -1,24 +1,24 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.UserDto;
+import com.jobportal.desktop.models.User;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface UserDataSource {
-    List<UserDto> findAll();
+    List<User> findAll();
 
-    Optional<UserDto> findById(Long id);
+    Optional<User> findById(Long id);
 
-    Optional<UserDto> findByEmail(String email);
+    Optional<User> findByEmail(String email);
 
-    List<UserDto> findByRole(String role);
+    List<User> findByRole(String role);
 
-    List<UserDto> findByCompanyId(Long companyId);
+    List<User> findByCompanyId(Long companyId);
 
-    Optional<UserDto> updateRole(Long userId, String role);
+    Optional<User> updateRole(Long userId, String role);
 
-    Optional<UserDto> assignCompany(Long userId, Long companyId, String companyName);
+    Optional<User> assignCompany(Long userId, Long companyId, String companyName);
 
-    UserDto save(UserDto user);
+    User save(User user);
 }

@@ -1,5 +1,7 @@
 package com.jobportal.desktop.dto;
 
+import com.jobportal.desktop.models.JobApplicationStatus;
+
 public class UpdateJobApplicationDto {
     private Long applicationId;
     private JobApplicationStatus status;

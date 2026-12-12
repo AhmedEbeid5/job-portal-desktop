@@ -1,10 +1,9 @@
 package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.components.JobApplicationCell;
-import com.jobportal.desktop.common.mapper.ModelMapper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.data.JobPortalInMemoryData;
+import com.jobportal.desktop.data.JobApplicationDataSource;
 import com.jobportal.desktop.models.JobApplication;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -19,6 +18,12 @@ public class MyApplicationController {
 
     /** Demo login (AuthResponseFactory) signs in user 3, "Ahmed Ebeid". */
     private static final Long SIGNED_IN_USER_ID = 3L;
+
+    private final JobApplicationDataSource applicationDataSource;
+
+    public MyApplicationController(JobApplicationDataSource applicationDataSource) {
+        this.applicationDataSource = applicationDataSource;
+    }
 
     private static final Comparator<JobApplication> NEWEST_FIRST =
             Comparator.comparing(JobApplication::getAppliedAt,
@@ -49,9 +54,7 @@ public class MyApplicationController {
     private void loadApplications() {
         // Seed data lives in JobApplicationDataSourceInMemoryImplementation.
         // Real call will be: jobApplicationService.findByUserId(currentUserId);
-        List<JobApplication> mine = ModelMapper.jobApplications(
-                new JobPortalInMemoryData().jobApplications(SIGNED_IN_USER_ID));
-
+        List<JobApplication> mine = applicationDataSource.findByUserId(SIGNED_IN_USER_ID);
         mine.sort(NEWEST_FIRST);
         applications.setAll(mine);
     }

@@ -4,11 +4,11 @@ import com.jobportal.desktop.data.JobApplicationDataSource;
 import com.jobportal.desktop.data.JobDataSource;
 import com.jobportal.desktop.data.ProfileDataSource;
 import com.jobportal.desktop.data.UserDataSource;
-import com.jobportal.desktop.dto.JobApplicationDto;
-import com.jobportal.desktop.dto.JobApplicationStatus;
-import com.jobportal.desktop.dto.JobDto;
-import com.jobportal.desktop.dto.ProfileDto;
-import com.jobportal.desktop.dto.UserDto;
+import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.models.JobApplicationStatus;
+import com.jobportal.desktop.models.Profile;
+import com.jobportal.desktop.models.User;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -20,7 +20,7 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     private final UserDataSource userDataSource;
     private final ProfileDataSource profileDataSource;
     private final JobDataSource jobDataSource;
-    private final List<JobApplicationDto> applications = new ArrayList<>();
+    private final List<JobApplication> applications = new ArrayList<>();
 
     public JobApplicationDataSourceInMemoryImplementation(UserDataSource userDataSource, ProfileDataSource profileDataSource, JobDataSource jobDataSource) {
         this.userDataSource = userDataSource;
@@ -34,13 +34,13 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     }
 
     @Override
-    public List<JobApplicationDto> findAll() {
+    public List<JobApplication> findAll() {
         return new ArrayList<>(applications);
     }
 
     @Override
-    public Optional<JobApplicationDto> findById(Long id) {
-        for (JobApplicationDto application : applications) {
+    public Optional<JobApplication> findById(Long id) {
+        for (JobApplication application : applications) {
             if (application.getId().equals(id)) {
                 return Optional.of(application);
             }
@@ -49,10 +49,10 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     }
 
     @Override
-    public List<JobApplicationDto> findByJobId(Long jobId) {
-        List<JobApplicationDto> result = new ArrayList<>();
-        for (JobApplicationDto application : applications) {
-            if (application.getJob().getId().equals(jobId)) {
+    public List<JobApplication> findByJobId(Long jobId) {
+        List<JobApplication> result = new ArrayList<>();
+        for (JobApplication application : applications) {
+            if (application.getJob() != null && application.getJob().getId().equals(jobId)) {
                 result.add(application);
             }
         }
@@ -60,10 +60,10 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     }
 
     @Override
-    public List<JobApplicationDto> findByUserId(Long userId) {
-        List<JobApplicationDto> result = new ArrayList<>();
-        for (JobApplicationDto application : applications) {
-            if (application.getUserId().equals(userId)) {
+    public List<JobApplication> findByUserId(Long userId) {
+        List<JobApplication> result = new ArrayList<>();
+        for (JobApplication application : applications) {
+            if (application.getUser() != null && application.getUser().getId().equals(userId)) {
                 result.add(application);
             }
         }
@@ -72,8 +72,11 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
 
     @Override
     public boolean existsByUserIdAndJobId(Long userId, Long jobId) {
-        for (JobApplicationDto application : applications) {
-            if (application.getUserId().equals(userId) && application.getJob().getId().equals(jobId)) {
+        for (JobApplication application : applications) {
+            if (application.getUser() != null
+                    && application.getJob() != null
+                    && application.getUser().getId().equals(userId)
+                    && application.getJob().getId().equals(jobId)) {
                 return true;
             }
         }
@@ -81,16 +84,16 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     }
 
     @Override
-    public JobApplicationDto save(JobApplicationDto application) {
+    public JobApplication save(JobApplication application) {
         applications.add(application);
         return application;
     }
 
     @Override
-    public Optional<JobApplicationDto> updateStatus(Long applicationId, JobApplicationStatus status, String notes) {
-        Optional<JobApplicationDto> result = findById(applicationId);
+    public Optional<JobApplication> updateStatus(Long applicationId, JobApplicationStatus status, String notes) {
+        Optional<JobApplication> result = findById(applicationId);
         if (result.isPresent()) {
-            JobApplicationDto application = result.get();
+            JobApplication application = result.get();
             application.setStatus(status.name());
             if (notes != null) {
                 application.setNotes(notes);
@@ -103,8 +106,11 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
     public boolean removeByUserIdAndJobId(Long userId, Long jobId) {
         boolean removed = false;
         for (int i = applications.size() - 1; i >= 0; i--) {
-            JobApplicationDto application = applications.get(i);
-            if (application.getUserId().equals(userId) && application.getJob().getId().equals(jobId)) {
+            JobApplication application = applications.get(i);
+            if (application.getUser() != null
+                    && application.getJob() != null
+                    && application.getUser().getId().equals(userId)
+                    && application.getJob().getId().equals(jobId)) {
                 applications.remove(i);
                 removed = true;
             }
@@ -112,36 +118,28 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
         return removed;
     }
 
-    private JobApplicationDto application(long id, long userId, long jobId, String appliedAt, String status, String coverLetter, String notes) {
-        Optional<UserDto> userResult = userDataSource.findById(userId);
-        if (userResult.isEmpty()) {
-            throw new NoSuchElementException("User not found: " + userId);
-        }
-        UserDto user = userResult.get();
+    private JobApplication application(long id, long userId, long jobId, String appliedAt, String status, String coverLetter, String notes) {
+        User user = userDataSource.findById(userId)
+                .orElseThrow(() -> new NoSuchElementException("User not found: " + userId));
 
-        Optional<ProfileDto> profileResult = profileDataSource.findByUserId(userId);
-        if (profileResult.isEmpty()) {
-            throw new NoSuchElementException("Profile not found for user: " + userId);
-        }
-        ProfileDto profile = profileResult.get();
+        Profile profile = profileDataSource.findByUserId(userId)
+                .orElseThrow(() -> new NoSuchElementException("Profile not found for user: " + userId));
+        profile.setUser(user);
+        user.setProfile(profile);
 
-        Optional<JobDto> jobResult = jobDataSource.findById(jobId);
-        if (jobResult.isEmpty()) {
-            throw new NoSuchElementException("Job not found: " + jobId);
-        }
-        JobDto job = jobResult.get();
-        return new JobApplicationDto(
-                id,
-                userId,
-                user.getName(),
-                user.getEmail(),
-                user.getMobileNumber(),
-                profile,
-                job,
-                Instant.parse(appliedAt),
-                status,
-                coverLetter,
-                notes
-        );
+        Job job = jobDataSource.findById(jobId)
+                .orElseThrow(() -> new NoSuchElementException("Job not found: " + jobId));
+
+        JobApplication application = new JobApplication();
+        application.setId(id);
+        application.setUser(user);
+        application.setJob(job);
+        application.setAppliedAt(Instant.parse(appliedAt));
+        application.setStatus(status);
+        application.setCoverLetter(coverLetter);
+        application.setNotes(notes);
+        application.setCreatedAt(Instant.parse(appliedAt));
+        application.setCreatedBy("SYSTEM");
+        return application;
     }
 }

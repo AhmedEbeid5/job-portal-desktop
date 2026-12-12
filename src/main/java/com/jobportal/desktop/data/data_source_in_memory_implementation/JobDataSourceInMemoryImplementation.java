@@ -2,8 +2,8 @@ package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.CompanyDataSource;
 import com.jobportal.desktop.data.JobDataSource;
-import com.jobportal.desktop.dto.CompanySummaryDto;
-import com.jobportal.desktop.dto.JobDto;
+import com.jobportal.desktop.models.Company;
+import com.jobportal.desktop.models.Job;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -14,7 +14,7 @@ import java.util.Optional;
 
 public class JobDataSourceInMemoryImplementation implements JobDataSource {
     private final CompanyDataSource companyDataSource;
-    private final List<JobDto> jobs = new ArrayList<>();
+    private final List<Job> jobs = new ArrayList<>();
     private final Instant postedOne = Instant.parse("2026-02-01T09:00:00Z");
     private final Instant postedTwo = Instant.parse("2026-02-05T09:00:00Z");
     private final Instant postedThree = Instant.parse("2026-02-10T09:00:00Z");
@@ -1124,13 +1124,13 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
     }
 
     @Override
-    public List<JobDto> findAll() {
+    public List<Job> findAll() {
         return new ArrayList<>(jobs);
     }
 
     @Override
-    public Optional<JobDto> findById(Long id) {
-        for (JobDto job : jobs) {
+    public Optional<Job> findById(Long id) {
+        for (Job job : jobs) {
             if (job.getId().equals(id)) {
                 return Optional.of(job);
             }
@@ -1139,10 +1139,10 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
     }
 
     @Override
-    public List<JobDto> findByCompanyId(Long companyId) {
-        List<JobDto> result = new ArrayList<>();
-        for (JobDto job : jobs) {
-            if (job.getCompanyId().equals(companyId)) {
+    public List<Job> findByCompanyId(Long companyId) {
+        List<Job> result = new ArrayList<>();
+        for (Job job : jobs) {
+            if (job.getCompany() != null && companyId.equals(job.getCompany().getId())) {
                 result.add(job);
             }
         }
@@ -1150,10 +1150,12 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
     }
 
     @Override
-    public List<JobDto> findActiveByCompanyId(Long companyId) {
-        List<JobDto> result = new ArrayList<>();
-        for (JobDto job : jobs) {
-            if (job.getCompanyId().equals(companyId) && "ACTIVE".equals(job.getStatus())) {
+    public List<Job> findActiveByCompanyId(Long companyId) {
+        List<Job> result = new ArrayList<>();
+        for (Job job : jobs) {
+            if (job.getCompany() != null
+                    && companyId.equals(job.getCompany().getId())
+                    && "ACTIVE".equals(job.getStatus())) {
                 result.add(job);
             }
         }
@@ -1161,26 +1163,28 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
     }
 
     @Override
-    public List<JobDto> findEmployerJobs(Long companyId) {
+    public List<Job> findEmployerJobs(Long companyId) {
         return findByCompanyId(companyId);
     }
 
     @Override
-    public List<JobDto> searchByTitle(String title) {
+    public List<Job> searchByTitle(String title) {
         return search(title, null, null, null, null, null, null, null, null);
     }
 
     @Override
-    public List<JobDto> searchByCompanyName(String companyName) {
+    public List<Job> searchByCompanyName(String companyName) {
         return search(null, companyName, null, null, null, null, null, null, null);
     }
 
     @Override
-    public List<JobDto> search(String title, String companyName, String location, String category, String jobType, String workType, String experienceLevel, Boolean remote, String status) {
-        List<JobDto> results = new ArrayList<>();
-        for (JobDto job : jobs) {
+    public List<Job> search(String title, String companyName, String location, String category, String jobType, String workType, String experienceLevel, Boolean remote, String status) {
+        List<Job> results = new ArrayList<>();
+        for (Job job : jobs) {
             if ((!hasText(title) || containsIgnoreCase(job.getTitle(), title))
-                    && (!hasText(companyName) || containsIgnoreCase(job.getCompanyName(), companyName))
+                    && (!hasText(companyName)
+                        || (job.getCompany() != null
+                            && containsIgnoreCase(job.getCompany().getName(), companyName)))
                     && (!hasText(location) || containsIgnoreCase(job.getLocation(), location))
                     && (!hasText(category) || containsIgnoreCase(job.getCategory(), category))
                     && (!hasText(jobType) || containsIgnoreCase(job.getJobType(), jobType))
@@ -1195,14 +1199,14 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
     }
 
     @Override
-    public JobDto save(JobDto job) {
+    public Job save(Job job) {
         jobs.add(job);
         return job;
     }
 
     @Override
-    public Optional<JobDto> updateStatus(Long jobId, String status) {
-        Optional<JobDto> result = findById(jobId);
+    public Optional<Job> updateStatus(Long jobId, String status) {
+        Optional<Job> result = findById(jobId);
         if (result.isPresent()) {
             result.get().setStatus(status);
         }
@@ -1220,38 +1224,36 @@ public class JobDataSourceInMemoryImplementation implements JobDataSource {
         return false;
     }
 
-    private JobDto job(long id, String title, long companyId, String location, String workType, String jobType, String category, String experienceLevel, String salaryMin, String salaryMax, String description, String requirements, String benefits, Instant postedDate, Instant applicationDeadline, int applicationsCount, boolean featured, boolean urgent, boolean remote, String status) {
-        Optional<CompanySummaryDto> companyResult = companyDataSource.findSummaryById(companyId);
-        if (companyResult.isEmpty()) {
-            throw new NoSuchElementException("Company not found: " + companyId);
-        }
-        CompanySummaryDto company = companyResult.get();
-        return new JobDto(
-                id,
-                title,
-                companyId,
-                company.getName(),
-                company.getLogo(),
-                location,
-                workType,
-                jobType,
-                category,
-                experienceLevel,
-                new BigDecimal(salaryMin),
-                new BigDecimal(salaryMax),
-                "USD",
-                "year",
-                description,
-                requirements,
-                benefits,
-                postedDate,
-                applicationDeadline,
-                applicationsCount,
-                featured,
-                urgent,
-                remote,
-                status
-        );
+    private Job job(long id, String title, long companyId, String location, String workType, String jobType, String category, String experienceLevel, String salaryMin, String salaryMax, String description, String requirements, String benefits, Instant postedDate, Instant applicationDeadline, int applicationsCount, boolean featured, boolean urgent, boolean remote, String status) {
+        Company company = companyDataSource.findById(companyId)
+                .orElseThrow(() -> new NoSuchElementException("Company not found: " + companyId));
+
+        Job job = new Job();
+        job.setId(id);
+        job.setTitle(title);
+        job.setCompany(company);
+        job.setLocation(location);
+        job.setWorkType(workType);
+        job.setJobType(jobType);
+        job.setCategory(category);
+        job.setExperienceLevel(experienceLevel);
+        job.setSalaryMin(new BigDecimal(salaryMin));
+        job.setSalaryMax(new BigDecimal(salaryMax));
+        job.setSalaryCurrency("USD");
+        job.setSalaryPeriod("year");
+        job.setDescription(description);
+        job.setRequirements(requirements);
+        job.setBenefits(benefits);
+        job.setPostedDate(postedDate);
+        job.setApplicationDeadline(applicationDeadline);
+        job.setApplicationsCount(applicationsCount);
+        job.setFeatured(featured);
+        job.setUrgent(urgent);
+        job.setRemote(remote);
+        job.setStatus(status);
+        job.setCreatedAt(postedDate);
+        job.setCreatedBy("SYSTEM");
+        return job;
     }
 
     private boolean hasText(String value) {

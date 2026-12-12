@@ -2,7 +2,7 @@ package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.JobDataSource;
 import com.jobportal.desktop.data.SavedJobDataSource;
-import com.jobportal.desktop.dto.JobDto;
+import com.jobportal.desktop.models.Job;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,13 +21,11 @@ public class SavedJobDataSourceInMemoryImplementation implements SavedJobDataSou
     }
 
     @Override
-    public List<JobDto> findByUserId(Long userId) {
-        List<JobDto> result = new ArrayList<>();
+    public List<Job> findByUserId(Long userId) {
+        List<Job> result = new ArrayList<>();
         for (Long jobId : savedJobs.getOrDefault(userId, List.of())) {
-            Optional<JobDto> job = jobDataSource.findById(jobId);
-            if (job.isPresent()) {
-                result.add(job.get());
-            }
+            Optional<Job> job = jobDataSource.findById(jobId);
+            job.ifPresent(result::add);
         }
         return result;
     }
@@ -38,7 +36,7 @@ public class SavedJobDataSourceInMemoryImplementation implements SavedJobDataSou
     }
 
     @Override
-    public Optional<JobDto> save(Long userId, Long jobId) {
+    public Optional<Job> save(Long userId, Long jobId) {
         List<Long> jobIds = savedJobs.get(userId);
         if (jobIds == null) {
             jobIds = new ArrayList<>();

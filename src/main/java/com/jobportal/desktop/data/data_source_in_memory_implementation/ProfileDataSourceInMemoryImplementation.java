@@ -1,7 +1,8 @@
 package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.ProfileDataSource;
-import com.jobportal.desktop.dto.ProfileDto;
+import com.jobportal.desktop.models.Profile;
+import com.jobportal.desktop.models.User;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -11,7 +12,7 @@ import java.util.Optional;
 public class ProfileDataSourceInMemoryImplementation implements ProfileDataSource {
     private final Instant createdAt = Instant.parse("2026-01-20T10:00:00Z");
     private final Instant updatedAt = Instant.parse("2026-02-02T10:00:00Z");
-    private final List<ProfileDto> profiles = new ArrayList<>();
+    private final List<Profile> profiles = new ArrayList<>();
 
     public ProfileDataSourceInMemoryImplementation() {
         profiles.add(profile(1L, 3L, "Backend Java Developer", "Cairo", "Mid", "Java backend developer with four years of experience building Spring Boot services and REST APIs.", "https://ahmedebeid.dev", "ahmed-profile.png", "image/png", "ahmed-resume.pdf", "application/pdf"));
@@ -19,13 +20,13 @@ public class ProfileDataSourceInMemoryImplementation implements ProfileDataSourc
     }
 
     @Override
-    public List<ProfileDto> findAll() {
+    public List<Profile> findAll() {
         return new ArrayList<>(profiles);
     }
 
     @Override
-    public Optional<ProfileDto> findById(Long id) {
-        for (ProfileDto profile : profiles) {
+    public Optional<Profile> findById(Long id) {
+        for (Profile profile : profiles) {
             if (profile.getId().equals(id)) {
                 return Optional.of(profile);
             }
@@ -34,9 +35,9 @@ public class ProfileDataSourceInMemoryImplementation implements ProfileDataSourc
     }
 
     @Override
-    public Optional<ProfileDto> findByUserId(Long userId) {
-        for (ProfileDto profile : profiles) {
-            if (profile.getUserId().equals(userId)) {
+    public Optional<Profile> findByUserId(Long userId) {
+        for (Profile profile : profiles) {
+            if (profile.getUser() != null && userId.equals(profile.getUser().getId())) {
                 return Optional.of(profile);
             }
         }
@@ -44,9 +45,12 @@ public class ProfileDataSourceInMemoryImplementation implements ProfileDataSourc
     }
 
     @Override
-    public ProfileDto save(ProfileDto profile) {
+    public Profile save(Profile profile) {
         for (int i = profiles.size() - 1; i >= 0; i--) {
-            if (profiles.get(i).getUserId().equals(profile.getUserId())) {
+            Profile existing = profiles.get(i);
+            if (existing.getUser() != null
+                    && profile.getUser() != null
+                    && existing.getUser().getId().equals(profile.getUser().getId())) {
                 profiles.remove(i);
             }
         }
@@ -54,23 +58,25 @@ public class ProfileDataSourceInMemoryImplementation implements ProfileDataSourc
         return profile;
     }
 
-    private ProfileDto profile(long id, long userId, String jobTitle, String location, String experienceLevel, String professionalBio, String portfolioWebsite, String profilePictureName, String profilePictureType, String resumeName, String resumeType) {
-        return new ProfileDto(
-                id,
-                userId,
-                jobTitle,
-                location,
-                experienceLevel,
-                professionalBio,
-                portfolioWebsite,
-                null,
-                profilePictureName,
-                profilePictureType,
-                null,
-                resumeName,
-                resumeType,
-                createdAt,
-                updatedAt
-        );
+    private Profile profile(long id, long userId, String jobTitle, String location, String experienceLevel, String professionalBio, String portfolioWebsite, String profilePictureName, String profilePictureType, String resumeName, String resumeType) {
+        User user = new User();
+        user.setId(userId);
+
+        Profile profile = new Profile();
+        profile.setId(id);
+        profile.setUser(user);
+        profile.setJobTitle(jobTitle);
+        profile.setLocation(location);
+        profile.setExperienceLevel(experienceLevel);
+        profile.setProfessionalBio(professionalBio);
+        profile.setPortfolioWebsite(portfolioWebsite);
+        profile.setProfilePictureName(profilePictureName);
+        profile.setProfilePictureType(profilePictureType);
+        profile.setResumeName(resumeName);
+        profile.setResumeType(resumeType);
+        profile.setCreatedAt(createdAt);
+        profile.setUpdatedAt(updatedAt);
+        profile.setCreatedBy("SYSTEM");
+        return profile;
     }
 }

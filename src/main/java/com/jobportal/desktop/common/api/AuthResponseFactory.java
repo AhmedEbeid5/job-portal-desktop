@@ -6,6 +6,7 @@ import com.jobportal.desktop.dto.ErrorResponseDto;
 import com.jobportal.desktop.dto.LoginResponseDto;
 import com.jobportal.desktop.dto.UserDto;
 import com.jobportal.desktop.dto.ValidationErrorResponseDto;
+import com.jobportal.desktop.models.User;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -19,12 +20,11 @@ public final class AuthResponseFactory {
     }
 
     public static LoginResponseDto login(UserDataSource userDataSource) {
-        Optional<UserDto> userResult = userDataSource.findById(3L);
+        Optional<User> userResult = userDataSource.findById(3L);
         if (userResult.isEmpty()) {
             throw new NoSuchElementException("User not found: 3");
         }
-        UserDto user = userResult.get();
-        return new LoginResponseDto("OK", user, "mock-access-token", "mock-refresh-token");
+        return new LoginResponseDto("OK", toDto(userResult.get()), "mock-access-token", "mock-refresh-token");
     }
 
     // public static RefreshResponseDto refresh() {
@@ -62,6 +62,22 @@ public final class AuthResponseFactory {
                 Map.of("email", "must be well-formed", "mobileNumber", "must be 11 digits"),
                 TIMESTAMP,
                 "mock-trace-id"
+        );
+    }
+
+    private static UserDto toDto(User user) {
+        Long companyId = user.getCompany() == null ? null : user.getCompany().getId();
+        String companyName = user.getCompany() == null ? null : user.getCompany().getName();
+        String role = user.getRole() == null ? null : user.getRole().getName();
+        return new UserDto(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getMobileNumber(),
+                role,
+                companyId,
+                companyName,
+                user.getCreatedAt()
         );
     }
 

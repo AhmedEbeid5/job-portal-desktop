@@ -5,6 +5,7 @@ import com.jobportal.desktop.common.components.JobCell;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.user.repository.AdminRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -23,6 +24,13 @@ import com.jobportal.desktop.common.navigation.Screens;
 import javafx.scene.layout.StackPane;
 
 public class AdminCompaniesController {
+
+    private final AdminRepository adminRepository;
+
+    public AdminCompaniesController(AdminRepository adminRepository) {
+        this.adminRepository = adminRepository;
+    }
+
 
     // ---------- List screen ----------
     @FXML private ListView<Company> companiesList;
@@ -54,6 +62,8 @@ public class AdminCompaniesController {
 
     @FXML
     private void initialize() {
+        //companies.setAll(adminRepository.findAll());
+
         if (companiesList != null) {          // list screen
             initList();
         }
@@ -63,6 +73,7 @@ public class AdminCompaniesController {
         if (cancelBtn != null) {              // create / edit form screen
             initForm();
         }
+
     }
 
     // ================= LIST =================
@@ -177,16 +188,7 @@ public class AdminCompaniesController {
 
     private void loadCompanies() {
         companies.setAll(
-                sample(1L,  "Northstar",     "Software / Technology",   "51–200",   "London, UK · Remote",     4.5, 2015, 120, "northstar.io",     1),
-                sample(2L,  "Orbit Labs",    "Research / Technology",   "11–50",    "Cambridge, UK",           4.2, 2019, 35,  "orbitlabs.dev",    0),
-                sample(3L,  "Nile Systems",  "Software / Technology",   "201–500",  "Cairo, Egypt",            4.3, 2012, 340, "nilesystems.com",  5),
-                sample(4L,  "BlueWave Bank", "Finance / Banking",       "1000+",    "Dubai, UAE",              3.9, 1998, 2400,"bluewavebank.com", 8),
-                sample(5L,  "GreenLeaf",     "Energy / Sustainability", "51–200",   "Berlin, Germany",         4.6, 2017, 90,  "greenleaf.eco",    2),
-                sample(6L,  "Pixelforge",    "Gaming / Media",          "11–50",    "Montreal, Canada · Remote", 4.1, 2020, 28, "pixelforge.gg",   3),
-                sample(7L,  "MediCore",      "Healthcare / Biotech",    "501–1000", "Boston, USA",             4.4, 2008, 720, "medicore.health",  0),
-                sample(8L,  "Skyline Logistics", "Logistics / Transport","201–500", "Riyadh, Saudi Arabia",    3.8, 2010, 410, "skylinelog.com",   4),
-                sample(9L,  "Lumen Learning","Education / EdTech",      "51–200",   "Amsterdam, Netherlands",  4.7, 2016, 110, "lumenlearning.org",6),
-                sample(10L, "Cobalt Security","Cybersecurity",          "11–50",    "Tel Aviv, Israel · Remote", 4.5, 2018, 45, "cobaltsec.io",    1)
+                adminRepository.getCompanins()
         );
 
         // companies.setAll(companyService.findAll());
@@ -204,6 +206,8 @@ public class AdminCompaniesController {
                 founded, name + " is a company in the " + industry.toLowerCase() + " space.",
                 employees, "https://" + website, now, "seed", now, "seed", jobs);
     }
+
+
 
     // loadCompanies() and sample(...) stay exactly as you have them
 }
