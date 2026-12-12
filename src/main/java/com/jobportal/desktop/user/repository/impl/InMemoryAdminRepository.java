@@ -21,7 +21,13 @@ private CompanyDataSource companyDataSource;
 
     @Override
     public List<Company> getCompanins() {
-     return companyDataSource.findAll();
+     return companyDataSource.findAllWithJobsForAdmin(); // show company list with job counts number
+
+    }
+
+    @Override
+    public boolean deleteCompany(Long id) {
+        return companyDataSource.deleteById(id);
     }
 
 }

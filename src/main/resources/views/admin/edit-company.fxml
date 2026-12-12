@@ -1,208 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx/17.0.12"
-      xmlns:fx="http://javafx.com/fxml/1"
-      styleClass="root"
-      spacing="18"
-      fx:controller="com.jobportal.desktop.user.controller.admin.AdminCompaniesController">
+<VBox spacing="18" styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.user.controller.admin.AdminCompaniesController">
 
     <padding>
-        <Insets top="28" right="32" bottom="28" left="32"/>
+        <Insets bottom="28" left="32" right="32" top="28" />
     </padding>
 
     <!-- Page header -->
     <VBox spacing="4">
-        <Label text="Edit company" styleClass="section-title"/>
-        <Label text="Update the company details, employer assignments and job listings."
-               styleClass="muted"/>
+        <Label styleClass="section-title" text="Edit company" />
+        <Label styleClass="muted" text="Update the company details, employer assignments and job listings." />
     </VBox>
 
     <!-- Edit company form -->
-    <VBox styleClass="card" spacing="16">
+    <VBox spacing="16" styleClass="card">
 
         <!-- Card header -->
         <HBox alignment="CENTER_LEFT">
-            <Label text="Edit company details" styleClass="preview-title"/>
+            <Label styleClass="preview-title" text="Edit company details" />
 
-            <Region HBox.hgrow="ALWAYS"/>
+            <Region HBox.hgrow="ALWAYS" />
 
             <HBox alignment="CENTER_LEFT" spacing="4">
-                <Label text="All fields are editable"
-                       style="-fx-text-fill:-fx-text-muted; -fx-font-size:11px;"/>
-                <Label text="*"
-                       style="-fx-text-fill:-fx-danger; -fx-font-size:11px; -fx-font-weight:bold;"/>
-                <Label text="required"
-                       style="-fx-text-fill:-fx-text-muted; -fx-font-size:11px;"/>
+                <Label style="-fx-text-fill:-fx-text-muted; -fx-font-size:11px;" text="All fields are editable" />
+                <Label style="-fx-text-fill:-fx-danger; -fx-font-size:11px; -fx-font-weight:bold;" text="*" />
+                <Label style="-fx-text-fill:-fx-text-muted; -fx-font-size:11px;" text="required" />
             </HBox>
         </HBox>
 
         <!-- Form fields -->
         <GridPane hgap="24" vgap="14">
             <columnConstraints>
-                <ColumnConstraints percentWidth="33.33"/>
-                <ColumnConstraints percentWidth="33.33"/>
-                <ColumnConstraints percentWidth="33.34"/>
+                <ColumnConstraints percentWidth="33.33" />
+                <ColumnConstraints percentWidth="33.33" />
+                <ColumnConstraints percentWidth="33.34" />
             </columnConstraints>
 
             <!-- Row 1 -->
             <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Company name" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Company name" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="companyNameField"
-                           text="Northstar"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="companyNameField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="Northstar" />
             </VBox>
 
             <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Industry" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Industry" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="industryField"
-                           text="Software / Technology"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="industryField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="Software / Technology" />
             </VBox>
 
             <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Company size" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Company size" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="companySizeField"
-                           text="51–200"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="companySizeField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="51–200" />
             </VBox>
 
             <!-- Row 2 -->
             <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Locations" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Locations" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="locationsField"
-                           text="London, UK + Remote"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="locationsField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="London, UK + Remote" />
             </VBox>
 
             <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Founding year" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Founding year" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="foundingYearField"
-                           text="2018"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="foundingYearField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="2018" />
             </VBox>
 
             <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="1">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Employee count" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Employee count" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="employeeCountField"
-                           text="84"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="employeeCountField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="84" />
             </VBox>
 
-            <!-- Row 3: Website + Company logo -->
+            <!-- Row 3: Website + Company logo link -->
             <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Website" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Website" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextField fx:id="websiteField"
-                           text="https://northstar.example"
-                           prefHeight="36"
-                           styleClass="input"
-                           style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextField fx:id="websiteField" prefHeight="36" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="https://northstar.example" />
             </VBox>
 
             <VBox spacing="6" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Company logo" styleClass="field-label"/>
+                    <Label styleClass="field-label" text="Company logo link" />
                 </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="10">
-                    <Button fx:id="uploadLogoBtn"
-                            text="Upload logo"
-                            style="-fx-background-color:#eff6ff; -fx-text-fill:-fx-primary;
-                                   -fx-font-weight:bold; -fx-font-size:12px;
-                                   -fx-background-radius:8; -fx-padding:8 14;
-                                   -fx-cursor:hand;"/>
-                    <Label text="PNG, JPG or SVG · No file selected"
-                           style="-fx-text-fill:-fx-text-muted; -fx-font-size:11px;"/>
-                </HBox>
+                <TextField fx:id="logoLinkField" prefHeight="36" prefWidth="343.0" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="https://northstarlogo.png" />
             </VBox>
 
             <!-- Description -->
             <VBox spacing="6" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="3">
                 <HBox alignment="BOTTOM_LEFT" spacing="2">
-                    <Label text="Description" styleClass="field-label"/>
-                    <Label text="*"
-                           style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;"/>
+                    <Label styleClass="field-label" text="Description" />
+                    <Label style="-fx-text-fill:-fx-danger; -fx-font-size:13px; -fx-font-weight:bold;" text="*" />
                 </HBox>
-                <TextArea fx:id="descriptionArea"
-                          text="Northstar builds thoughtful software that helps growing teams work better together. Our distributed team creates reliable tools for planning, collaboration and everyday progress."
-                          wrapText="true"
-                          prefRowCount="3"
-                          styleClass="input"
-                          style="-fx-background-color:white; -fx-padding:8 12;"/>
+                <TextArea fx:id="descriptionArea" prefRowCount="3" style="-fx-background-color:white; -fx-padding:8 12;" styleClass="input" text="Northstar builds thoughtful software that helps growing teams work better together. Our distributed team creates reliable tools for planning, collaboration and everyday progress." wrapText="true" />
             </VBox>
+
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
         </GridPane>
 
         <!-- Divider -->
-        <Region maxHeight="1" minHeight="1" style="-fx-background-color:#e2e8f0;"/>
+        <Region maxHeight="1" minHeight="1" style="-fx-background-color:#e2e8f0;" />
 
         <!-- Footer -->
         <HBox alignment="CENTER_LEFT" spacing="10">
-            <Button fx:id="cancelBtn"
-                    text="Cancel"
-                    style="-fx-background-color:white; -fx-border-color:#e2e8f0;
-                           -fx-border-radius:8; -fx-background-radius:8;
-                           -fx-text-fill:-fx-text; -fx-font-weight:bold;
-                           -fx-font-size:12px; -fx-padding:8 18; -fx-cursor:hand;"/>
+            <Button fx:id="cancelBtn" style="-fx-background-color:white; -fx-border-color:#e2e8f0;                            -fx-border-radius:8; -fx-background-radius:8;                            -fx-text-fill:-fx-text; -fx-font-weight:bold;                            -fx-font-size:12px; -fx-padding:8 18; -fx-cursor:hand;" text="Cancel" />
 
-            <Button fx:id="saveChangesBtn"
-                    text="Save changes"
-                    styleClass="btn-primary"
-                    style="-fx-font-weight:bold; -fx-font-size:12px; -fx-padding:8 18;"/>
+            <Button fx:id="saveChangesBtn" style="-fx-font-weight:bold; -fx-font-size:12px; -fx-padding:8 18;" styleClass="btn-primary" text="Save changes" />
 
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Button fx:id="previewValidationBtn"
-                    text="Preview validation"
-                    style="-fx-background-color:white; -fx-border-color:#e2e8f0;
-                           -fx-border-radius:8; -fx-background-radius:8;
-                           -fx-text-fill:-fx-primary; -fx-font-weight:bold;
-                           -fx-font-size:12px; -fx-padding:8 16; -fx-cursor:hand;"/>
+            <Region HBox.hgrow="ALWAYS" />
         </HBox>
     </VBox>
 
     <!-- Caption -->
-    <Label text="Company data is saved together. Updates clear the directory cache immediately."
-           styleClass="muted-small"/>
+    <Label styleClass="muted-small" text="Company data is saved together. Updates clear the directory cache immediately." />
 </VBox>

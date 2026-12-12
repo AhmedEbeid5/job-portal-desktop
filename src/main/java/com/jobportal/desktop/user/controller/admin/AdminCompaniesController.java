@@ -9,9 +9,7 @@ import com.jobportal.desktop.user.repository.AdminRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -23,9 +21,12 @@ import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import javafx.scene.layout.StackPane;
 
+
+
 public class AdminCompaniesController {
 
     private final AdminRepository adminRepository;
+
 
     public AdminCompaniesController(AdminRepository adminRepository) {
         this.adminRepository = adminRepository;
@@ -56,6 +57,17 @@ public class AdminCompaniesController {
     @FXML private Button saveChangesBtn;
     @FXML private Button uploadLogoBtn;
     @FXML private Button previewValidationBtn;
+
+// ========company details ============
+    @FXML private TextField companyNameField;
+    @FXML private TextField industryField;
+    @FXML private TextField companySizeField;
+    @FXML private TextField locationsField;
+    @FXML private TextField foundingYearField;
+    @FXML private TextField employeeCountField;
+    @FXML private TextField websiteField;
+    @FXML private TextArea descriptionArea;
+    @FXML private TextField logoLinkField;
 
     private final ObservableList<Company> companies = FXCollections.observableArrayList();
     private Company current;
@@ -89,23 +101,179 @@ public class AdminCompaniesController {
     private void openCompany(Company c) {
         Router.goTo(Screens.ADMIN_COMPANY_INFO, c);   // pass the clicked company
     }
+    private static String nz(String s) { return s == null ? "" : s; }
 
+    private void onUpdateCompany() {
+        if (current == null) {                        // no company passed in → back to list
+            Router.goTo(Screens.ADMIN_COMPANIES);
+            return;
+        }
+
+        if (!validateCompanyForm("Cannot save changes")) {
+            return;
+        }
+
+        current.setName(text(companyNameField));
+        current.setIndustry(text(industryField));
+        current.setSize(text(companySizeField));
+        current.setLocations(text(locationsField));
+        current.setFounded(integerOrNull(foundingYearField));
+        current.setEmployees(integerOrNull(employeeCountField));
+        current.setWebsite(text(websiteField));
+        current.setDescription(text(descriptionArea));
+        current.setLogo(text(logoLinkField));
+        current.setUpdatedAt(Instant.now());
+        current.setUpdatedBy("ADMIN");
+        // id, rating, jobs, createdAt/createdBy are kept as-is
+
+        adminRepository.addCompany(current);                  // replaces by id in CompanyDataSource
+        Router.goTo(Screens.ADMIN_COMPANY_INFO, current);     // details show the new values
+    }
     // ================= CREATE / EDIT FORM =================
     private void initForm() {
-        uploadLogoBtn.setOnAction(e -> DialogHelper.show(Screens.COMPANY_LOGO_DIALOG, null));
-        previewValidationBtn.setOnAction(e -> DialogHelper.show(Screens.REVIEW_COMPANY_DIALOG, null));
+        // clear the red border as soon as a field has content
+        for (TextInputControl control : formFields()) {
+            control.textProperty().addListener((obs, old, value) -> {
+                if (value != null && !value.isBlank()) {
+                    setFieldError(control, false);
+                }
+            });
+        }
 
-        if (saveChangesBtn != null) {         // edit screen
+        if (saveChangesBtn != null) {          // edit screen
             if (Router.getData() instanceof Company c) {
                 current = c;
             }
+            if (current != null) {
+                companyNameField.setText(nz(current.getName()));
+                industryField.setText(nz(current.getIndustry()));
+                companySizeField.setText(nz(current.getSize()));
+                locationsField.setText(nz(current.getLocations()));
+                foundingYearField.setText(current.getFounded() == null ? "" : String.valueOf(current.getFounded()));
+                employeeCountField.setText(current.getEmployees() == null ? "" : String.valueOf(current.getEmployees()));
+                websiteField.setText(nz(current.getWebsite()));
+                logoLinkField.setText(nz(current.getLogo()));
+                descriptionArea.setText(nz(current.getDescription()));
+            }
             cancelBtn.setOnAction(e -> backFromEdit());
-            saveChangesBtn.setOnAction(e -> backFromEdit());
-        } else {                              // create screen
+            saveChangesBtn.setOnAction(e -> onUpdateCompany());
+        }
+        else {                               // create screen ← add this
             cancelBtn.setOnAction(e -> Router.goTo(Screens.ADMIN_COMPANIES));
-            createCompanyBtn.setOnAction(e -> Router.goTo(Screens.ADMIN_COMPANIES));
+            createCompanyBtn.setOnAction(e -> onCreateCompany());
         }
     }
+
+    private void onCreateCompany() {
+        if (!validateCompanyForm("Cannot create company")) {
+            return;
+        }
+
+        Company company = new Company();
+        company.setName(text(companyNameField));
+        company.setIndustry(text(industryField));
+        company.setSize(text(companySizeField));
+        company.setLocations(text(locationsField));
+        company.setFounded(integerOrNull(foundingYearField));
+        company.setEmployees(integerOrNull(employeeCountField));
+        company.setWebsite(text(websiteField));
+        company.setDescription(text(descriptionArea));
+
+        // No rating input on the create form, and the logo upload dialog
+        // doesn't return a file yet. CompanyLogo falls back to initials.
+        company.setRating(null);
+        company.setLogo(text(logoLinkField));
+
+        Instant now = Instant.now();
+        company.setCreatedAt(now);
+        company.setCreatedBy("ADMIN");
+        company.setUpdatedAt(now);
+        company.setUpdatedBy("ADMIN");
+
+        adminRepository.addCompany(company);          // saves into CompanyDataSource
+        Router.goTo(Screens.ADMIN_COMPANIES);         // list reloads from the repo
+    }
+
+
+
+    private static String text(TextInputControl control) {
+        if (control == null || control.getText() == null) return "";
+        return control.getText().trim();
+    }
+
+
+
+    private static Integer integerOrNull(TextField field) {
+        String value = text(field);
+        if (value.isEmpty()) return null;
+        try {
+            return Integer.valueOf(value);
+        } catch (NumberFormatException e) {
+            return null; // blank/invalid year or employee count
+        }
+    }
+
+    /** Validates every required field on the create/edit form. */
+    private boolean validateCompanyForm(String title) {
+        List<String> errors = new ArrayList<>();
+        List<TextInputControl> invalid = new ArrayList<>();
+
+        requireText(companyNameField, "Company name", errors, invalid);
+        requireText(industryField, "Industry", errors, invalid);
+        requireText(companySizeField, "Company size", errors, invalid);
+        requireText(locationsField, "Locations", errors, invalid);
+        requireText(foundingYearField, "Founding year", errors, invalid);
+        requireText(employeeCountField, "Employee count", errors, invalid);
+        requireText(websiteField, "Website", errors, invalid);
+        requireText(descriptionArea, "Description", errors, invalid);
+
+        if (!text(foundingYearField).isEmpty() && integerOrNull(foundingYearField) == null) {
+            errors.add("• Founding year must be a whole number.");
+            if (!invalid.contains(foundingYearField)) invalid.add(foundingYearField);
+        }
+        if (!text(employeeCountField).isEmpty() && integerOrNull(employeeCountField) == null) {
+            errors.add("• Employee count must be a whole number.");
+            if (!invalid.contains(employeeCountField)) invalid.add(employeeCountField);
+        }
+
+        for (TextInputControl control : formFields()) {
+            setFieldError(control, invalid.contains(control));
+        }
+
+        if (errors.isEmpty()) return true;
+
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText("Please fill in all required fields before continuing.");
+        alert.setContentText(String.join("\n", errors));
+        alert.showAndWait();
+        return false;
+    }
+
+    private static void requireText(TextInputControl control, String label,
+                                    List<String> errors, List<TextInputControl> invalid) {
+        if (control != null && text(control).isEmpty()) {
+            errors.add("• " + label + " is required.");
+            invalid.add(control);
+        }
+    }
+
+    private List<TextInputControl> formFields() {
+        return List.of(companyNameField, industryField, companySizeField, locationsField,
+                foundingYearField, employeeCountField, websiteField, logoLinkField, descriptionArea);
+    }
+
+    private static void setFieldError(Control control, boolean error) {
+        if (control == null) return;
+        if (error) {
+            if (!control.getStyleClass().contains("input-error")) {
+                control.getStyleClass().add("input-error");
+            }
+        } else {
+            control.getStyleClass().remove("input-error");
+        }
+    }
+
 
     private void backFromEdit() {
         if (current != null) {
@@ -159,13 +327,17 @@ public class AdminCompaniesController {
     @FXML
     private void onDeleteCompany() {
         if (current == null) return;
+
         DeleteCompanyController dialog = DialogHelper.show(Screens.DELETE_COMPANY_DIALOG,
                 (DeleteCompanyController c) -> c.setCompany(current));
 
         if (dialog.isConfirmed()) {
-            // companyService.delete(current.getId());
+            if (current.getId() != null) {
+                adminRepository.deleteCompany(current.getId());
+            }
             DialogHelper.show(Screens.COMPANY_DELETED_DIALOG,
                     (CompanyDeletedController c) -> c.setCompany(current));
+            current = null;
             Router.goTo(Screens.ADMIN_COMPANIES);
         }
     }
