@@ -1,7 +1,9 @@
 package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.UserDataSource;
-import com.jobportal.desktop.dto.UserDto;
+import com.jobportal.desktop.models.Company;
+import com.jobportal.desktop.models.Role;
+import com.jobportal.desktop.models.User;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -10,25 +12,25 @@ import java.util.Optional;
 
 public class UserDataSourceInMemoryImplementation implements UserDataSource {
     private final Instant createdAt = Instant.parse("2026-01-05T08:30:00Z");
-    private final List<UserDto> users = new ArrayList<>();
+    private final List<User> users = new ArrayList<>();
 
     public UserDataSourceInMemoryImplementation() {
-        users.add(new UserDto(1L, "System Admin", "admin@jobportal.com", "10000000001", "ROLE_ADMIN", null, null, createdAt));
-        users.add(new UserDto(2L, "Sarah Chen", "sarah.chen@techcorp.com", "10000000002", "ROLE_EMPLOYER", 1L, "TechCorp Inc.", createdAt));
-        users.add(new UserDto(3L, "Ahmed Ebeid", "ahmed.ebeid@example.com", "01012345678", "ROLE_JOB_SEEKER", null, null, createdAt));
-        users.add(new UserDto(4L, "Mona Hassan", "mona.hassan@example.com", "01087654321", "ROLE_JOB_SEEKER", null, null, createdAt));
-        users.add(new UserDto(5L, "David Kim", "david.kim@figma.com", "10000000005", "ROLE_EMPLOYER", 30L, "Figma", createdAt));
+        users.add(user(1L, "System Admin", "admin@jobportal.com", "10000000001", "ROLE_ADMIN", null, null));
+        users.add(user(2L, "Sarah Chen", "sarah.chen@techcorp.com", "10000000002", "ROLE_EMPLOYER", 1L, "TechCorp Inc."));
+        users.add(user(3L, "Ahmed Ebeid", "ahmed.ebeid@example.com", "01012345678", "ROLE_JOB_SEEKER", null, null));
+        users.add(user(4L, "Mona Hassan", "mona.hassan@example.com", "01087654321", "ROLE_JOB_SEEKER", null, null));
+        users.add(user(5L, "David Kim", "david.kim@figma.com", "10000000005", "ROLE_EMPLOYER", 30L, "Figma"));
     }
 
     @Override
-    public List<UserDto> findAll() {
+    public List<User> findAll() {
         return new ArrayList<>(users);
     }
 
     @Override
-    public Optional<UserDto> findById(Long id) {
-        for (UserDto user : users) {
-            if (user.getUserId().equals(id)) {
+    public Optional<User> findById(Long id) {
+        for (User user : users) {
+            if (user.getId().equals(id)) {
                 return Optional.of(user);
             }
         }
@@ -36,8 +38,8 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     }
 
     @Override
-    public Optional<UserDto> findByEmail(String email) {
-        for (UserDto user : users) {
+    public Optional<User> findByEmail(String email) {
+        for (User user : users) {
             if (user.getEmail().equalsIgnoreCase(email)) {
                 return Optional.of(user);
             }
@@ -46,10 +48,10 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     }
 
     @Override
-    public List<UserDto> findByRole(String role) {
-        List<UserDto> result = new ArrayList<>();
-        for (UserDto user : users) {
-            if (user.getRole().equalsIgnoreCase(role)) {
+    public List<User> findByRole(String role) {
+        List<User> result = new ArrayList<>();
+        for (User user : users) {
+            if (user.getRole() != null && user.getRole().getName().equalsIgnoreCase(role)) {
                 result.add(user);
             }
         }
@@ -57,10 +59,10 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     }
 
     @Override
-    public List<UserDto> findByCompanyId(Long companyId) {
-        List<UserDto> result = new ArrayList<>();
-        for (UserDto user : users) {
-            if (companyId.equals(user.getCompanyId())) {
+    public List<User> findByCompanyId(Long companyId) {
+        List<User> result = new ArrayList<>();
+        for (User user : users) {
+            if (user.getCompany() != null && companyId.equals(user.getCompany().getId())) {
                 result.add(user);
             }
         }
@@ -68,28 +70,54 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     }
 
     @Override
-    public Optional<UserDto> updateRole(Long userId, String role) {
-        Optional<UserDto> result = findById(userId);
+    public Optional<User> updateRole(Long userId, String role) {
+        Optional<User> result = findById(userId);
         if (result.isPresent()) {
-            result.get().setRole(role);
+            result.get().setRole(role(role));
         }
         return result;
     }
 
     @Override
-    public Optional<UserDto> assignCompany(Long userId, Long companyId, String companyName) {
-        Optional<UserDto> result = findById(userId);
+    public Optional<User> assignCompany(Long userId, Long companyId, String companyName) {
+        Optional<User> result = findById(userId);
         if (result.isPresent()) {
-            UserDto user = result.get();
-            user.setCompanyId(companyId);
-            user.setCompanyName(companyName);
+            Company company = new Company();
+            company.setId(companyId);
+            company.setName(companyName);
+            result.get().setCompany(company);
         }
         return result;
     }
 
     @Override
-    public UserDto save(UserDto user) {
+    public User save(User user) {
         users.add(user);
         return user;
+    }
+
+    private User user(long id, String name, String email, String mobileNumber, String roleName, Long companyId, String companyName) {
+        User user = new User();
+        user.setId(id);
+        user.setName(name);
+        user.setEmail(email);
+        user.setMobileNumber(mobileNumber);
+        user.setRole(role(roleName));
+        user.setCreatedAt(createdAt);
+        user.setCreatedBy("SYSTEM");
+
+        if (companyId != null) {
+            Company company = new Company();
+            company.setId(companyId);
+            company.setName(companyName);
+            user.setCompany(company);
+        }
+        return user;
+    }
+
+    private Role role(String name) {
+        Role role = new Role();
+        role.setName(name);
+        return role;
     }
 }

@@ -2,9 +2,8 @@ package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.CompanyDataSource;
 import com.jobportal.desktop.data.JobDataSource;
-import com.jobportal.desktop.dto.CompanyDto;
-import com.jobportal.desktop.dto.CompanySummaryDto;
-import com.jobportal.desktop.dto.JobDto;
+import com.jobportal.desktop.models.Company;
+import com.jobportal.desktop.models.Job;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -16,7 +15,7 @@ import java.util.Set;
 
 public class CompanyDataSourceInMemoryImplementation implements CompanyDataSource {
     private final Instant createdAt = Instant.parse("2026-01-01T00:00:00Z");
-    private final List<CompanySummaryDto> companies = new ArrayList<>();
+    private final List<Company> companies = new ArrayList<>();
     private JobDataSource jobDataSource;
 
     public CompanyDataSourceInMemoryImplementation() {
@@ -57,20 +56,20 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
     }
 
     @Override
-    public List<CompanySummaryDto> findAllSummaries() {
+    public List<Company> findAll() {
         return new ArrayList<>(companies);
     }
 
     @Override
-    public List<CompanySummaryDto> findSummariesWithActiveJobs() {
+    public List<Company> findWithActiveJobs() {
         Set<Long> activeCompanyIds = new HashSet<>();
-        for (JobDto job : requireJobDataSource().findAll()) {
-            if ("ACTIVE".equals(job.getStatus())) {
-                activeCompanyIds.add(job.getCompanyId());
+        for (Job job : requireJobDataSource().findAll()) {
+            if ("ACTIVE".equals(job.getStatus()) && job.getCompany() != null) {
+                activeCompanyIds.add(job.getCompany().getId());
             }
         }
-        List<CompanySummaryDto> result = new ArrayList<>();
-        for (CompanySummaryDto company : companies) {
+        List<Company> result = new ArrayList<>();
+        for (Company company : companies) {
             if (activeCompanyIds.contains(company.getId())) {
                 result.add(company);
             }
@@ -79,8 +78,8 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
     }
 
     @Override
-    public Optional<CompanySummaryDto> findSummaryById(Long id) {
-        for (CompanySummaryDto company : companies) {
+    public Optional<Company> findById(Long id) {
+        for (Company company : companies) {
             if (company.getId().equals(id)) {
                 return Optional.of(company);
             }
@@ -89,8 +88,8 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
     }
 
     @Override
-    public Optional<CompanySummaryDto> findSummaryByName(String name) {
-        for (CompanySummaryDto company : companies) {
+    public Optional<Company> findByName(String name) {
+        for (Company company : companies) {
             if (company.getName().equalsIgnoreCase(name)) {
                 return Optional.of(company);
             }
@@ -99,37 +98,66 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
     }
 
     @Override
-    public List<CompanyDto> findAllWithJobs() {
-        List<CompanyDto> result = new ArrayList<>();
-        for (CompanySummaryDto summary : findSummariesWithActiveJobs()) {
-            result.add(toCompanyDto(summary, true));
+    public List<Company> findAllWithJobs() {
+        List<Company> result = new ArrayList<>();
+        for (Company company : findWithActiveJobs()) {
+            result.add(withJobs(company, true));
         }
         return result;
     }
 
     @Override
-    public List<CompanyDto> findAllWithJobsForAdmin() {
-        List<CompanyDto> result = new ArrayList<>();
-        for (CompanySummaryDto summary : companies) {
-            result.add(toCompanyDto(summary, false));
+    public List<Company> findAllWithJobsForAdmin() {
+        List<Company> result = new ArrayList<>();
+        for (Company company : companies) {
+            result.add(withJobs(company, false));
         }
         return result;
     }
 
     @Override
-    public Optional<CompanyDto> findWithJobsById(Long id) {
-        Optional<CompanySummaryDto> summary = findSummaryById(id);
-        if (summary.isEmpty()) {
-            return Optional.empty();
-        }
-        return Optional.of(toCompanyDto(summary.get(), false));
+    public Optional<Company> findWithJobsById(Long id) {
+        Optional<Company> company = findById(id);
+        return company.map(c -> withJobs(c, false));
     }
 
-    private CompanyDto toCompanyDto(CompanySummaryDto summary, boolean activeJobsOnly) {
-        List<JobDto> jobs = activeJobsOnly
+    @Override
+    public Company save(Company company) {
+        if (company.getId() == null) {
+            long nextId = 1;
+            for (Company existing : companies) {
+                if (existing.getId() != null && existing.getId() >= nextId) {
+                    nextId = existing.getId() + 1;
+                }
+            }
+            company.setId(nextId);
+        }
+        for (int i = 0; i < companies.size(); i++) {
+            if (companies.get(i).getId().equals(company.getId())) {
+                companies.set(i, company);
+                return company;
+            }
+        }
+        companies.add(company);
+        return company;
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        for (int i = companies.size() - 1; i >= 0; i--) {
+            if (companies.get(i).getId().equals(id)) {
+                companies.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private Company withJobs(Company summary, boolean activeJobsOnly) {
+        List<Job> jobs = activeJobsOnly
                 ? requireJobDataSource().findActiveByCompanyId(summary.getId())
                 : requireJobDataSource().findByCompanyId(summary.getId());
-        return new CompanyDto(
+        return new Company(
                 summary.getId(),
                 summary.getName(),
                 summary.getLogo(),
@@ -142,7 +170,10 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
                 summary.getEmployees(),
                 summary.getWebsite(),
                 summary.getCreatedAt(),
-                jobs
+                summary.getCreatedBy(),
+                summary.getUpdatedAt(),
+                summary.getUpdatedBy(),
+                new ArrayList<>(jobs)
         );
     }
 
@@ -153,7 +184,24 @@ public class CompanyDataSourceInMemoryImplementation implements CompanyDataSourc
         return jobDataSource;
     }
 
-    private CompanySummaryDto company(long id, String name, String logo, String industry, String size, String rating, String locations, int founded, String description, int employees, String website) {
-        return new CompanySummaryDto(id, name, logo, industry, size, new BigDecimal(rating), locations, founded, description, employees, website, createdAt);
+    private Company company(long id, String name, String logo, String industry, String size, String rating, String locations, int founded, String description, int employees, String website) {
+        return new Company(
+                id,
+                name,
+                logo,
+                industry,
+                size,
+                new BigDecimal(rating),
+                locations,
+                founded,
+                description,
+                employees,
+                website,
+                createdAt,
+                "SYSTEM",
+                createdAt,
+                "SYSTEM",
+                new ArrayList<>()
+        );
     }
 }

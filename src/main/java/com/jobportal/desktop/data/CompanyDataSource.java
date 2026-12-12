@@ -1,23 +1,26 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.CompanyDto;
-import com.jobportal.desktop.dto.CompanySummaryDto;
+import com.jobportal.desktop.models.Company;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface CompanyDataSource {
-    List<CompanySummaryDto> findAllSummaries();
+    List<Company> findAll();
 
-    List<CompanySummaryDto> findSummariesWithActiveJobs();
+    List<Company> findWithActiveJobs();
 
-    Optional<CompanySummaryDto> findSummaryById(Long id);
+    Optional<Company> findById(Long id);
 
-    Optional<CompanySummaryDto> findSummaryByName(String name);
+    Optional<Company> findByName(String name);
 
-    List<CompanyDto> findAllWithJobs();
+    List<Company> findAllWithJobs();
 
-    List<CompanyDto> findAllWithJobsForAdmin();
+    List<Company> findAllWithJobsForAdmin();
 
-    Optional<CompanyDto> findWithJobsById(Long id);
+    Optional<Company> findWithJobsById(Long id);
+
+    Company save(Company company);
+
+    boolean deleteById(Long id);
 }

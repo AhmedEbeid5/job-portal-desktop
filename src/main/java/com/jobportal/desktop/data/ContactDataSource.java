@@ -1,25 +1,25 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.ContactResponseDto;
 import com.jobportal.desktop.dto.PageResponseDto;
+import com.jobportal.desktop.models.Contact;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface ContactDataSource {
-    List<ContactResponseDto> findAll();
+    List<Contact> findAll();
 
-    List<ContactResponseDto> findByStatus(String status);
+    List<Contact> findByStatus(String status);
 
-    List<ContactResponseDto> findPending();
+    List<Contact> findPending();
 
-    List<ContactResponseDto> findNew();
+    List<Contact> findNew();
 
-    Optional<ContactResponseDto> findById(Long id);
+    Optional<Contact> findById(Long id);
 
-    PageResponseDto<ContactResponseDto> findPage(int pageNumber, int pageSize, String sortBy, String sortDir);
+    PageResponseDto<Contact> findPage(int pageNumber, int pageSize, String sortBy, String sortDir);
 
-    ContactResponseDto save(ContactResponseDto contact);
+    Contact save(Contact contact);
 
-    Optional<ContactResponseDto> updateStatus(Long id, String status);
+    Optional<Contact> updateStatus(Long id, String status);
 }

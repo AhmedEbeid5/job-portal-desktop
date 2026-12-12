@@ -1,30 +1,30 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.JobDto;
+import com.jobportal.desktop.models.Job;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface JobDataSource {
-    List<JobDto> findAll();
+    List<Job> findAll();
 
-    Optional<JobDto> findById(Long id);
+    Optional<Job> findById(Long id);
 
-    List<JobDto> findByCompanyId(Long companyId);
+    List<Job> findByCompanyId(Long companyId);
 
-    List<JobDto> findActiveByCompanyId(Long companyId);
+    List<Job> findActiveByCompanyId(Long companyId);
 
-    List<JobDto> findEmployerJobs(Long companyId);
+    List<Job> findEmployerJobs(Long companyId);
 
-    List<JobDto> searchByTitle(String title);
+    List<Job> searchByTitle(String title);
 
-    List<JobDto> searchByCompanyName(String companyName);
+    List<Job> searchByCompanyName(String companyName);
 
-    List<JobDto> search(String title, String companyName, String location, String category, String jobType, String workType, String experienceLevel, Boolean remote, String status);
+    List<Job> search(String title, String companyName, String location, String category, String jobType, String workType, String experienceLevel, Boolean remote, String status);
 
-    JobDto save(JobDto job);
+    Job save(Job job);
 
-    Optional<JobDto> updateStatus(Long jobId, String status);
+    Optional<Job> updateStatus(Long jobId, String status);
 
     boolean deleteById(Long jobId);
 }

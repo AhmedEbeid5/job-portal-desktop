@@ -1,11 +1,11 @@
 package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.ContactDataSource;
-import com.jobportal.desktop.dto.ContactResponseDto;
 import com.jobportal.desktop.dto.PageResponseDto;
 import com.jobportal.desktop.dto.PageableDto;
 import com.jobportal.desktop.dto.SortDto;
 import com.jobportal.desktop.dto.SortOrderDto;
+import com.jobportal.desktop.models.Contact;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class ContactDataSourceInMemoryImplementation implements ContactDataSource {
-    private final List<ContactResponseDto> contacts = new ArrayList<>();
+    private final List<Contact> contacts = new ArrayList<>();
 
     public ContactDataSourceInMemoryImplementation() {
         contacts.add(contact(1L, "Ahmed Ebeid", "jobseeker", "Question about job alerts", "Can you explain how job alerts are delivered?", "PENDING", "2026-02-01T09:00:00Z", "ahmed.ebeid@example.com"));
@@ -25,14 +25,14 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     }
 
     @Override
-    public List<ContactResponseDto> findAll() {
+    public List<Contact> findAll() {
         return new ArrayList<>(contacts);
     }
 
     @Override
-    public List<ContactResponseDto> findByStatus(String status) {
-        List<ContactResponseDto> result = new ArrayList<>();
-        for (ContactResponseDto contact : contacts) {
+    public List<Contact> findByStatus(String status) {
+        List<Contact> result = new ArrayList<>();
+        for (Contact contact : contacts) {
             if (status.equalsIgnoreCase(contact.getStatus())) {
                 result.add(contact);
             }
@@ -41,18 +41,18 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     }
 
     @Override
-    public List<ContactResponseDto> findPending() {
+    public List<Contact> findPending() {
         return findByStatus("PENDING");
     }
 
     @Override
-    public List<ContactResponseDto> findNew() {
+    public List<Contact> findNew() {
         return findByStatus("NEW");
     }
 
     @Override
-    public Optional<ContactResponseDto> findById(Long id) {
-        for (ContactResponseDto contact : contacts) {
+    public Optional<Contact> findById(Long id) {
+        for (Contact contact : contacts) {
             if (contact.getId().equals(id)) {
                 return Optional.of(contact);
             }
@@ -61,14 +61,14 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     }
 
     @Override
-    public PageResponseDto<ContactResponseDto> findPage(int pageNumber, int pageSize, String sortBy, String sortDir) {
+    public PageResponseDto<Contact> findPage(int pageNumber, int pageSize, String sortBy, String sortDir) {
         int safePageNumber = Math.max(pageNumber, 0);
         int safePageSize = pageSize <= 0 ? 10 : pageSize;
         String direction = "desc".equalsIgnoreCase(sortDir) ? "desc" : "asc";
         String property = sortBy == null || sortBy.isBlank() ? "createdAt" : sortBy;
 
-        List<ContactResponseDto> sorted = new ArrayList<>(contacts);
-        Comparator<ContactResponseDto> comparator = comparatorFor(property);
+        List<Contact> sorted = new ArrayList<>(contacts);
+        Comparator<Contact> comparator = comparatorFor(property);
         if ("desc".equals(direction)) {
             comparator = comparator.reversed();
         }
@@ -78,7 +78,7 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
         int totalPages = (int) Math.ceil((double) totalElements / safePageSize);
         int from = Math.min(safePageNumber * safePageSize, sorted.size());
         int to = Math.min(from + safePageSize, sorted.size());
-        List<ContactResponseDto> content = new ArrayList<>(sorted.subList(from, to));
+        List<Contact> content = new ArrayList<>(sorted.subList(from, to));
 
         SortDto sort = new SortDto(false, true, false, List.of(new SortOrderDto(direction.toUpperCase(), property, false, "NATIVE")));
         PageableDto pageable = new PageableDto(safePageNumber, safePageSize, (long) safePageNumber * safePageSize, true, false, sort);
@@ -98,32 +98,40 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     }
 
     @Override
-    public ContactResponseDto save(ContactResponseDto contact) {
+    public Contact save(Contact contact) {
         contacts.add(contact);
         return contact;
     }
 
     @Override
-    public Optional<ContactResponseDto> updateStatus(Long id, String status) {
-        Optional<ContactResponseDto> result = findById(id);
-        if (result.isPresent()) {
-            result.get().setStatus(status);
-        }
+    public Optional<Contact> updateStatus(Long id, String status) {
+        Optional<Contact> result = findById(id);
+        result.ifPresent(contact -> contact.setStatus(status));
         return result;
     }
 
-    private ContactResponseDto contact(long id, String name, String userType, String subject, String message, String status, String createdAt, String email) {
-        return new ContactResponseDto(id, name, userType, subject, message, status, Instant.parse(createdAt), email);
+    private Contact contact(long id, String name, String userType, String subject, String message, String status, String createdAt, String email) {
+        Contact contact = new Contact();
+        contact.setId(id);
+        contact.setName(name);
+        contact.setUserType(userType);
+        contact.setSubject(subject);
+        contact.setMessage(message);
+        contact.setStatus(status);
+        contact.setEmail(email);
+        contact.setCreatedAt(Instant.parse(createdAt));
+        contact.setCreatedBy("SYSTEM");
+        return contact;
     }
 
-    private Comparator<ContactResponseDto> comparatorFor(String property) {
+    private Comparator<Contact> comparatorFor(String property) {
         return switch (property) {
-            case "name" -> Comparator.comparing((ContactResponseDto contact) -> contact.getName(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "userType" -> Comparator.comparing((ContactResponseDto contact) -> contact.getUserType(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "subject" -> Comparator.comparing((ContactResponseDto contact) -> contact.getSubject(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "status" -> Comparator.comparing((ContactResponseDto contact) -> contact.getStatus(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "email" -> Comparator.comparing((ContactResponseDto contact) -> contact.getEmail(), Comparator.nullsLast(Comparator.naturalOrder()));
-            default -> Comparator.comparing((ContactResponseDto contact) -> contact.getCreatedAt(), Comparator.nullsLast(Comparator.naturalOrder()));
+            case "name" -> Comparator.comparing((Contact contact) -> contact.getName(), Comparator.nullsLast(Comparator.naturalOrder()));
+            case "userType" -> Comparator.comparing((Contact contact) -> contact.getUserType(), Comparator.nullsLast(Comparator.naturalOrder()));
+            case "subject" -> Comparator.comparing((Contact contact) -> contact.getSubject(), Comparator.nullsLast(Comparator.naturalOrder()));
+            case "status" -> Comparator.comparing((Contact contact) -> contact.getStatus(), Comparator.nullsLast(Comparator.naturalOrder()));
+            case "email" -> Comparator.comparing((Contact contact) -> contact.getEmail(), Comparator.nullsLast(Comparator.naturalOrder()));
+            default -> Comparator.comparing((Contact contact) -> contact.getCreatedAt(), Comparator.nullsLast(Comparator.naturalOrder()));
         };
     }
 }
