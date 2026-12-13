@@ -61,7 +61,7 @@ public class AdminContactsController {
     }
 
     private void loadContacts() {
-        contacts.setAll(contactRepository.findPending());
+        contacts.setAll(contactRepository.findPending()); //  only pending on screen
     }
 
     private void openContact(Contact c) {
