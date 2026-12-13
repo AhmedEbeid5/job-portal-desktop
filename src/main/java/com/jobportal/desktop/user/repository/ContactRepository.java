@@ -1,0 +1,12 @@
+package com.jobportal.desktop.user.repository;
+
+import com.jobportal.desktop.models.Contact;
+
+import java.util.List;
+
+public interface ContactRepository {
+    List<Contact> findPending();
+    List<Contact> findAll();
+    Contact send(Contact contact);
+    boolean close(Long id);
+}

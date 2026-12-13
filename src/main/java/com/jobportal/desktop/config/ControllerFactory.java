@@ -2,6 +2,7 @@ package com.jobportal.desktop.config;
 
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.user.controller.admin.AdminCompaniesController;
+import com.jobportal.desktop.user.controller.admin.AdminContactsController;
 import com.jobportal.desktop.user.controller.seeker.MyApplicationController;
 
 public final class ControllerFactory {
@@ -13,6 +14,8 @@ public final class ControllerFactory {
                  Screens.ADMIN_EDIT_COMPANY -> new AdminCompaniesController(ctx.admin());
             case Screens.MY_APPLICATIONS -> new MyApplicationController(ctx.jobApplicationDataSource());
            // case Screens.SEEKER_SAVED      -> new SavedJobsController(ctx.savedJobDataSource());
+            case Screens.ADMIN_MESSAGES_INBOX,
+                 Screens.ADMIN_MESSAGES -> new AdminContactsController(ctx.contactRepository());
             default -> noArg(type);   // screens/dialogs that need nothing
         };
     }

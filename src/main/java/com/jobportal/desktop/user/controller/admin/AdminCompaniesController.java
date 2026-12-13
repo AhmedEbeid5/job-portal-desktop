@@ -11,7 +11,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -109,7 +108,7 @@ public class AdminCompaniesController {
             return;
         }
 
-        if (!validateCompanyForm("Cannot save changes")) {
+        if (!validateCompanyForm()) {
             return;
         }
 
@@ -165,7 +164,7 @@ public class AdminCompaniesController {
     }
 
     private void onCreateCompany() {
-        if (!validateCompanyForm("Cannot create company")) {
+        if (!validateCompanyForm()) {
             return;
         }
 
@@ -214,25 +213,22 @@ public class AdminCompaniesController {
     }
 
     /** Validates every required field on the create/edit form. */
-    private boolean validateCompanyForm(String title) {
-        List<String> errors = new ArrayList<>();
+    private boolean validateCompanyForm() {
         List<TextInputControl> invalid = new ArrayList<>();
 
-        requireText(companyNameField, "Company name", errors, invalid);
-        requireText(industryField, "Industry", errors, invalid);
-        requireText(companySizeField, "Company size", errors, invalid);
-        requireText(locationsField, "Locations", errors, invalid);
-        requireText(foundingYearField, "Founding year", errors, invalid);
-        requireText(employeeCountField, "Employee count", errors, invalid);
-        requireText(websiteField, "Website", errors, invalid);
-        requireText(descriptionArea, "Description", errors, invalid);
+        requireText(companyNameField, invalid);
+        requireText(industryField, invalid);
+        requireText(companySizeField, invalid);
+        requireText(locationsField, invalid);
+        requireText(foundingYearField, invalid);
+        requireText(employeeCountField, invalid);
+        requireText(websiteField, invalid);
+        requireText(descriptionArea, invalid);
 
         if (!text(foundingYearField).isEmpty() && integerOrNull(foundingYearField) == null) {
-            errors.add("• Founding year must be a whole number.");
             if (!invalid.contains(foundingYearField)) invalid.add(foundingYearField);
         }
         if (!text(employeeCountField).isEmpty() && integerOrNull(employeeCountField) == null) {
-            errors.add("• Employee count must be a whole number.");
             if (!invalid.contains(employeeCountField)) invalid.add(employeeCountField);
         }
 
@@ -240,20 +236,11 @@ public class AdminCompaniesController {
             setFieldError(control, invalid.contains(control));
         }
 
-        if (errors.isEmpty()) return true;
-
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
-        alert.setHeaderText("Please fill in all required fields before continuing.");
-        alert.setContentText(String.join("\n", errors));
-        alert.showAndWait();
-        return false;
+        return invalid.isEmpty();
     }
 
-    private static void requireText(TextInputControl control, String label,
-                                    List<String> errors, List<TextInputControl> invalid) {
+    private static void requireText(TextInputControl control, List<TextInputControl> invalid) {
         if (control != null && text(control).isEmpty()) {
-            errors.add("• " + label + " is required.");
             invalid.add(control);
         }
     }
@@ -365,22 +352,5 @@ public class AdminCompaniesController {
 
         // companies.setAll(companyService.findAll());
     }
-
-    //temporary
-    private Company sample(Long id, String name, String industry, String size, String locations,
-                           double rating, int founded, int employees, String website, int activeJobs) {
-        List<Job> jobs = new ArrayList<>();
-        for (int i = 0; i < activeJobs; i++) {
-            jobs.add(new Job()); // placeholder jobs just to drive the "Active jobs" count
-        }
-        Instant now = Instant.now();
-        return new Company(id, name, null, industry, size, BigDecimal.valueOf(rating), locations,
-                founded, name + " is a company in the " + industry.toLowerCase() + " space.",
-                employees, "https://" + website, now, "seed", now, "seed", jobs);
-    }
-
-
-
-    // loadCompanies() and sample(...) stay exactly as you have them
 }
 

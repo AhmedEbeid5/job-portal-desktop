@@ -19,7 +19,7 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     public ContactDataSourceInMemoryImplementation() {
         contacts.add(contact(1L, "Ahmed Ebeid", "jobseeker", "Question about job alerts", "Can you explain how job alerts are delivered?", "PENDING", "2026-02-01T09:00:00Z", "ahmed.ebeid@example.com"));
         contacts.add(contact(2L, "Sarah Chen", "employer", "Employer account setup", "How do I assign my team to a company profile?", "NEW", "2026-02-03T11:30:00Z", "sarah.chen@techcorp.com"));
-        contacts.add(contact(3L, "Mona Hassan", "jobseeker", "Profile review", "Could you review my portfolio link?", "PENDING", "2026-02-05T15:45:00Z", "mona.hassan@example.com"));
+        contacts.add(contact(3L, "Ahmed Abd El-Azeiz", "jobseeker", "Profile review", "خخخخخخخخخخخخخخخخخخخخخخخخخ", "PENDING", "2026-02-05T15:45:00Z", "ِA7A@example.com"));
         contacts.add(contact(4L, "David Kim", "employer", "Billing question", "Where can I find the invoice history?", "CLOSED", "2026-01-28T12:10:00Z", "david.kim@figma.com"));
         contacts.add(contact(5L, "Laila Mostafa", "Other", "Partnership request", "We would like to discuss a partnership opportunity.", "NEW", "2026-02-07T08:20:00Z", "laila@example.com"));
     }
