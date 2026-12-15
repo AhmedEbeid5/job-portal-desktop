@@ -45,7 +45,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.ADMIN_COMPANIES);
+        goTo(Screens.ON_BOARDING);
     }
 
     // Screen with navbar

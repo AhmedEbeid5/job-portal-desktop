@@ -3,9 +3,10 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.jobportal.desktop.user.controller.seeker.ApplicationDetailsController" alignment="TOP_LEFT" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="TOP_LEFT" maxHeight="Infinity" maxWidth="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.desktop.user.controller.seeker.ApplicationDetailsController">
    <children>
       <VBox>
          <children>
@@ -18,12 +19,12 @@
             </Label>
          </children>
       </VBox>
-      <VBox VBox.vgrow="ALWAYS" maxHeight="Infinity">
+      <VBox VBox.vgrow="ALWAYS">
          <VBox.margin>
             <Insets top="24.0" />
          </VBox.margin>
          <children>
-            <VBox fx:id="contentVbox" VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="16.0" styleClass="card">
+            <VBox fx:id="v1" maxWidth="Infinity" spacing="16.0" styleClass="application-card">
                <children>
                   <Label fx:id="noAppLabel" prefHeight="36.0" styleClass="m3-empty-title-sm" text="You don’t have an application for this role.">
                   </Label>
@@ -32,9 +33,32 @@
                   <Button fx:id="browseJobsBtn" maxWidth="180.0" minWidth="180.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="180.0" styleClass="m3-btn-primary" text="Browse jobs">
                   </Button>
                </children>
-               <padding>
-                  <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-               </padding>
+            </VBox>
+            <VBox fx:id="v2" maxWidth="Infinity" managed="false" spacing="16.0" styleClass="application-card" visible="false">
+               <children>
+                  <Label fx:id="statusLabel" styleClass="m3-status" text="PENDING" />
+                  <Label fx:id="jobTitleLabel" styleClass="m3-job-title" text="Product designer · Northstar" />
+                  <Label fx:id="appliedLabel" styleClass="m3-meta" text="Applied 25 November 2026 · Jordan Lee" />
+                  <VBox spacing="7.0">
+                     <children>
+                        <Label styleClass="m3-heading" text="Employer notes" />
+                        <Label fx:id="notesLabel" styleClass="m3-label" text="Your application has been received." wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0">
+                     <children>
+                        <Label styleClass="m3-heading" text="Cover letter" />
+                        <Label fx:id="coverLetterLabel" styleClass="m3-label" text="Not provided" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Label fx:id="resumeLabel" styleClass="m3-value" text="Resume: Jordan_Lee_Resume.pdf" />
+                  <HBox spacing="16.0">
+                     <children>
+                        <Button fx:id="viewJobBtn" maxWidth="180.0" minWidth="180.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="180.0" styleClass="m3-btn-primary" text="View job" />
+                        <Button fx:id="withdrawBtn" maxWidth="240.0" minWidth="240.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="240.0" styleClass="btn-outline" text="Withdraw application" />
+                     </children>
+                  </HBox>
+               </children>
             </VBox>
          </children>
       </VBox>

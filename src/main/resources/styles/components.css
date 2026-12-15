@@ -1009,3 +1009,14 @@
 .btn-application:hover {
     -fx-background-color: #1e40af;
 }
+
+/* ---------- Profile photo ---------- */
+.avatar-frame {
+    -fx-background-color: #f2f5fb;
+    -fx-background-radius: 1000;
+    -fx-border-color: #dbe3ef;
+    -fx-border-width: 2;
+    -fx-border-radius: 1000;
+    -fx-padding: 4;
+    -fx-alignment: center;
+}
