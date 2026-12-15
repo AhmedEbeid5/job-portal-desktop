@@ -146,7 +146,8 @@ public final class Router {
                 screen.equals(Screens.EMPLOYER_CONTACT) ||
                 screen.equals(Screens.UPDATE_STATUS) ||
                 screen.equals(Screens.NOTES_STATUS) ||
-                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT) ||
+                screen.equals(Screens.EMPLOYER_PAYMENT)
         )
         {
             tabs.put("Company jobs", Screens.EMPLOYER_DASHBOARD);
@@ -226,7 +227,8 @@ public final class Router {
                 screen.equals(Screens.EMPLOYER_CONTACT) ||
                 screen.equals(Screens.UPDATE_STATUS) ||
                 screen.equals(Screens.NOTES_STATUS) ||
-                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT) ||
+                screen.equals(Screens.EMPLOYER_PAYMENT)
         )
         {
             Label employer = new Label("Employer");

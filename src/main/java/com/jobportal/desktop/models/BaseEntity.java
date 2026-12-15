@@ -2,7 +2,7 @@ package com.jobportal.desktop.models;
 
 import java.time.Instant;
 
-public class BaseEntity {
+public abstract class BaseEntity {
     private Instant createdAt;
     private String createdBy;
     private Instant updatedAt;

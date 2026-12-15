@@ -66,5 +66,8 @@ public final class Screens {
     public static final String UPDATE_STATUS = "/views/employer/update-status.fxml";
     public static final String NOTES_STATUS = "/views/employer/notes-saved.fxml";
     public static final String EMPLOYER_VIEW_APPLICANT = "/views/employer/view-applicant.fxml";
-
+	
+	public static final String EMPLOYER_PAYMENT = "/views/employer/featured-job-payment.fxml";
+    public static final String PAYMENT_COMPLETED_DIALOG = "/views/employer/payment-completed.fxml";
+    public static final String PAYMENT_FAILED_DIALOG = "/views/employer/payment-failed.fxml";
 }
