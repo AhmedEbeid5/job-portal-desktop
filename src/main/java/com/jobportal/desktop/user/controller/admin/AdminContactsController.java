@@ -1,9 +1,11 @@
 package com.jobportal.desktop.user.controller.admin;
 
 import com.jobportal.desktop.common.components.ContactCell;
+import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Contact;
+import com.jobportal.desktop.user.repository.ContactRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -11,10 +13,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
-import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
 
 public class AdminContactsController {
 
@@ -39,6 +39,12 @@ public class AdminContactsController {
     private final ObservableList<Contact> contacts = FXCollections.observableArrayList();
     private Contact current;
 
+    private final ContactRepository contactRepository;
+
+    public AdminContactsController(ContactRepository contactRepository) {
+        this.contactRepository = contactRepository;
+    }
+
     @FXML
     private void initialize() {
         if (contactsList != null) initList();      // list screen
@@ -55,24 +61,7 @@ public class AdminContactsController {
     }
 
     private void loadContacts() {
-        contacts.setAll(
-                sample(1L, "Sarah Mitchell", "sarah.mitchell@northstar.example", "Question about my application",
-                        "Hi, I'm reaching out about the Frontend Developer role at Northstar and would like to discuss the next steps.",
-                        "SEEKER", 12),
-                sample(2L, "James Carter", "james.carter@orbitlabs.example", "Partnership opportunity",
-                        "Hello, we'd like to explore a collaboration for a backend service and would love to schedule a call.",
-                        "EMPLOYER", 48),
-                sample(3L, "Jordan Lee", "jordan.lee@example.com", "Question about my application",
-                        "Hello Jobify team,\n\nI recently submitted an application for the Product Designer role at Northstar. "
-                                + "Could you confirm whether my application was received and let me know how I can check its progress?\n\n"
-                                + "Thank you for your help,\nJordan Lee",
-                        "SEEKER", 150),
-                sample(4L, "Amira Hassan", "amira.hassan@nilesystems.example", "Cannot update company profile",
-                        "I'm trying to update our company logo but the page keeps showing an error after I upload the file.",
-                        "EMPLOYER", 60 * 5)
-        );
-
-        // contacts.setAll(contactService.findPending());
+        contacts.setAll(contactRepository.findPending()); //  only pending on screen
     }
 
     private void openContact(Contact c) {
@@ -100,16 +89,24 @@ public class AdminContactsController {
         receivedLabel.setText(c.getCreatedAt() == null ? "—" : RECEIVED_FMT.format(c.getCreatedAt()));
         messageLabel.setText(orDash(c.getMessage()));
 
-        boolean pending = "PENDING".equalsIgnoreCase(c.getStatus());
-        closeMessageBtn.setVisible(pending);
-        closeMessageBtn.setManaged(pending);
+        boolean open = !"CLOSED".equalsIgnoreCase(c.getStatus());
+        closeMessageBtn.setVisible(open);
+        closeMessageBtn.setManaged(open);
     }
 
     @FXML
     private void onCloseMessage() {
         if (current == null) return;
-        current.setStatus("CLOSED");
-        // contactService.update(current);
+
+        CloseMessageController confirm = DialogHelper.show(Screens.CLOSE_MESSAGE_DIALOG,
+                (CloseMessageController c) -> c.setContact(current));
+        if (!confirm.isConfirmed()) return;
+
+        if (current.getId() != null) {
+            contactRepository.close(current.getId());
+        }
+
+        current = null;
         Router.goTo(Screens.ADMIN_MESSAGES);
     }
 
@@ -121,20 +118,5 @@ public class AdminContactsController {
     // ================= helpers =================
     private static String orDash(String s) {
         return (s == null || s.isBlank()) ? "—" : s;
-    }
-
-    // temporary
-    private Contact sample(Long id, String name, String email, String subject, String message,
-                           String userType, long minutesAgo) {
-        Contact c = new Contact();
-        c.setId(id);
-        c.setName(name);
-        c.setEmail(email);
-        c.setSubject(subject);
-        c.setMessage(message);
-        c.setUserType(userType);
-        c.setStatus("PENDING");
-        c.setCreatedAt(Instant.now().minus(minutesAgo, ChronoUnit.MINUTES)); // BaseEntity setter, adjust if needed
-        return c;
     }
 }

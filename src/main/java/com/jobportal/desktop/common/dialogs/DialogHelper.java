@@ -1,6 +1,7 @@
 package com.jobportal.desktop.common.dialogs;
 
 import com.jobportal.desktop.common.navigation.Router;
+import com.jobportal.desktop.config.ControllerFactory;
 import com.jobportal.desktop.config.ThemeConfig;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -29,8 +30,8 @@ public class DialogHelper {
 
     public static <T> T show(String fxmlPath, Consumer<T> setup) {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    Objects.requireNonNull(DialogHelper.class.getResource(fxmlPath)));
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(DialogHelper.class.getResource(fxmlPath)));
+            loader.setControllerFactory(type -> ControllerFactory.create(fxmlPath, type, Router.context()));
             Parent card = loader.load();
             T controller = loader.getController();
             if (setup != null) setup.accept(controller);

@@ -1,25 +1,25 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.JobApplicationDto;
-import com.jobportal.desktop.dto.JobApplicationStatus;
+import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.models.JobApplicationStatus;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface JobApplicationDataSource {
-    List<JobApplicationDto> findAll();
+    List<JobApplication> findAll();
 
-    Optional<JobApplicationDto> findById(Long id);
+    Optional<JobApplication> findById(Long id);
 
-    List<JobApplicationDto> findByJobId(Long jobId);
+    List<JobApplication> findByJobId(Long jobId);
 
-    List<JobApplicationDto> findByUserId(Long userId);
+    List<JobApplication> findByUserId(Long userId);
 
     boolean existsByUserIdAndJobId(Long userId, Long jobId);
 
-    JobApplicationDto save(JobApplicationDto application);
+    JobApplication save(JobApplication application);
 
-    Optional<JobApplicationDto> updateStatus(Long applicationId, JobApplicationStatus status, String notes);
+    Optional<JobApplication> updateStatus(Long applicationId, JobApplicationStatus status, String notes);
 
     boolean removeByUserIdAndJobId(Long userId, Long jobId);
 }

@@ -79,7 +79,7 @@
                                             <children>
                                                 <Label text="Job title *">
                                                 </Label>
-                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Product designer — New role">
+                                                <TextField fx:id="jobTitleField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Product designer — New role">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -87,7 +87,7 @@
                                             <children>
                                                 <Label text="Location *">
                                                 </Label>
-                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Washington, DC">
+                                                <TextField fx:id="locationField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Washington, DC">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -95,7 +95,7 @@
                                             <children>
                                                 <Label text="Work type *">
                                                 </Label>
-                                                <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Hybrid">
+                                                <ComboBox fx:id="workTypeCombo" styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Hybrid">
                                                     <items>
                                                         <FXCollections fx:factory="observableArrayList">
                                                             <String fx:value="On-site" />
@@ -250,7 +250,7 @@
                                                 </Label>
                                                 <HBox alignment="CENTER_LEFT" spacing="16.0">
                                                     <children>
-                                                        <CheckBox mnemonicParsing="false" text="Featured">
+                                                        <CheckBox fx:id="featuredCheck" mnemonicParsing="false" text="Featured">
                                                         </CheckBox>
                                                         <CheckBox mnemonicParsing="false" text="Urgent">
                                                         </CheckBox>

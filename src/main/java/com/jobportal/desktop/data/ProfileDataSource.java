@@ -1,16 +1,16 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.ProfileDto;
+import com.jobportal.desktop.models.Profile;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface ProfileDataSource {
-    List<ProfileDto> findAll();
+    List<Profile> findAll();
 
-    Optional<ProfileDto> findById(Long id);
+    Optional<Profile> findById(Long id);
 
-    Optional<ProfileDto> findByUserId(Long userId);
+    Optional<Profile> findByUserId(Long userId);
 
-    ProfileDto save(ProfileDto profile);
+    Profile save(Profile profile);
 }

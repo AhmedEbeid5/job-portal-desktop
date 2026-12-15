@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane styleClass="page" prefHeight="700.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.jobportal.desktop.user.controller.employer.PaymentController">
+    <children>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: transparent;"
+                    AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox spacing="20.0">
+                    <padding>
+                        <Insets bottom="48.0" left="64.0" right="64.0" top="36.0" />
+                    </padding>
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="page-title" text="Featured job payment" />
+                                <Label fx:id="subtitleLabel" styleClass="muted"
+                                       text="Complete payment to publish your listing as Featured." />
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="24.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox styleClass="card" spacing="18.0" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="28.0" left="28.0" right="28.0" top="24.0" />
+                                    </padding>
+                                    <children>
+                                        <Label styleClass="section-title" text="Payment method" />
+
+                                        <HBox spacing="20.0" alignment="CENTER_LEFT">
+                                            <children>
+                                                <RadioButton fx:id="cardRadio" text="Card Payment" selected="true"
+                                                             onAction="#handleMethodChange">
+                                                    <toggleGroup>
+                                                        <ToggleGroup fx:id="methodGroup" />
+                                                    </toggleGroup>
+                                                </RadioButton>
+                                                <RadioButton fx:id="walletRadio" text="Digital Wallet"
+                                                             toggleGroup="$methodGroup"
+                                                             onAction="#handleMethodChange" />
+                                            </children>
+                                        </HBox>
+
+                                        <VBox fx:id="cardFieldsBox" spacing="14.0">
+                                            <children>
+                                                <HBox spacing="16.0">
+                                                    <children>
+                                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="Cardholder name" />
+                                                                <TextField fx:id="cardholderField" styleClass="input"
+                                                                           prefHeight="38.0" promptText="Enter name on card" />
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="Card number" />
+                                                                <TextField fx:id="cardNumberField" styleClass="input"
+                                                                           prefHeight="38.0" promptText="4532 1234 5678 9012" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <HBox spacing="16.0">
+                                                    <children>
+                                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="Expiry date (MM/YY)" />
+                                                                <TextField fx:id="cardExpiryField" styleClass="input"
+                                                                           prefHeight="38.0" promptText="08/28" />
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="CVV" />
+                                                                <TextField fx:id="cardCvvField" styleClass="input"
+                                                                           prefHeight="38.0" promptText="123" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <HBox fx:id="walletFieldsBox" spacing="16.0" visible="false" managed="false">
+                                            <children>
+                                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="field-label" text="Wallet provider" />
+                                                        <ComboBox fx:id="walletProviderCombo" styleClass="input-combo"
+                                                                  maxWidth="Infinity" prefHeight="38.0" value="Vodafone Cash">
+                                                            <items>
+                                                                <FXCollections fx:factory="observableArrayList">
+                                                                    <String fx:value="Vodafone Cash" />
+                                                                    <String fx:value="Orange Cash" />
+                                                                    <String fx:value="Etisalat Cash" />
+                                                                </FXCollections>
+                                                            </items>
+                                                        </ComboBox>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="field-label" text="Wallet number" />
+                                                        <TextField fx:id="walletNumberField" styleClass="input"
+                                                                   prefHeight="38.0" promptText="e.g. 01012345678" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+
+                                        <Label styleClass="muted-small"
+                                               text="Your job publishes as Featured once payment succeeds." />
+
+                                        <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Button text="Back to job form" styleClass="btn-outline"
+                                                        prefHeight="38.0" onAction="#handleBack" />
+                                                <Button text="Pay USD 49.00 &amp; publish" styleClass="btn-primary"
+                                                        prefHeight="38.0" onAction="#handlePay" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="card" spacing="14.0" prefWidth="340.0" minWidth="320.0">
+                                    <padding>
+                                        <Insets bottom="28.0" left="24.0" right="24.0" top="24.0" />
+                                    </padding>
+                                    <children>
+                                        <Label styleClass="section-title" text="Listing summary" />
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label fx:id="jobTitleLabel" styleClass="preview-title" text="New Featured Job" />
+                                                <Label fx:id="jobMetaLabel" styleClass="muted-small" text="Washington, DC · Hybrid" />
+                                            </children>
+                                        </VBox>
+                                        <Label styleClass="badge-info" text="Featured listing" />
+                                        <Separator />
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="muted-small" text="Placement" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="info-value" text="Top of search" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="muted-small" text="Duration" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="info-value" text="30 days" />
+                                            </children>
+                                        </HBox>
+                                        <Separator />
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="field-label" text="Total" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="section-title" text="USD 49.00" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

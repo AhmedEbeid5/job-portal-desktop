@@ -205,6 +205,11 @@
     -fx-border-color: -fx-primary;
 }
 
+.input-error,
+.input-error:focused {
+    -fx-border-color: -fx-danger;
+}
+
 .eye-button {
     -fx-background-color: transparent;
     -fx-cursor: hand;

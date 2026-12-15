@@ -1,6 +1,8 @@
 package com.jobportal.desktop.common.navigation;
 
 import com.jobportal.desktop.common.components.Navbar;
+import com.jobportal.desktop.config.AppContext;
+import com.jobportal.desktop.config.ControllerFactory;
 import com.jobportal.desktop.config.ThemeConfig;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -24,16 +26,22 @@ public final class Router {
     private static Scene scene;
     private static Object navigationData;
     private static final BorderPane shell = new BorderPane();
+    private static AppContext ctx;
 
     private Router() {}
 
-    public static void init(Stage stage) {
+    public static void init(Stage stage, AppContext context) {
+        ctx = context;
         scene = new Scene(shell, 1280, 700);   // starting size only
         stage.setMinWidth(700);
         stage.setMinHeight(700);
         ThemeConfig.apply(scene);
         stage.setScene(scene);
         stage.show();
+    }
+
+    public static AppContext context() {
+        return Objects.requireNonNull(ctx, "Router.init() was not called");
     }
 
     public static void start() {
@@ -49,8 +57,8 @@ public final class Router {
     }
 
     public static <T> void goTo(String fxmlPath, Consumer<T> init) {
-        FXMLLoader loader = new FXMLLoader(
-                Objects.requireNonNull(Router.class.getResource(fxmlPath)));
+        FXMLLoader loader = loader(fxmlPath);
+
         Parent content;
         try {
             content = loader.load();
@@ -62,6 +70,13 @@ public final class Router {
         shell.setTop(Navbar.create(fxmlPath, mapScreenWithTabs(fxmlPath), mapScreenWithEndBtn(fxmlPath)));
         shell.setCenter(content);
         scene.setRoot(shell);
+    }
+
+    private static FXMLLoader loader(String fxmlPath) {
+        FXMLLoader loader = new FXMLLoader(
+                Objects.requireNonNull(Router.class.getResource(fxmlPath)));
+        loader.setControllerFactory(type -> ControllerFactory.create(fxmlPath, type, context()));
+        return loader;
     }
 
     public static void goTo(String fxmlPath, Object data) {
@@ -79,9 +94,8 @@ public final class Router {
 
     private static Parent load(String fxmlPath) {
         try {
-            return FXMLLoader.load(
-                    Objects.requireNonNull(Router.class.getResource(fxmlPath)));
-        } catch (Exception e) {
+            return loader(fxmlPath).load();
+        } catch (IOException e) {
             throw new RuntimeException("Cannot load " + fxmlPath, e);
         }
     }
@@ -132,7 +146,8 @@ public final class Router {
                 screen.equals(Screens.EMPLOYER_CONTACT) ||
                 screen.equals(Screens.UPDATE_STATUS) ||
                 screen.equals(Screens.NOTES_STATUS) ||
-                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT) ||
+                screen.equals(Screens.EMPLOYER_PAYMENT)
         )
         {
             tabs.put("Company jobs", Screens.EMPLOYER_DASHBOARD);
@@ -212,7 +227,8 @@ public final class Router {
                 screen.equals(Screens.EMPLOYER_CONTACT) ||
                 screen.equals(Screens.UPDATE_STATUS) ||
                 screen.equals(Screens.NOTES_STATUS) ||
-                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT)
+                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT) ||
+                screen.equals(Screens.EMPLOYER_PAYMENT)
         )
         {
             Label employer = new Label("Employer");
