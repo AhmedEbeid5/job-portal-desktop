@@ -9,4 +9,6 @@ public interface AdminRepository {
     public void addCompany(Company company);
 
     public List<Company> getCompanins ();
+
+    boolean deleteCompany(Long id);
 }

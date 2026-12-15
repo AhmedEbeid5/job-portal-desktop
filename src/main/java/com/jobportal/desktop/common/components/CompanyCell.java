@@ -62,7 +62,7 @@ public class CompanyCell extends ListCell<Company> {
         HBox action = new HBox();
         action.setAlignment(Pos.CENTER_RIGHT);
         action.setStyle("-fx-padding:10 14;");
-        if (jobCount > 0) {
+        if (jobCount >= 0) {  // Adding condition to equal zero to make btn apper in case job count =0 , helping us edit delete it
             Button view = new Button("View company");
             view.setStyle("-fx-background-color:white; -fx-border-color:#e2e8f0;"
                     + "-fx-border-radius:8; -fx-background-radius:8;"

@@ -38,6 +38,7 @@ public final class Screens {
     public static final String ADMIN_EDIT_COMPANY = "/views/admin/edit-company.fxml";
     public static final String ADMIN_MESSAGES_INBOX = "/views/admin/messages-inbox.fxml";
     public static final String ADMIN_MESSAGES = "/views/admin/contact-masseges.fxml";
+    public static final String CLOSE_MESSAGE_DIALOG = "/views/admin/dialogs/close-message.fxml";
 
     public static final String APPLICATION_DETAILS = "/views/seeker/application-details.fxml";
     public static final String MY_APPLICATIONS = "/views/seeker/my-applications.fxml";
