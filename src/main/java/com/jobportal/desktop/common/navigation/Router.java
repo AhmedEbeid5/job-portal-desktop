@@ -37,7 +37,7 @@ public final class Router {
     }
 
     public static void start() {
-        goTo(Screens.SEEKER_CONTACT);
+        goTo(Screens.ON_BOARDING);
     }
 
     // Screen with navbar

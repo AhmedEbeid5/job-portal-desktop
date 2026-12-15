@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox fx:controller="com.jobportal.desktop.user.controller.seeker.ProfileEditController" spacing="24.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
@@ -93,7 +94,11 @@
                   </GridPane>
                   <VBox minWidth="280.0" prefWidth="340.0" maxWidth="380.0" maxHeight="Infinity" spacing="16.0" styleClass="card">
                      <children>
-                        <ImageView fx:id="profileImageView" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true" />
+                        <StackPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" styleClass="avatar-frame">
+                           <children>
+                              <ImageView fx:id="profileImageView" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </StackPane>
                         <Label fx:id="photoHeadingLabel" styleClass="m3-heading" text="Profile photo" />
                         <Button fx:id="uploadPhotoBtn" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="btn-outline" text="Upload or replace photo" />
                         <Label fx:id="resumeHeadingLabel" styleClass="m3-heading" text="Resume" />

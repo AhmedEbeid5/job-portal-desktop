@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox fx:controller="com.jobportal.desktop.user.controller.seeker.MyProfileController" spacing="15.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
@@ -32,7 +33,11 @@
          <padding>
             <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
          </padding>
-         <ImageView fitHeight="96.0" fitWidth="96.0" pickOnBounds="true" preserveRatio="true" />
+         <StackPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" styleClass="avatar-frame">
+            <children>
+               <ImageView fx:id="profileImageView" fitHeight="96.0" fitWidth="96.0" pickOnBounds="true" preserveRatio="true" />
+            </children>
+         </StackPane>
          <Label fx:id="profileNameLabel" styleClass="m3-name" text="Jordan Lee">
          </Label>
          <Label fx:id="profileJobLabel" styleClass="m3-role" text="Product designer">
@@ -51,7 +56,7 @@
             </padding>
             <Label fx:id="aboutMELabel" styleClass="m3-card-title" text="About me">
             </Label>
-            <Label fx:id="aboutMeTextField" styleClass="m3-body" text="I’m a product designer focused on accessible, thoughtful digital experiences. I enjoy research, systems thinking and partnering with engineers to make complex products feel simple." wrapText="true">
+            <Label fx:id="aboutMeText" styleClass="m3-body" text="I’m a product designer focused on accessible, thoughtful digital experiences. I enjoy research, systems thinking and partnering with engineers to make complex products feel simple." wrapText="true">
             </Label>
          </VBox>
          <VBox maxWidth="Infinity" spacing="10.0" styleClass="card">
