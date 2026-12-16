@@ -123,6 +123,8 @@
          </rowConstraints>
         </GridPane>
 
+        <Label fx:id="formErrorLabel" styleClass="error-text" wrapText="true" visible="false" managed="false"/>
+
         <!-- Divider -->
         <Region maxHeight="1" minHeight="1" style="-fx-background-color:#e2e8f0;" />
 

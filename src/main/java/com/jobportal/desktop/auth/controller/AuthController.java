@@ -3,7 +3,7 @@ package com.jobportal.desktop.auth.controller;
 import com.jobportal.desktop.auth.repository.AuthRepository;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.common.validation.AuthValidator;
+import com.jobportal.desktop.common.validation.FormValidator;
 import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.User;
 import javafx.fxml.FXML;
@@ -76,7 +76,7 @@ public class AuthController {
 
     @FXML
     private void onSaveProfile() {
-        String error = AuthValidator.validateProfile(text(jobTitleField), text(locationField),
+        String error = FormValidator.validateProfile(text(jobTitleField), text(locationField),
                 bioArea == null ? "" : bioArea.getText());
         if (error != null) {
             showError(profileErrorLabel, error);
@@ -118,7 +118,7 @@ public class AuthController {
         String email = text(emailField);
         String phone = text(phoneField);
         String password = passwordField == null ? "" : passwordField.getText();
-        String error = AuthValidator.validateSignUp(name, email, phone, password);
+        String error = FormValidator.validateSignUp(name, email, phone, password);
         if (error != null) {
             showError(errorLabel, error);
             return;
@@ -147,7 +147,7 @@ public class AuthController {
     private void onSignIn() {
         String email = text(loginEmailField);
         String password = loginPasswordField == null ? "" : loginPasswordField.getText();
-        String error = AuthValidator.validateLogin(email, password);
+        String error = FormValidator.validateLogin(email, password);
         if (error != null) {
             showError(loginErrorLabel, error);
             return;
