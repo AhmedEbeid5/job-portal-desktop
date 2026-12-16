@@ -18,6 +18,13 @@ public class User extends BaseEntity {
     public User() {
     }
 
+    public User(String name, String email, String mobileNumber) {
+        this.name = name;
+        this.email = email;
+        this.mobileNumber = mobileNumber;
+    }
+
+
     public Long getId() {
         return id;
     }

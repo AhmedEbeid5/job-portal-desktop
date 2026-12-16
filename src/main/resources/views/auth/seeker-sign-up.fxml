@@ -57,6 +57,7 @@
         </StackPane>
         <Label text="Use at least 8 characters." styleClass="preview-small"/>
 
+        <Label fx:id="errorLabel" managed="${errorLabel.visible}" styleClass="error-text" wrapText="true"/>
         <Button fx:id="continueButton" text="Continue  →" maxWidth="Infinity" styleClass="btn-primary" onAction="#onContinue"/>
         <Label fx:id="termsLabel" text="By continuing, you agree to our Terms of Service and Privacy Policy." wrapText="true" styleClass="preview-small"/>
     </VBox>

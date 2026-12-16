@@ -1,7 +1,6 @@
 package com.jobportal.desktop.models;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 
 public class CardPayment extends Payment {
     private String cardHolderName;
@@ -23,19 +22,10 @@ public class CardPayment extends Payment {
     }
 
     @Override
-    public boolean processPayment() {
+    protected boolean hasValidPaymentDetails() {
         boolean validHolder = cardHolderName != null && !cardHolderName.isBlank();
         boolean validDigits = lastFourDigits != null && lastFourDigits.matches("\\d{4}");
-        if (!hasValidAmount() || !validHolder || !validDigits) {
-            setStatus(PaymentStatus.FAILED);
-            return false;
-        }
-        setStatus(PaymentStatus.COMPLETED);
-        setPaidAt(Instant.now());
-        if (getJob() != null) {
-            getJob().setFeatured(true);
-        }
-        return true;
+        return validHolder && validDigits;
     }
 
     @Override

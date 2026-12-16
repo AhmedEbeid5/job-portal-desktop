@@ -1,11 +1,17 @@
 package com.jobportal.desktop.models;
 
 public class Role extends BaseEntity {
+    public static final Role ROLE_ADMIN = new Role(1L, "ADMIN");
+    public static final Role ROLE_EMPLOYER = new Role(2L, "EMPLOYER");
+    public static final Role ROLE_JOB_SEEKER = new Role(3L, "JOB_SEEKER");
     private Long id;
     private String name;
 
-    public Role() {
+    private Role(Long id, String name) {
+        this.id = id;
+        this.name = name;
     }
+    public Role(){}
 
     public Long getId() {
         return id;

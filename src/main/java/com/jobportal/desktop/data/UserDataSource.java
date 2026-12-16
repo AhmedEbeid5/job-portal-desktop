@@ -1,5 +1,6 @@
 package com.jobportal.desktop.data;
 
+import com.jobportal.desktop.models.Role;
 import com.jobportal.desktop.models.User;
 
 import java.util.List;
@@ -16,7 +17,7 @@ public interface UserDataSource {
 
     List<User> findByCompanyId(Long companyId);
 
-    Optional<User> updateRole(Long userId, String role);
+    Optional<User> updateRole(Long userId, Role role);
 
     Optional<User> assignCompany(Long userId, Long companyId, String companyName);
 

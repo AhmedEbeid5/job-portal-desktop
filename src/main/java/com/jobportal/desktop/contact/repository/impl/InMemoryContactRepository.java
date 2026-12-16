@@ -1,8 +1,8 @@
-package com.jobportal.desktop.user.repository.impl;
+package com.jobportal.desktop.contact.repository.impl;
 
 import com.jobportal.desktop.data.ContactDataSource;
 import com.jobportal.desktop.models.Contact;
-import com.jobportal.desktop.user.repository.ContactRepository;
+import com.jobportal.desktop.contact.repository.ContactRepository;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.jobportal.desktop.user.repository;
+package com.jobportal.desktop.contact.repository;
 
 import com.jobportal.desktop.models.Contact;
 

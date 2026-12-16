@@ -4,7 +4,7 @@ import com.jobportal.desktop.common.components.ProfilePhoto;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.data.ProfileSession;
+// import com.jobportal.desktop.data.ProfileSession;
 import com.jobportal.desktop.models.Profile;
 import com.jobportal.desktop.models.User;
 import javafx.fxml.FXML;
@@ -39,28 +39,28 @@ public class MyProfileController {
 
     /** Fills the screen from the shared, in-memory profile state. */
     private void showProfile() {
-        User user = ProfileSession.user();
-        Profile profile = ProfileSession.profile();
-
-        String jobTitle = text(profile.getJobTitle(), "Not set");
-        String location = text(profile.getLocation(), "Not set");
-        String experience = text(profile.getExperienceLevel(), "Not set");
-        String resumeName = profile.getResumeName();
-
-        profileNameLabel.setText(text(user.getName(), "Job seeker"));
-        profileJobLabel.setText(jobTitle);
-        locationExpProfileLabel.setText(location + " \u00b7 " + experience);
-        aboutMeTextField.setText(text(profile.getProfessionalBio(), "No bio yet."));
-        jobLabel.setText(jobTitle);
-        locationLAbel.setText(location);
-        expLevelLabel.setText(experience);
-        portfolioLabel.setText(text(profile.getPortfolioWebsite(), "Not set"));
-        resumeUploadedLabel.setText(
-                resumeName == null || resumeName.isBlank()
-                        ? "No resume uploaded"
-                        : resumeName + " \u00b7 Uploaded");
-
-        ProfilePhoto.render(profileImageView, profile.getProfilePicture(), 96);
+//        User user = ProfileSession.user();
+//        Profile profile = ProfileSession.profile();
+//
+//        String jobTitle = text(profile.getJobTitle(), "Not set");
+//        String location = text(profile.getLocation(), "Not set");
+//        String experience = text(profile.getExperienceLevel(), "Not set");
+//        String resumeName = profile.getResumeName();
+//
+//        profileNameLabel.setText(text(user.getName(), "Job seeker"));
+//        profileJobLabel.setText(jobTitle);
+//        locationExpProfileLabel.setText(location + " \u00b7 " + experience);
+//        aboutMeTextField.setText(text(profile.getProfessionalBio(), "No bio yet."));
+//        jobLabel.setText(jobTitle);
+//        locationLAbel.setText(location);
+//        expLevelLabel.setText(experience);
+//        portfolioLabel.setText(text(profile.getPortfolioWebsite(), "Not set"));
+//        resumeUploadedLabel.setText(
+//                resumeName == null || resumeName.isBlank()
+//                        ? "No resume uploaded"
+//                        : resumeName + " \u00b7 Uploaded");
+//
+//        ProfilePhoto.render(profileImageView, profile.getProfilePicture(), 96);
     }
 
     private void openFilesDialog() {

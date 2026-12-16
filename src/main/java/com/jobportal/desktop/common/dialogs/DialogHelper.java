@@ -31,7 +31,7 @@ public class DialogHelper {
     public static <T> T show(String fxmlPath, Consumer<T> setup) {
         try {
             FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(DialogHelper.class.getResource(fxmlPath)));
-            loader.setControllerFactory(type -> ControllerFactory.create(fxmlPath, type, Router.context()));
+            loader.setControllerFactory(type -> ControllerFactory.create(type, Router.context()));
             Parent card = loader.load();
             T controller = loader.getController();
             if (setup != null) setup.accept(controller);
