@@ -104,4 +104,16 @@ public class User extends BaseEntity {
     public void setJobApplications(Set<JobApplication> jobApplications) {
         this.jobApplications = jobApplications;
     }
+
+    public boolean isJobSeeker() {
+        return role != null && Role.ROLE_JOB_SEEKER.getName().equals(role.getName());
+    }
+
+    public boolean isEmployer() {
+        return role != null && Role.ROLE_EMPLOYER.getName().equals(role.getName());
+    }
+
+    public boolean isAdmin() {
+        return role != null && Role.ROLE_ADMIN.getName().equals(role.getName());
+    }
 }

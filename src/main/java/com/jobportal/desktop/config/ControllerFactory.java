@@ -3,6 +3,7 @@ package com.jobportal.desktop.config;
 import com.jobportal.desktop.auth.controller.AuthController;
 import com.jobportal.desktop.user.controller.admin.AdminCompaniesController;
 import com.jobportal.desktop.user.controller.admin.AdminContactsController;
+import com.jobportal.desktop.user.controller.admin.FindUserController;
 import com.jobportal.desktop.user.controller.seeker.MyApplicationController;
 
 public final class ControllerFactory {
@@ -14,8 +15,10 @@ public final class ControllerFactory {
             return new MyApplicationController(ctx.jobApplicationDataSource());
         if (type == AdminContactsController.class)
             return new AdminContactsController(ctx.contactRepository());
-        if(type == AuthController.class)
+        if (type == AuthController.class)
             return new AuthController(ctx.authRepository());
+        if (type == FindUserController.class)
+            return new FindUserController(ctx.admin());
 
         return noArg(type);   // controllers that need nothing
     }

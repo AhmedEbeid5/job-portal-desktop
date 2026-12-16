@@ -66,7 +66,7 @@ public final class AppContext {
         this.contactDataSource = new ContactDataSourceInMemoryImplementation();
 
         // Repositories share those same data source instances, so every screen sees the same state.
-        this.adminRepository = new InMemoryAdminRepository(companyDataSource);
+        this.adminRepository = new InMemoryAdminRepository(companyDataSource, userDataSource);
         this.contactRepository = new InMemoryContactRepository(contactDataSource);
         this.authRepository = new InMemoryAuthRepositoryImpl(userDataSource, profileDataSource);
         // Add more as they are implemented, e.g.:

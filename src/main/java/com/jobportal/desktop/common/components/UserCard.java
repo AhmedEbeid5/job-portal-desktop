@@ -42,7 +42,6 @@ public class UserCard extends ListCell<User> {
         setGraphic(null);
     }
 
-    /** Same widths for the header and every row. */
     public static void applyColumns(GridPane grid) {
         double[] widths = {28, 36, 20, 16};
         grid.getColumnConstraints().clear();

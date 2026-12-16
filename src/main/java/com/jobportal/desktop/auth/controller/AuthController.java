@@ -160,8 +160,17 @@ public class AuthController {
             return;
         }
         clearError(loginErrorLabel);
-        appContext.setUser(user.get());
-        Router.goTo(Screens.SEEKER_PROFILE);
+        User loggedInUser = user.get();
+        System.out.println(loggedInUser.isAdmin());
+        appContext.setUser(loggedInUser);
+        if(loggedInUser.isAdmin()){
+            Router.goTo(Screens.ADMIN_COMPANIES);
+        }else if(loggedInUser.isEmployer()){
+            Router.goTo(Screens.EMPLOYER_DASHBOARD);
+        }else{
+            Router.goTo(Screens.SEEKER_PROFILE);
+        }
+
     }
 
     @FXML
