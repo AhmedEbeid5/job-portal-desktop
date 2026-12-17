@@ -1,5 +1,6 @@
 package com.jobportal.desktop.common.components;
 
+import com.jobportal.desktop.config.ThemeConfig;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.models.JobApplication;
@@ -32,7 +33,7 @@ public class JobApplicationCell extends ListCell<JobApplication> {
     public JobApplicationCell(Consumer<JobApplication> onView) {
         this.onView = onView;
         setPrefWidth(0);
-        setStyle("-fx-background-color:transparent; -fx-padding:0 0 20 0;");
+        setStyle(ThemeConfig.STYLE_APPLICATION_CELL);
     }
 
     @Override

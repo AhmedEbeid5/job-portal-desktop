@@ -1,8 +1,10 @@
 package com.jobportal.desktop.user.controller.employer;
 
-import static com.jobportal.desktop.common.navigation.Screens.*;
 import com.jobportal.desktop.common.navigation.Router;
+import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.user.repository.EmployerRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -16,14 +18,18 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
-import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
+
+import static com.jobportal.desktop.common.navigation.Screens.EMPLOYER_CREATE_JOB;
+import static com.jobportal.desktop.common.navigation.Screens.EMPLOYER_JOB_OVERVIEW;
 
 public class EmployerDashboard {
 
@@ -40,21 +46,63 @@ public class EmployerDashboard {
     private Button closed_job;
 
     @FXML
-    private Button create_job;
+    private Label dashboardSubtitleLabel;
 
-    // Shared in-memory store until connected to your backend/DB repository
-    private static final List<Job> COMPANY_JOBS = new ArrayList<>();
+    @FXML
+    private Label companyNameHeadingLabel;
 
+    @FXML
+    private Label companyNameLabel;
+
+    @FXML
+    private Label publishedJobsLabel;
+
+    @FXML
+    private Label totalApplicantsLabel;
+
+    @FXML
+    private Label companyAccessLabel;
+
+    @FXML
+    private Label jobsBelongingLabel;
+
+    private final EmployerRepository repository;
+
+    private final List<Job> allJobs = new ArrayList<>();
     private final ObservableList<Job> jobs = FXCollections.observableArrayList();
 
     private static final DateTimeFormatter DATE_FORMATTER =
             DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
                     .withZone(ZoneId.systemDefault());
 
+    public EmployerDashboard(EmployerRepository repository) {
+        this.repository = repository;
+    }
+
     @FXML
     public void initialize() {
         jobsListView.setItems(jobs);
+        configureListCellFactory();
 
+        User employer = currentEmployer();
+        String companyName = "your company";
+        Optional<Company> company = repository.getCurrentCompany(employer);
+        if (company.isPresent() && company.get().getName() != null && !company.get().getName().isBlank()) {
+            companyName = company.get().getName();
+        }
+
+        dashboardSubtitleLabel.setText(companyName + " - manage jobs belonging to your company");
+        companyNameHeadingLabel.setText(companyName);
+        companyNameLabel.setText(companyName);
+        companyAccessLabel.setText("Assigned by Admin");
+        jobsBelongingLabel.setText("Jobs belonging to " + companyName);
+
+        allJobs.clear();
+        allJobs.addAll(repository.getCompanyJobs(employer));
+        showJobs(null);
+    }
+
+    private void configureListCellFactory() {
         jobsListView.setCellFactory(lv -> new ListCell<>() {
             private final GridPane rowCard = createRowCard(lv);
             private final Label titleLabel = new Label();
@@ -66,24 +114,24 @@ public class EmployerDashboard {
 
             {
                 titleLabel.setFont(Font.font("Inter 24pt SemiBold", 16));
-                titleLabel.setTextFill(javafx.scene.paint.Color.web("#0F172A"));
+                titleLabel.setTextFill(Color.web("#0F172A"));
 
                 subtitleLabel.setFont(Font.font("Inter 24pt", 13));
-                subtitleLabel.setTextFill(javafx.scene.paint.Color.web("#64748B"));
+                subtitleLabel.setTextFill(Color.web("#64748B"));
 
                 VBox jobInfoBox = new VBox(2, titleLabel, subtitleLabel);
                 jobInfoBox.setAlignment(Pos.CENTER_LEFT);
 
                 statusLabel.setFont(Font.font("Inter 24pt SemiBold", 13));
-                statusLabel.setTextFill(javafx.scene.paint.Color.web("#2563EB"));
+                statusLabel.setTextFill(Color.web("#2563EB"));
                 statusLabel.setAlignment(Pos.CENTER_LEFT);
 
                 applicantsLabel.setFont(Font.font("Inter 24pt", 14));
-                applicantsLabel.setTextFill(javafx.scene.paint.Color.web("#0F172A"));
+                applicantsLabel.setTextFill(Color.web("#0F172A"));
                 applicantsLabel.setAlignment(Pos.CENTER_LEFT);
 
                 postedLabel.setFont(Font.font("Inter 24pt", 14));
-                postedLabel.setTextFill(javafx.scene.paint.Color.web("#64748B"));
+                postedLabel.setTextFill(Color.web("#64748B"));
                 postedLabel.setAlignment(Pos.CENTER_LEFT);
                 manageButton.getStyleClass().add("btn-outline");
 
@@ -109,12 +157,12 @@ public class EmployerDashboard {
                 setStyle("-fx-background-color: transparent; -fx-padding: 0 0 10 0;");
             }
 
-            private GridPane createRowCard(ListView<Job> lv) {
+            private GridPane createRowCard(ListView<Job> listView) {
                 GridPane grid = new GridPane();
                 grid.setAlignment(Pos.CENTER_LEFT);
                 grid.setMinHeight(76.0);
                 grid.setPrefHeight(76.0);
-                grid.prefWidthProperty().bind(lv.widthProperty().subtract(16.0));
+                grid.prefWidthProperty().bind(listView.widthProperty().subtract(16.0));
                 grid.setPadding(new Insets(14, 24, 14, 24));
                 grid.setStyle(
                         "-fx-background-color: #FFFFFF;" +
@@ -153,48 +201,26 @@ public class EmployerDashboard {
                 super.updateItem(job, empty);
                 if (empty || job == null) {
                     setGraphic(null);
-                } else {
-                    titleLabel.setText(job.getTitle() != null ? job.getTitle() : "");
-
-                    String mode = Boolean.TRUE.equals(job.getRemote()) ? "Remote" : safe(job.getWorkType());
-                    String type = safe(job.getJobType());
-                    String separator = (!mode.isBlank() && !type.isBlank()) ? " · " : "";
-                    subtitleLabel.setText(mode + separator + type);
-
-                    statusLabel.setText(job.getStatus() != null ? job.getStatus().toUpperCase(Locale.ROOT) : "");
-                    applicantsLabel.setText(String.valueOf(job.getApplicationsCount() != null ? job.getApplicationsCount() : 0));
-                    postedLabel.setText(job.getPostedDate() != null ? DATE_FORMATTER.format(job.getPostedDate()) : "");
-
-                    setGraphic(rowCard);
+                    return;
                 }
-            }
 
-            private String safe(String value) {
-                return value != null ? value : "";
+                titleLabel.setText(job.getTitle());
+
+                String mode = job.getWorkType();
+                String type = job.getJobType();
+                boolean hasMode = mode != null && !mode.isBlank();
+                boolean hasType = type != null && !type.isBlank();
+                subtitleLabel.setText((hasMode ? mode : "")
+                        + (hasMode && hasType ? " · " : "")
+                        + (hasType ? type : ""));
+
+                statusLabel.setText(job.getStatus() != null ? job.getStatus().toUpperCase(Locale.ROOT) : "");
+                applicantsLabel.setText(String.valueOf(applicantsCount(job)));
+                postedLabel.setText(job.getPostedDate() != null ? DATE_FORMATTER.format(job.getPostedDate()) : "");
+
+                setGraphic(rowCard);
             }
         });
-
-        // If navigated here with a newly saved Job via Router.goTo(EMPLOYER_DASHBOARD, newJob)
-        Object navData = Router.getData();
-        if (navData instanceof Job newJob && !COMPANY_JOBS.contains(newJob)) {
-            COMPANY_JOBS.add(newJob);
-
-        }
-
-        // Seed 1 sample job if empty so you can verify rendering immediately
-        if (COMPANY_JOBS.isEmpty()) {
-            Job sampleJob = new Job();
-            sampleJob.setTitle("Product designer — New role");
-            sampleJob.setWorkType("Hybrid");
-            sampleJob.setJobType("Full-time");
-            sampleJob.setRemote(false);
-            sampleJob.setStatus("DRAFT");
-            sampleJob.setApplicationsCount(0);
-            sampleJob.setPostedDate(Instant.now());
-            COMPANY_JOBS.add(sampleJob);
-        }
-        jobs.setAll(COMPANY_JOBS);
-
     }
 
     @FXML
@@ -202,24 +228,63 @@ public class EmployerDashboard {
         Router.goTo(EMPLOYER_CREATE_JOB);
     }
 
-    public void addJobCard(Job job) {
-        if (job != null) {
-            COMPANY_JOBS.add(job);
-            jobs.add(job);
-        }
+    @FXML
+    public void handleActiveJobs() {
+        showJobs("ACTIVE");
     }
 
-    public void setJobs(Iterable<Job> jobList) {
-        COMPANY_JOBS.clear();
+    @FXML
+    public void handleDraftJobs() {
+        showJobs("DRAFT");
+    }
+
+    @FXML
+    public void handleClosedJobs() {
+        showJobs("CLOSED");
+    }
+
+    private void showJobs(String status) {
         jobs.clear();
-        for (Job job : jobList) {
-            COMPANY_JOBS.add(job);
-            jobs.add(job);
+        for (Job job : allJobs) {
+            if (status == null || status.equalsIgnoreCase(job.getStatus())) {
+                jobs.add(job);
+            }
         }
+        refreshStats();
+        highlightFilter(status);
+    }
+
+    private void refreshStats() {
+        int published = 0;
+        int applicants = 0;
+        for (Job job : allJobs) {
+            if ("ACTIVE".equalsIgnoreCase(job.getStatus())) {
+                published++;
+            }
+            applicants += applicantsCount(job);
+        }
+        publishedJobsLabel.setText(String.valueOf(published));
+        totalApplicantsLabel.setText(String.valueOf(applicants));
+    }
+
+    private void highlightFilter(String status) {
+        active_job.setStyle("ACTIVE".equals(status) ? "-fx-background-color: #DBEAFE;" : "");
+        draft_job.setStyle("DRAFT".equals(status) ? "-fx-background-color: #DBEAFE;" : "");
+        closed_job.setStyle("CLOSED".equals(status) ? "-fx-background-color: #FEE2E2;" : "");
     }
 
     private void onManageJob(Job job) {
-        // Passes the clicked Job to NewJobOverviewController via Router.getData()
         Router.goTo(EMPLOYER_JOB_OVERVIEW, job);
+    }
+
+    private User currentEmployer() {
+        if (!Router.context().isSignedIn()) {
+            return null;
+        }
+        return Router.context().currentUser();
+    }
+
+    private int applicantsCount(Job job) {
+        return job.getApplicationsCount() != null ? job.getApplicationsCount() : 0;
     }
 }

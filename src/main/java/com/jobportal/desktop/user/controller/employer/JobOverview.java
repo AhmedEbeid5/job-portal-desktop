@@ -3,6 +3,8 @@ package com.jobportal.desktop.user.controller.employer;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.user.repository.EmployerRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -10,13 +12,13 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 
-import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Optional;
 
 public class JobOverview {
 
@@ -37,9 +39,6 @@ public class JobOverview {
 
     @FXML
     private Label jobMetaLabel;
-
-    @FXML
-    private Button changeStatusButton;
 
     @FXML
     private Label status;
@@ -68,20 +67,8 @@ public class JobOverview {
     @FXML
     private Label manageNoteLabel;
 
-    @FXML
-    private Button reviewApplicantsButton;
 
-    @FXML
-    private Button activateButton;
-
-    @FXML
-    private Button closeJobButton;
-
-    @FXML
-    private Button moveToDraftButton;
-
-    @FXML
-    private Button backToCompanyJobsButton;
+    private final EmployerRepository repository;
 
     private Job currentJob;
     private String currentStatus = "DRAFT";
@@ -90,142 +77,137 @@ public class JobOverview {
             DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
                     .withZone(ZoneId.systemDefault());
 
-    @FXML
-    public void initialize() {
-        Object data = Router.getData();
-        if (data instanceof Job job) {
-            setJob(job);
-        } else {
-            applyStatus("DRAFT");
-        }
-    }
-
-    public void setJob(Job job) {
-        this.currentJob = job;
-        if (job == null) {
-            return;
-        }
-
-        String title = firstNonBlank(
-                invokeString(job, "getTitle", "getJobTitle"),
-                "Untitled job"
-        );
-        String company = firstNonBlank(
-                invokeString(job, "getCompanyName", "getCompany"),
-                "Northstar"
-        );
-        String workType = firstNonBlank(
-                invokeString(job, "getWorkType"),
-                ""
-        );
-        String jobType = firstNonBlank(
-                invokeString(job, "getJobType"),
-                ""
-        );
-        Boolean remote = invokeBoolean(job, "getRemote", "isRemote");
-        String modeText = Boolean.TRUE.equals(remote) ? "Remote" : workType;
-
-        pageTitleLabel.setText(title);
-        breadcrumbSubtitleLabel.setText(company + " · Job overview");
-
-        jobTitleCardLabel.setText(title);
-        jobMetaLabel.setText(buildDotSeparated(company, modeText, jobType));
-
-        Integer applicants = invokeInteger(job, "getApplicationsCount", "getApplicantsCount");
-        applicantsCountLabel.setText(String.valueOf(applicants != null ? applicants : 0));
-
-        salaryValueLabel.setText(formatSalary(job));
-        deadlineValueLabel.setText(formatDeadline(job));
-
-        String description = invokeString(job, "getDescription");
-        if (description != null && !description.isBlank()) {
-            aboutRoleLabel.setText(description);
-        }
-
-        String category = invokeString(job, "getCategory");
-        String experience = invokeString(job, "getExperience", "getExperienceLevel");
-        String expLine = buildDotSeparated(
-                category,
-                (experience != null && !experience.isBlank()) ? experience + " experience" : ""
-        );
-        if (!expLine.isBlank()) {
-            experienceLabel.setText(expLine);
-        }
-
-        String requirements = invokeString(job, "getRequirements");
-        if (requirements != null && !requirements.isBlank()) {
-            requirementsLabel.setText("Requirements: " + requirements);
-        }
-
-        String benefits = invokeString(job, "getBenefits");
-        if (benefits != null && !benefits.isBlank()) {
-            benefitsLabel.setText("Benefits: " + benefits);
-        }
-
-        if (manageNoteLabel != null) {
-            manageNoteLabel.setText(
-                    "Status changes preserve all existing applications. You can only manage jobs assigned to " + company + "."
-            );
-        }
-
-        String rawStatus = invokeString(job, "getStatus");
-        applyStatus(rawStatus != null && !rawStatus.isBlank() ? rawStatus : "DRAFT");
-    }
-
     private static final String BANNER_BLUE_STYLE =
             "-fx-background-color: #EBF1FF; -fx-background-radius: 8.0; -fx-border-color: #DBE6FF; -fx-border-radius: 8.0;";
 
     private static final String BANNER_RED_STYLE =
             "-fx-background-color: #FEF2F2; -fx-background-radius: 8.0; -fx-border-color: #FECACA; -fx-border-radius: 8.0;";
 
-    private void applyStatus(String newStatus) {
-        String normalized = newStatus.trim().toUpperCase(Locale.ROOT);
-        this.currentStatus = normalized;
+    public JobOverview(EmployerRepository repository) {
+        this.repository = repository;
+    }
 
-        if (currentJob != null) {
-            invokeSetter(currentJob, "setStatus", normalized);
+    @FXML
+    public void initialize() {
+        Object data = Router.getData();
+        if (!(data instanceof Job incoming)) {
+            showBlankState();
+            renderStatus("DRAFT");
+            return;
         }
 
+        Optional<Job> found = Optional.empty();
+        if (incoming.getId() != null) {
+            found = repository.findJobById(currentEmployer(), incoming.getId());
+        }
+        setJob(found.isPresent() ? found.get() : incoming);
+    }
+
+    public void setJob(Job job) {
+        this.currentJob = job;
+        if (job == null) {
+            showBlankState();
+            renderStatus("DRAFT");
+            return;
+        }
+
+        String title = job.getTitle() != null && !job.getTitle().isBlank()
+                ? job.getTitle()
+                : "Untitled job";
+        String company = companyName(job);
+        String modeText = Boolean.TRUE.equals(job.getRemote()) ? "Remote" : job.getWorkType();
+
+        pageTitleLabel.setText(title);
+        breadcrumbSubtitleLabel.setText(company + " · Job overview");
+        jobTitleCardLabel.setText(title);
+        jobMetaLabel.setText(buildDotSeparated(company, modeText, job.getJobType()));
+
+        int applicants = 0;
+        if (job.getId() != null) {
+            applicants = repository.getApplicants(currentEmployer(), job).size();
+        }
+        applicantsCountLabel.setText(String.valueOf(applicants));
+        salaryValueLabel.setText(formatSalary(job));
+        deadlineValueLabel.setText(formatDeadline(job.getApplicationDeadline()));
+
+        String description = job.getDescription();
+        if (description != null && !description.isBlank()) {
+            aboutRoleLabel.setText(description);
+        }
+
+        String experience = job.getExperienceLevel();
+        String expLine = buildDotSeparated(
+                job.getCategory(),
+                experience != null && !experience.isBlank() ? experience + " experience" : null
+        );
+        if (!expLine.isEmpty()) {
+            experienceLabel.setText(expLine);
+        }
+
+        String requirements = job.getRequirements();
+        if (requirements != null && !requirements.isBlank()) {
+            requirementsLabel.setText("Requirements: " + requirements);
+        }
+
+        String benefits = job.getBenefits();
+        if (benefits != null && !benefits.isBlank()) {
+            benefitsLabel.setText("Benefits: " + benefits);
+        }
+
+        manageNoteLabel.setText(
+                "Status changes preserve all existing applications. You can only manage jobs assigned to " + company + "."
+        );
+
+        String jobStatus = job.getStatus();
+        renderStatus(jobStatus != null && !jobStatus.isBlank() ? jobStatus : "DRAFT");
+
+    }
+
+    private void showBlankState() {
+        String company = currentCompanyName();
+        pageTitleLabel.setText("New job draft");
+        breadcrumbSubtitleLabel.setText(company + " · Job overview");
+        jobTitleCardLabel.setText("New job draft");
+        jobMetaLabel.setText(company);
+        applicantsCountLabel.setText("0");
+        salaryValueLabel.setText("Not specified");
+        deadlineValueLabel.setText("No deadline");
+        aboutRoleLabel.setText("Save a draft from Create job to see its details here.");
+        experienceLabel.setText("");
+        requirementsLabel.setText("");
+        benefitsLabel.setText("");
+        manageNoteLabel.setText("Status changes preserve all existing applications.");
+    }
+
+    private void renderStatus(String newStatus) {
+        String normalized = newStatus.trim().toUpperCase(Locale.ROOT);
+        currentStatus = normalized;
         status.setText(normalized);
 
         switch (normalized) {
             case "ACTIVE" -> {
-                if (statusBannerPane != null) {
-                    statusBannerPane.setStyle(BANNER_BLUE_STYLE);
-                }
+                statusBannerPane.setStyle(BANNER_BLUE_STYLE);
                 status.setTextFill(Color.web("#2563EB"));
                 statusBannerLabel.setTextFill(Color.web("#2563EB"));
                 statusBannerLabel.setText("Your job is live and accepting applications.");
             }
             case "CLOSED" -> {
-                if (statusBannerPane != null) {
-                    statusBannerPane.setStyle(BANNER_RED_STYLE);
-                }
+                statusBannerPane.setStyle(BANNER_RED_STYLE);
                 status.setTextFill(Color.web("#DC2626"));
                 statusBannerLabel.setTextFill(Color.web("#DC2626"));
-                statusBannerLabel.setText("Your job is live and not accepting applications");
-            }
-            case "DRAFT" -> {
-                if (statusBannerPane != null) {
-                    statusBannerPane.setStyle(BANNER_BLUE_STYLE);
-                }
-                status.setTextFill(Color.web("#2563EB"));
-                statusBannerLabel.setTextFill(Color.web("#2563EB"));
-                statusBannerLabel.setText("Your job is private, Activate when you are ready.");
+                statusBannerLabel.setText("Your job is closed and not accepting applications.");
             }
             default -> {
-                if (statusBannerPane != null) {
-                    statusBannerPane.setStyle(BANNER_BLUE_STYLE);
-                }
+                statusBannerPane.setStyle(BANNER_BLUE_STYLE);
                 status.setTextFill(Color.web("#2563EB"));
                 statusBannerLabel.setTextFill(Color.web("#2563EB"));
-                statusBannerLabel.setText("Your job is private, Activate when you are ready.");
+                statusBannerLabel.setText("Your job is private, activate it when you are ready.");
             }
         }
     }
 
     @FXML
-    public void handleReviewApplicants(ActionEvent event) {
+    public void handleReviewApplicants() {
         if (currentJob != null) {
             Router.goTo(Screens.EMPLOYER_JOB_APPLICANTS, currentJob);
         } else {
@@ -234,68 +216,56 @@ public class JobOverview {
     }
 
     @FXML
-    public void handleActivate(ActionEvent event) {
-        applyStatus("ACTIVE");
+    public void handleActivate() {
+        updateStatus("ACTIVE");
     }
 
     @FXML
-    public void handleCloseJob(ActionEvent event) {
-        applyStatus("CLOSED");
+    public void handleCloseJob() {
+        updateStatus("CLOSED");
     }
 
     @FXML
-    public void handleMoveToDraft(ActionEvent event) {
-        applyStatus("DRAFT");
+    public void handleMoveToDraft() {
+        updateStatus("DRAFT");
     }
 
     @FXML
-    public void handleChangeStatus(ActionEvent event) {
-        String next = switch (currentStatus) {
-            case "DRAFT" -> "ACTIVE";
-            case "ACTIVE" -> "CLOSED";
-            default -> "DRAFT";
-        };
-        applyStatus(next);
+    public void handleBackToCompanyJobs() {
+        Router.goTo(Screens.EMPLOYER_DASHBOARD);
     }
 
-    @FXML
-    public void handleBackToCompanyJobs(ActionEvent event) {
-        if (currentJob != null) {
-            Router.goTo(Screens.EMPLOYER_DASHBOARD, currentJob);
-        } else {
-            Router.goTo(Screens.EMPLOYER_DASHBOARD);
+    private void updateStatus(String newStatus) {
+        if (currentJob == null || currentJob.getId() == null) {
+            return;
+        }
+        Optional<Job> updated = repository.updateJobStatus(currentEmployer(), currentJob.getId(), newStatus);
+        if (updated.isPresent()) {
+            currentJob = updated.get();
+            renderStatus(currentJob.getStatus());
         }
     }
 
     private String formatSalary(Job job) {
-        Number min = invokeNumber(job, "getSalaryMin", "getMinSalary");
-        Number max = invokeNumber(job, "getSalaryMax", "getMaxSalary");
-        String currency = firstNonBlank(invokeString(job, "getSalaryCurrency", "getCurrency"), "EGP");
-        String period = firstNonBlank(invokeString(job, "getSalaryPeriod", "getPeriod"), "year");
+        BigDecimal min = job.getSalaryMin();
+        BigDecimal max = job.getSalaryMax();
+        String currency = job.getSalaryCurrency() != null && !job.getSalaryCurrency().isBlank() ? job.getSalaryCurrency() : "EGP";
+        String period = job.getSalaryPeriod() != null && !job.getSalaryPeriod().isBlank()
+                ? job.getSalaryPeriod().toLowerCase(Locale.ROOT)
+                : "year";
 
         NumberFormat nf = NumberFormat.getIntegerInstance(Locale.US);
         if (min != null && max != null) {
-            return currency + " " + nf.format(min.longValue()) + " - " + nf.format(max.longValue()) + " / " + period.toLowerCase(Locale.ROOT);
+            return currency + " " + nf.format(min.longValue()) + " - " + nf.format(max.longValue()) + " / " + period;
         }
         if (min != null) {
-            return currency + " " + nf.format(min.longValue()) + " / " + period.toLowerCase(Locale.ROOT);
+            return currency + " " + nf.format(min.longValue()) + " / " + period;
         }
-        String rawSalary = invokeString(job, "getSalary", "getSalaryRange");
-        return rawSalary != null && !rawSalary.isBlank() ? rawSalary : "Not specified";
+        return "Not specified";
     }
 
-    private String formatDeadline(Job job) {
-        Object deadlineObj = invokeAny(job, "getDeadline", "getApplicationDeadline");
-        if (deadlineObj == null) {
-            return "No deadline";
-        }
-        if (deadlineObj instanceof Instant instant) {
-            return DATE_FORMATTER.format(instant);
-        }
-        if (deadlineObj instanceof LocalDate localDate) {
-            return localDate.format(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH));
-        }
-        return deadlineObj.toString();
+    private String formatDeadline(Instant deadline) {
+        return deadline != null ? DATE_FORMATTER.format(deadline) : "No deadline";
     }
 
     private String buildDotSeparated(String... parts) {
@@ -311,68 +281,25 @@ public class JobOverview {
         return sb.toString();
     }
 
-    private String firstNonBlank(String a, String b) {
-        if (a != null && !a.isBlank()) return a;
-        return b != null ? b : "";
-    }
-
-    private Object invokeAny(Object target, String... methodNames) {
-        for (String name : methodNames) {
-            try {
-                Method m = target.getClass().getMethod(name);
-                return m.invoke(target);
-            } catch (Exception ignored) {
-            }
+    private String companyName(Job job) {
+        if (job.getCompany() != null && job.getCompany().getName() != null && !job.getCompany().getName().isBlank()) {
+            return job.getCompany().getName();
         }
-        return null;
+        return currentCompanyName();
     }
 
-    private String invokeString(Object target, String... methodNames) {
-        Object val = invokeAny(target, methodNames);
-        return val != null ? val.toString() : null;
-    }
-
-    private Integer invokeInteger(Object target, String... methodNames) {
-        Object val = invokeAny(target, methodNames);
-        if (val instanceof Integer i) return i;
-        if (val instanceof Number n) return n.intValue();
-        if (val != null) {
-            try {
-                return Integer.parseInt(val.toString());
-            } catch (NumberFormatException ignored) {
-            }
+    private String currentCompanyName() {
+        Optional<com.jobportal.desktop.models.Company> company = repository.getCurrentCompany(currentEmployer());
+        if (company.isPresent() && company.get().getName() != null && !company.get().getName().isBlank()) {
+            return company.get().getName();
         }
-        return null;
+        return "your company";
     }
 
-    private Number invokeNumber(Object target, String... methodNames) {
-        Object val = invokeAny(target, methodNames);
-        if (val instanceof Number n) return n;
-        if (val != null) {
-            try {
-                return Long.parseLong(val.toString().replaceAll("[^\\d.-]", ""));
-            } catch (NumberFormatException ignored) {
-            }
+    private User currentEmployer() {
+        if (!Router.context().isSignedIn()) {
+            return null;
         }
-        return null;
-    }
-
-    private Boolean invokeBoolean(Object target, String... methodNames) {
-        Object val = invokeAny(target, methodNames);
-        if (val instanceof Boolean b) return b;
-        if (val != null) return Boolean.parseBoolean(val.toString());
-        return null;
-    }
-
-    private void invokeSetter(Object target, String setterName, Object value) {
-        for (Method m : target.getClass().getMethods()) {
-            if (m.getName().equals(setterName) && m.getParameterCount() == 1) {
-                try {
-                    m.invoke(target, value);
-                    return;
-                } catch (Exception ignored) {
-                }
-            }
-        }
+        return Router.context().currentUser();
     }
 }

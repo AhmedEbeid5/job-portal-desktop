@@ -3,23 +3,21 @@ package com.jobportal.desktop.user.controller.employer;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import javafx.event.ActionEvent;
+import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.models.JobApplicationStatus;
+import com.jobportal.desktop.models.Profile;
+import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.user.repository.EmployerRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.paint.Color;
 
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
-
-import static com.jobportal.desktop.common.navigation.Screens.*;
+import java.util.Optional;
 
 public class ViewApplicant {
-
-    // Stores saved employer notes keyed by applicant email (or name fallback)
-    private static final Map<String, String> SAVED_NOTES_BY_APPLICANT = new HashMap<>();
 
     @FXML
     private Label headerSubtitleLabel;
@@ -48,135 +46,194 @@ public class ViewApplicant {
     @FXML
     private Label applicantStatusLabel;
 
-    @FXML
-    private Button changeApplicantStatusButton;
+
 
     @FXML
     private TextArea employerNotesArea;
 
-    @FXML
-    private Button saveNotesButton;
 
-    @FXML
-    private Button backToApplicantsButton;
+    private final EmployerRepository repository;
 
-    private JobApplicants.ApplicantItem currentApplicant;
-    private String jobTitle = "Product designer";
-    private String companyName = "Northstar";
+    private JobApplication currentApplication;
+    private String jobTitle = "Job";
+    private String companyName = "your company";
+    private String currentStatus = "PENDING";
+
+    public ViewApplicant(EmployerRepository repository) {
+        this.repository = repository;
+    }
 
     @FXML
     public void initialize() {
         Object data = Router.getData();
-        if (data instanceof JobApplicants.ApplicantItem item) {
-            setApplicant(item);
-        } else {
-            loadSavedNoteForCurrentApplicant();
+        if (!(data instanceof JobApplication application)) {
+            showBlankState();
             applyStatusStyle("PENDING");
-        }
-    }
-
-    public void setApplicant(JobApplicants.ApplicantItem item) {
-        this.currentApplicant = item;
-        if (item == null) {
             return;
         }
 
-        String name = nonBlank(item.getCandidateName(), "Sam Rivera");
-        String email = nonBlank(item.getEmail(), "sam.rivera@example.com");
-        String status = nonBlank(item.getStatus(), "PENDING").toUpperCase(Locale.ROOT);
+        Optional<JobApplication> found = Optional.empty();
+        if (application.getId() != null) {
+            found = repository.findApplicationById(currentEmployer(), application.getId());
+        }
+        setApplicant(found.isPresent() ? found.get() : application);
+    }
 
-        headerSubtitleLabel.setText(name + " · " + jobTitle + " · " + companyName);
+    public void setApplicant(JobApplication application) {
+        this.currentApplication = application;
+        if (application == null) {
+            showBlankState();
+            return;
+        }
+
+        User applicant = application.getUser();
+        Profile profile = applicant != null ? applicant.getProfile() : null;
+        String name = applicant != null && applicant.getName() != null && !applicant.getName().isBlank()
+                ? applicant.getName()
+                : "Applicant";
+
+        jobTitle = application.getJob() != null && application.getJob().getTitle() != null && !application.getJob().getTitle().isBlank()
+                ? application.getJob().getTitle()
+                : "Job";
+        companyName = application.getJob() != null && application.getJob().getCompany() != null
+                && application.getJob().getCompany().getName() != null
+                && !application.getJob().getCompany().getName().isBlank()
+                ? application.getJob().getCompany().getName()
+                : "your company";
+
+        headerSubtitleLabel.setText(name + " �� " + jobTitle + " �� " + companyName);
         candidateNameLabel.setText(name);
-        candidateEmailLabel.setText(email);
-        applyStatusStyle(status);
-        loadSavedNoteForCurrentApplicant();
-    }
+        candidateMetaLabel.setText(buildDotSeparated(
+                profile != null && profile.getJobTitle() != null ? profile.getJobTitle() : "",
+                profile != null && profile.getLocation() != null ? profile.getLocation() : "",
+                profile != null && profile.getExperienceLevel() != null && !profile.getExperienceLevel().isBlank()
+                        ? profile.getExperienceLevel() + " experience"
+                        : ""
+        ));
+        candidateEmailLabel.setText(applicant != null && applicant.getEmail() != null ? applicant.getEmail() : "");
+        candidatePhoneLabel.setText(applicant != null && applicant.getMobileNumber() != null ? applicant.getMobileNumber() : "");
 
-    private String getApplicantNoteKey() {
-        if (currentApplicant != null) {
-            if (currentApplicant.getEmail() != null && !currentApplicant.getEmail().isBlank()) {
-                return currentApplicant.getEmail().trim().toLowerCase(Locale.ROOT);
-            }
-            if (currentApplicant.getCandidateName() != null && !currentApplicant.getCandidateName().isBlank()) {
-                return currentApplicant.getCandidateName().trim().toLowerCase(Locale.ROOT);
-            }
-        }
-        return candidateEmailLabel != null && !candidateEmailLabel.getText().isBlank()
-                ? candidateEmailLabel.getText().trim().toLowerCase(Locale.ROOT)
-                : "default_applicant";
-    }
+        String bio = profile != null && profile.getProfessionalBio() != null ? profile.getProfessionalBio() : "";
+        String coverLetter = application.getCoverLetter() != null ? application.getCoverLetter() : "";
+        candidateProfileLabel.setText(!bio.isBlank() ? bio : coverLetter);
 
-    private void loadSavedNoteForCurrentApplicant() {
-        if (employerNotesArea == null) {
-            return;
-        }
-        String savedNote = SAVED_NOTES_BY_APPLICANT.get(getApplicantNoteKey());
-        if (savedNote != null) {
-            // Keep it in the text area and editable
-            employerNotesArea.setText(savedNote);
-            employerNotesArea.positionCaret(savedNote.length());
-        } else {
-            employerNotesArea.clear();
-        }
+        String portfolio = profile != null && profile.getPortfolioWebsite() != null && !profile.getPortfolioWebsite().isBlank()
+                ? profile.getPortfolioWebsite()
+                : "Not provided";
+        portfolioButton.setText("Portfolio: " + portfolio);
+        String resume = profile != null && profile.getResumeName() != null && !profile.getResumeName().isBlank()
+                ? profile.getResumeName()
+                : "No resume uploaded";
+        resumeButton.setText(resume);
+
+        employerNotesArea.setText(application.getNotes() != null ? application.getNotes() : "");
         employerNotesArea.setEditable(true);
+        String status = application.getStatus() != null && !application.getStatus().isBlank() ? application.getStatus() : "PENDING";
+        applyStatusStyle(status);
+    }
+
+    private void showBlankState() {
+        headerSubtitleLabel.setText("No applicant selected");
+        candidateNameLabel.setText("Applicant");
+        candidateMetaLabel.setText("");
+        candidateEmailLabel.setText("");
+        candidatePhoneLabel.setText("");
+        candidateProfileLabel.setText("Select an applicant from the job applicants list.");
+        portfolioButton.setText("Portfolio: Not provided");
+        resumeButton.setText("No resume uploaded");
+        employerNotesArea.clear();
     }
 
     private void applyStatusStyle(String status) {
         String normalized = (status == null || status.isBlank())
                 ? "PENDING"
                 : status.trim().toUpperCase(Locale.ROOT);
-
-        if (currentApplicant != null) {
-            currentApplicant.setStatus(normalized);
-        }
-
+        currentStatus = normalized;
         applicantStatusLabel.setText(normalized);
-        if ("REJECTED".equals(normalized)) {
-            applicantStatusLabel.setTextFill(Color.web("#DC2626"));
-        } else {
-            applicantStatusLabel.setTextFill(Color.web("#2563EB"));
-        }
+        applicantStatusLabel.setTextFill("REJECTED".equals(normalized)
+                ? Color.web("#DC2626")
+                : Color.web("#2563EB"));
     }
 
     @FXML
-    private void handleUpdateStatus(ActionEvent event) {
-        DialogHelper.show(UPDATE_STATUS, (UpdateApplicantStatus dialogController) -> {
-            String name = candidateNameLabel.getText();
-            UpdateApplicantStatus.ApplicantStatus initialStatus =
-                    UpdateApplicantStatus.parseStatus(applicantStatusLabel.getText());
-            dialogController.setApplicantInfo(name, jobTitle, initialStatus);
-            dialogController.setOnSave(newStatus -> applyStatusStyle(newStatus.name()));
+    private void handleUpdateStatus() {
+        if (currentApplication == null || currentApplication.getId() == null) {
+            return;
+        }
+        DialogHelper.show(Screens.UPDATE_STATUS, (UpdateApplicantStatus dialogController) -> {
+            dialogController.setApplicantInfo(
+                    candidateNameLabel.getText(),
+                    jobTitle,
+                    UpdateApplicantStatus.parseStatus(currentStatus)
+            );
+            dialogController.setOnSave(newStatus -> updateApplicationStatus(newStatus.name()));
         });
     }
 
     @FXML
-    private void handleSaveNotes(ActionEvent event) {
-        if (employerNotesArea == null) {
-            return;
-        }
-        String noteText = employerNotesArea.getText();
-        String key = getApplicantNoteKey();
-        SAVED_NOTES_BY_APPLICANT.put(key, noteText);
-
-        // Ensure the saved text stays shown and editable in the text box
-        employerNotesArea.setText(noteText);
-        employerNotesArea.setEditable(true);
-        employerNotesArea.positionCaret(noteText.length());
-
-        showNotesSavedDialog(candidateNameLabel.getText());
-    }
-
-    private void showNotesSavedDialog(String applicantName) {
-        DialogHelper.show(NOTES_STATUS, (NotesSavedDialogController dialogController) ->
-                dialogController.setApplicantName(applicantName));
+    private void handleSaveNotes() {
+        updateApplicationStatus(currentStatus);
+        DialogHelper.show(Screens.NOTES_STATUS, (NotesSavedDialogController dialogController) ->
+                dialogController.setApplicantName(candidateNameLabel.getText()));
     }
 
     @FXML
-    private void handleBackToApplicants(ActionEvent event) {
-        Router.goTo(Screens.EMPLOYER_JOB_APPLICANTS);
+    private void handleBackToApplicants() {
+        if (currentApplication != null && currentApplication.getJob() != null) {
+            Router.goTo(Screens.EMPLOYER_JOB_APPLICANTS, currentApplication.getJob());
+        } else {
+            Router.goTo(Screens.EMPLOYER_JOB_APPLICANTS);
+        }
     }
 
-    private String nonBlank(String value, String fallback) {
-        return (value != null && !value.isBlank()) ? value : fallback;
+    private void updateApplicationStatus(String status) {
+        if (currentApplication == null || currentApplication.getId() == null) {
+            return;
+        }
+        JobApplicationStatus parsed;
+        try {
+            parsed = JobApplicationStatus.valueOf(status.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException ex) {
+            parsed = JobApplicationStatus.PENDING;
+        }
+
+        Optional<JobApplication> updated = repository.updateApplicantStatus(
+                currentEmployer(),
+                currentApplication.getId(),
+                parsed,
+                employerNotesArea.getText()
+        );
+        if (updated.isPresent()) {
+            currentApplication = updated.get();
+            applyStatusStyle(safe(currentApplication.getStatus()));
+        }
+    }
+
+    private User currentEmployer() {
+        if (!Router.context().isSignedIn()) {
+            return null;
+        }
+        return Router.context().currentUser();
+    }
+
+    private String buildDotSeparated(String... parts) {
+        StringBuilder sb = new StringBuilder();
+        for (String part : parts) {
+            if (part != null && !part.isBlank()) {
+                if (!sb.isEmpty()) {
+                    sb.append(" · ");
+                }
+                sb.append(part.trim());
+            }
+        }
+        return sb.toString();
+    }
+
+    private String firstNonBlank(String a, String b) {
+        return (a != null && !a.isBlank()) ? a : b;
+    }
+
+    private String safe(String value) {
+        return value != null ? value : "";
     }
 }

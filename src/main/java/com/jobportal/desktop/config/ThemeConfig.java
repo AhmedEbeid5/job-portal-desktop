@@ -20,6 +20,19 @@ public final class ThemeConfig {
     public static final String NAV_TAB        = "nav-tab";
     public static final String NAV_TAB_ACTIVE = "nav-tab-active";
 
+    public static final String STYLE_TRANSPARENT_LIST = "-fx-background-color: transparent; -fx-padding: 0 0 12 0;";
+    public static final String STYLE_TRANSPARENT_LIST_COMPACT = "-fx-background-color: transparent; -fx-padding: 0 0 10 0;";
+    public static final String STYLE_TRANSPARENT_LIST_TIGHT = "-fx-background-color: transparent; -fx-padding: 0 0 8 0;";
+    public static final String STYLE_APPLICATION_CELL = "-fx-background-color:transparent; -fx-padding:0 0 20 0;";
+    public static final String STYLE_ERROR_TEXT = "-fx-text-fill: #DC2626;";
+    public static final String STYLE_SUCCESS_TEXT = "-fx-text-fill: #15803D;";
+    public static final String STYLE_FILTER_ACTIVE = "-fx-background-color: #DBEAFE;";
+    public static final String STYLE_FILTER_CLOSED = "-fx-background-color: #FEE2E2;";
+    public static final String STYLE_FILTER_NONE = "";
+
+    public static final String COMPANY_LOGO_BOX = "-fx-background-color:#eff6ff; -fx-background-radius:";
+    public static final String COMPANY_LOGO_INITIALS_PREFIX = "-fx-font-weight:bold; -fx-font-size:";
+
     private static boolean fontsLoaded = false;
 
     public static void loadFonts() {

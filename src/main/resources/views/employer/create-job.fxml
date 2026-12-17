@@ -111,7 +111,7 @@
                                             <children>
                                                 <Label text="Job type *">
                                                 </Label>
-                                                <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Full-time">
+                                                 <ComboBox fx:id="jobTypeCombo" styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Full-time">
                                                     <items>
                                                         <FXCollections fx:factory="observableArrayList">
                                                             <String fx:value="Full-time" />
@@ -127,7 +127,7 @@
                                             <children>
                                                 <Label text="Category *">
                                                 </Label>
-                                                <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Design">
+                                                 <ComboBox fx:id="categoryCombo" styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Design">
                                                     <items>
                                                         <FXCollections fx:factory="observableArrayList">
                                                             <String fx:value="Design" />
@@ -146,7 +146,7 @@
                                             <children>
                                                 <Label text="Experience *">
                                                 </Label>
-                                                <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="3-5 years">
+                                                 <ComboBox fx:id="experienceCombo" styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="3-5 years">
                                                     <items>
                                                         <FXCollections fx:factory="observableArrayList">
                                                             <String fx:value="0-2 years" />
@@ -162,7 +162,7 @@
                                             <children>
                                                 <Label text="Minimum salary *">
                                                 </Label>
-                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="95000">
+                                                 <TextField fx:id="minSalaryField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="95000">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -170,7 +170,7 @@
                                             <children>
                                                 <Label text="Maximum salary *">
                                                 </Label>
-                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="125000">
+                                                 <TextField fx:id="maxSalaryField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="125000">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -187,7 +187,7 @@
                                                     <children>
                                                         <Label text="Currency *">
                                                         </Label>
-                                                        <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="EGP">
+                                                         <ComboBox fx:id="currencyCombo" styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="EGP">
                                                             <items>
                                                                 <FXCollections fx:factory="observableArrayList">
                                                                     <String fx:value="EGP" />
@@ -205,7 +205,7 @@
                                                     <children>
                                                         <Label text="Salary period *">
                                                         </Label>
-                                                        <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Year">
+                                                         <ComboBox fx:id="salaryPeriodCombo" styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="Year">
                                                             <items>
                                                                 <FXCollections fx:factory="observableArrayList">
                                                                     <String fx:value="Year" />
@@ -223,7 +223,7 @@
                                             <children>
                                                 <Label text="Description *">
                                                 </Label>
-                                                <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="Design thoughtful digital products with our collaborative product and engineering teams." wrapText="true">
+                                                 <TextArea fx:id="descriptionArea" styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="Design thoughtful digital products with our collaborative product and engineering teams." wrapText="true">
                                                 </TextArea>
                                             </children>
                                         </VBox>
@@ -231,7 +231,7 @@
                                             <children>
                                                 <Label text="Requirements *">
                                                 </Label>
-                                                <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="3+ years in product design; strong interaction design, research and Figma skills." wrapText="true">
+                                                 <TextArea fx:id="requirementsArea" styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="3+ years in product design; strong interaction design, research and Figma skills." wrapText="true">
                                                 </TextArea>
                                             </children>
                                         </VBox>
@@ -239,7 +239,7 @@
                                             <children>
                                                 <Label text="Benefits">
                                                 </Label>
-                                                <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="Health coverage, flexible hours and an annual learning budget." wrapText="true">
+                                                 <TextArea fx:id="benefitsArea" styleClass="input-area" maxWidth="Infinity" prefHeight="90.0" promptText="Health coverage, flexible hours and an annual learning budget." wrapText="true">
                                                 </TextArea>
                                             </children>
                                         </VBox>
@@ -252,9 +252,7 @@
                                                     <children>
                                                         <CheckBox fx:id="featuredCheck" mnemonicParsing="false" text="Featured">
                                                         </CheckBox>
-                                                        <CheckBox mnemonicParsing="false" text="Urgent">
-                                                        </CheckBox>
-                                                        <CheckBox mnemonicParsing="false" text="Remote">
+                                                         <CheckBox fx:id="urgentCheck" mnemonicParsing="false" text="Urgent">
                                                         </CheckBox>
                                                     </children>
                                                     <padding>
@@ -267,7 +265,7 @@
                                             <children>
                                                 <Label text="Application deadline">
                                                 </Label>
-                                                <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Dec 31, 2026">
+                                                 <TextField fx:id="deadlineField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Dec 31, 2026">
                                                 </TextField>
                                             </children>
                                         </VBox>
@@ -279,13 +277,14 @@
 
                                 <HBox alignment="CENTER_LEFT" spacing="12.0">
                                     <children>
-                                        <Label text="Drafts are private until activated.">
-                                        </Label>
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <Button onAction="#handleCancel" mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Cancel">
-                                        </Button>
-                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="145.0" styleClass="btn-outline" text="Check validation">
-                                        </Button>
+                                         <Label text="Drafts are private until activated.">
+                                         </Label>
+                                         <Label fx:id="formErrorLabel" styleClass="m3-small" wrapText="true" HBox.hgrow="ALWAYS">
+                                         </Label>
+                                         <Button onAction="#handleCancel" mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Cancel">
+                                         </Button>
+                                         <Button onAction="#handleCheckValidation" mnemonicParsing="false" prefHeight="37.0" prefWidth="145.0" styleClass="btn-outline" text="Check validation">
+                                         </Button>
                                         <Button onAction="#handleSaveDraft" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Save draft">
                                             <padding>
                                                 <Insets left="18.0" right="18.0" />

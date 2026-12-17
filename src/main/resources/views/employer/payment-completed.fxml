@@ -1,44 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="16" styleClass="seeker-dialog-card" prefWidth="460" maxWidth="460" maxHeight="-Infinity"
+<VBox spacing="16" styleClass="seeker-dialog-card, pay-dialog" prefWidth="460" maxWidth="460" maxHeight="-Infinity"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.jobportal.desktop.user.controller.employer.PaymentDialogController">
-
+    <Label text="✓" styleClass="pay-icon-ok"/>
     <Label text="Payment completed" styleClass="seeker-dialog-title"/>
-    <Label fx:id="subtitleLabel" text="Your featured listing payment succeeded." styleClass="muted" wrapText="true"/>
-
-    <VBox spacing="10" styleClass="card">
-        <HBox alignment="CENTER_LEFT">
-            <Label text="Receipt ID" styleClass="muted"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="receiptIdLabel" styleClass="info-value"/>
-        </HBox>
-        <HBox alignment="CENTER_LEFT">
-            <Label text="Job" styleClass="muted"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="jobLabel" styleClass="info-value"/>
-        </HBox>
-        <HBox alignment="CENTER_LEFT">
-            <Label text="Method" styleClass="muted"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="methodLabel" styleClass="info-value"/>
-        </HBox>
-        <HBox alignment="CENTER_LEFT">
-            <Label text="Amount" styleClass="muted"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="amountLabel" styleClass="info-value"/>
-        </HBox>
-        <HBox alignment="CENTER_LEFT">
-            <Label text="Status" styleClass="muted"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label text="COMPLETED" styleClass="badge-active"/>
-        </HBox>
+    <Label fx:id="subtitleLabel" styleClass="muted" wrapText="true"/>
+    <VBox spacing="10" styleClass="pay-receipt">
+        <HBox><Label text="Receipt ID" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="receiptIdLabel" styleClass="info-value"/></HBox>
+        <HBox><Label text="Job" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="jobLabel" styleClass="info-value"/></HBox>
+        <HBox><Label text="Method" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="methodLabel" styleClass="info-value"/></HBox>
+        <HBox><Label text="Amount" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="amountLabel" styleClass="info-value"/></HBox>
+        <HBox><Label text="Status" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label text="COMPLETED" styleClass="badge-active"/></HBox>
     </VBox>
-
-    <Button fx:id="continueButton" text="Go to job overview" styleClass="btn-primary" maxWidth="Infinity"
-            onAction="#handleContinue"/>
-
+    <Button text="Go to job overview" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleContinue"/>
 </VBox>

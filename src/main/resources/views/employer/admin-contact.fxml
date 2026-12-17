@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
@@ -55,7 +55,12 @@
                                         <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
                                     </padding>
                                     <children>
-                                        <Label text="Jordan Lee · jordan.lee@example.com" wrapText="true">
+                                        <Label text="Jordan Lee آ· jordan.lee@example.com" wrapText="true">
+                                            <VBox.margin>
+                                                <Insets bottom="16.0" />
+                                            </VBox.margin>
+                                        </Label>
+                                        <Label fx:id="emailLabel" text="Employer - email" wrapText="true">
                                             <VBox.margin>
                                                 <Insets bottom="16.0" />
                                             </VBox.margin>
@@ -63,7 +68,7 @@
 
                                         <Label styleClass="field-label" text="Subject">
                                         </Label>
-                                        <TextField styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Question about my application">
+                                        <TextField fx:id="subjectField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Question about my company account">
                                             <VBox.margin>
                                                 <Insets bottom="18.0" />
                                             </VBox.margin>
@@ -71,11 +76,16 @@
 
                                         <Label styleClass="field-label" text="Message">
                                         </Label>
-                                        <TextArea styleClass="input-area" maxWidth="Infinity" prefHeight="110.0" promptText="Hi Jobify team, I have a question about my application. Could you help me understand the next steps?" wrapText="true">
+                                        <TextArea fx:id="messageArea" styleClass="input-area" maxWidth="Infinity" prefHeight="110.0" promptText="Hi Jobify team, I need help with my employer account." wrapText="true">
                                             <VBox.margin>
-                                                <Insets bottom="22.0" />
+                                                <Insets bottom="8.0" />
                                             </VBox.margin>
                                         </TextArea>
+                                        <Label fx:id="formErrorLabel" styleClass="m3-small" wrapText="true">
+                                            <VBox.margin>
+                                                <Insets bottom="14.0" />
+                                            </VBox.margin>
+                                        </Label>
 
                                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                                             <children>
@@ -84,21 +94,11 @@
                                                         <Insets left="18.0" right="18.0" />
                                                     </padding>
                                                 </Button>
-                                                <Button fx:id="cancel" onAction="#cancel"
+                                                <Button onAction="#cancel"
                                                         mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Cancel">
                                                 </Button>
                                             </children>
                                         </HBox>
-                                    </children>
-                                </VBox>
-
-                                <VBox spacing="12.0" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                                    <padding>
-                                        <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
-                                    </padding>
-                                    <children>
-                                        <Label text="I'm here to help." wrapText="true">
-                                        </Label>
                                         <TextFlow>
                                             <children>
                                                 <Text fill="#64748B" text="Send a question or report an issue while you're signed in. Your name and email are included so the team can follow up.">

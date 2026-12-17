@@ -2,26 +2,16 @@ package com.jobportal.desktop.config;
 
 import com.jobportal.desktop.auth.repository.AuthRepository;
 import com.jobportal.desktop.auth.repository.impl.InMemoryAuthRepositoryImpl;
-import com.jobportal.desktop.data.CompanyDataSource;
-import com.jobportal.desktop.data.ContactDataSource;
-import com.jobportal.desktop.data.JobApplicationDataSource;
-import com.jobportal.desktop.data.JobDataSource;
-import com.jobportal.desktop.data.ProfileDataSource;
-import com.jobportal.desktop.data.SavedJobDataSource;
-import com.jobportal.desktop.data.UserDataSource;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.CompanyDataSourceInMemoryImplementation;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.ContactDataSourceInMemoryImplementation;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.JobApplicationDataSourceInMemoryImplementation;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.JobDataSourceInMemoryImplementation;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.ProfileDataSourceInMemoryImplementation;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.SavedJobDataSourceInMemoryImplementation;
-import com.jobportal.desktop.data.data_source_in_memory_implementation.UserDataSourceInMemoryImplementation;
+import com.jobportal.desktop.data.*;
+import com.jobportal.desktop.data.data_source_in_memory_implementation.*;
 import com.jobportal.desktop.models.User;
 import com.jobportal.desktop.user.repository.AdminRepository;
 import com.jobportal.desktop.contact.repository.ContactRepository;
+import com.jobportal.desktop.user.repository.EmployerRepository;
 import com.jobportal.desktop.user.repository.JobSeekerRepository;
 import com.jobportal.desktop.user.repository.impl.InMemoryAdminRepository;
 import com.jobportal.desktop.contact.repository.impl.InMemoryContactRepository;
+import com.jobportal.desktop.user.repository.impl.InMemoryEmployerRepository;
 import com.jobportal.desktop.user.repository.impl.InMemoryJobSeekerRepository;
 
 /**
@@ -42,12 +32,14 @@ public final class AppContext {
     private final JobApplicationDataSource jobApplicationDataSource;
     private final SavedJobDataSource savedJobDataSource;
     private final ContactDataSource contactDataSource;
+    private final PaymentDataSource paymentDataSource;
 
     // ---- repositories: stateless wrappers over the data sources above ----
     private final AdminRepository adminRepository;
     private final ContactRepository contactRepository;
     private final AuthRepository authRepository;
     private final JobSeekerRepository seekerHomeRepository;
+    private final EmployerRepository employerRepository;
 
     // ---- session ----
     private User currentUser;
@@ -67,12 +59,15 @@ public final class AppContext {
                 new JobApplicationDataSourceInMemoryImplementation(userDataSource, profileDataSource, jobDataSource);
         this.savedJobDataSource = new SavedJobDataSourceInMemoryImplementation(jobDataSource);
         this.contactDataSource = new ContactDataSourceInMemoryImplementation();
+        this.paymentDataSource = new PaymentDataSourceInMemoryImplementation();
 
         // Repositories share those same data source instances, so every screen sees the same state.
         this.adminRepository = new InMemoryAdminRepository(companyDataSource, userDataSource);
         this.contactRepository = new InMemoryContactRepository(contactDataSource);
         this.authRepository = new InMemoryAuthRepositoryImpl(userDataSource, profileDataSource);
         this.seekerHomeRepository = new InMemoryJobSeekerRepository(jobDataSource, savedJobDataSource,jobApplicationDataSource);
+        this.employerRepository = new InMemoryEmployerRepository(
+                 companyDataSource, jobDataSource, jobApplicationDataSource, profileDataSource,paymentDataSource);
         // Add more as they are implemented, e.g.:
         // this.jobRepository = new InMemoryJobRepository(jobDataSource);
         // this.applicationRepository = new InMemoryJobApplicationRepository(jobApplicationDataSource);
@@ -116,6 +111,10 @@ public final class AppContext {
 
     public JobSeekerRepository getSeekerHomeRepository() {
         return seekerHomeRepository;
+    }
+
+    public EmployerRepository employerRepository() {
+        return employerRepository;
     }
 
     // ---- raw data sources ----

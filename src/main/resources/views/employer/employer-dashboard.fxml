@@ -47,7 +47,7 @@
 
                   <Region prefHeight="24.0" prefWidth="63.0" />
 
-                  <Label styleClass="m3-small" text="Company name - manage jobs belonging to your company ">
+                  <Label fx:id="dashboardSubtitleLabel" styleClass="m3-small" text="Company name - manage jobs belonging to your company ">
 
                   </Label>
 
@@ -61,7 +61,7 @@
 
                   <Region prefHeight="24.0" prefWidth="63.0" />
 
-                  <Label styleClass="m3-heading text-primary" text="Company name ">
+                  <Label fx:id="companyNameHeadingLabel" styleClass="m3-heading text-primary" text="Company name ">
 
                   </Label>
 
@@ -95,19 +95,19 @@
 
                   <Region prefHeight="24.0" prefWidth="63.0" />
 
-                  <Button mnemonicParsing="false" prefHeight="29.0" prefWidth="105.0" styleClass="btn-outline" text="Active jobs">
+                   <Button fx:id="active_job" onAction="#handleActiveJobs" mnemonicParsing="false" prefHeight="29.0" prefWidth="105.0" styleClass="btn-outline" text="Active jobs">
 
                   </Button>
 
                   <Region prefHeight="25.0" prefWidth="12.0" />
 
-                  <Button mnemonicParsing="false" styleClass="btn-outline" text="Draft jobs">
+                   <Button fx:id="draft_job" onAction="#handleDraftJobs" mnemonicParsing="false" styleClass="btn-outline" text="Draft jobs">
 
                   </Button>
 
                   <Region prefHeight="25.0" prefWidth="12.0" />
 
-                  <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Closed jobs">
+                   <Button fx:id="closed_job" onAction="#handleClosedJobs" mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Closed jobs">
 
                   </Button>
 
@@ -158,15 +158,15 @@
 
                         </Label>
 
-                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Some Number">
+                         <Label fx:id="publishedJobsLabel" layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="0">
 
-                        </Label>
+                         </Label>
 
-                     </children>
+                      </children>
 
-                  </Pane>
+                   </Pane>
 
-                  <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card" GridPane.columnIndex="1">
+                   <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card" GridPane.columnIndex="1">
 
                      <GridPane.margin>
 
@@ -180,15 +180,15 @@
 
                         </Label>
 
-                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Some Number">
+                         <Label fx:id="totalApplicantsLabel" layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="0">
 
-                        </Label>
+                         </Label>
 
-                     </children>
+                      </children>
 
-                  </Pane>
+                   </Pane>
 
-                  <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card" GridPane.columnIndex="2">
+                   <Pane prefHeight="132.0" maxWidth="Infinity" styleClass="card" GridPane.columnIndex="2">
 
                      <GridPane.margin>
 
@@ -202,7 +202,7 @@
 
                         </Label>
 
-                        <Label layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Assigned by Admin">
+                         <Label fx:id="companyAccessLabel" layoutX="23.0" layoutY="39.0" prefHeight="37.0" prefWidth="270.0" text="Assigned by Admin">
 
                         </Label>
 
