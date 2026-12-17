@@ -6,34 +6,37 @@
 
 <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.jobportal.desktop.user.controller.seeker.FindJobController">
-    <content>
-        <VBox spacing="18">
-            <padding>
-                <Insets top="24" right="40" bottom="24" left="40"/>
-            </padding>
+    <VBox spacing="18">
+        <padding>
+            <Insets top="24" right="40" bottom="24" left="40"/>
+        </padding>
 
-            <Label text="Find your next role" styleClass="page-title"/>
-            <Label text="Explore opportunities that fit your skills and ambitions." styleClass="muted"/>
+        <Label text="Find your next role" styleClass="page-title"/>
+        <Label text="Explore opportunities that fit your skills and ambitions." styleClass="muted"/>
 
-            <HBox spacing="12" alignment="CENTER_LEFT">
-                <TextField fx:id="searchField" promptText="Search by job title or company name" styleClass="search-field"
-                           HBox.hgrow="ALWAYS" onAction="#onSearch"/>
-                <Button text="Search" styleClass="btn-primary" onAction="#onSearch"/>
-                <Button text="Clear all" styleClass="btn-outline" onAction="#onClear"/>
-            </HBox>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by job title or company name" styleClass="search-field"
+                       HBox.hgrow="ALWAYS" onAction="#onSearch"/>
+            <Button text="Search" styleClass="btn-primary" onAction="#onSearch"/>
+            <Button text="Clear all" styleClass="btn-outline" onAction="#onClear"/>
+        </HBox>
 
-            <HBox spacing="20" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
+        <HBox spacing="20" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
 
-                <fx:include fx:id="filtersSidebar" source="filters-sidebar.fxml"/>
+            <fx:include fx:id="filtersSidebar" source="filters-sidebar.fxml"/>
 
-                <VBox spacing="12" HBox.hgrow="ALWAYS">
-                    <Label fx:id="resultsLabel" text="Open roles · Most recent first" styleClass="muted-small"/>
-                    <ListView fx:id="jobsList" VBox.vgrow="ALWAYS"
-                              style="-fx-background-color: transparent; -fx-padding: 0;"/>
-                </VBox>
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label fx:id="resultsLabel" text="Open roles" styleClass="muted-small"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Sort by" styleClass="muted-small"/>
+                    <ComboBox fx:id="sortBox" styleClass="input-combo" prefWidth="170"/>
+                </HBox>
+                <ListView fx:id="jobsList" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: transparent; -fx-padding: 0;"/>
+            </VBox>
 
-            </HBox>
+        </HBox>
 
-        </VBox>
-    </content>
+    </VBox>
 </ScrollPane>
