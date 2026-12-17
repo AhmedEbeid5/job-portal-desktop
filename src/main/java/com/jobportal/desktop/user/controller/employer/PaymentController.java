@@ -3,155 +3,104 @@ package com.jobportal.desktop.user.controller.employer;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.models.CardPayment;
-import com.jobportal.desktop.models.Job;
-import com.jobportal.desktop.models.Payment;
-import com.jobportal.desktop.models.PaymentStatus;
-import com.jobportal.desktop.models.User;
-import com.jobportal.desktop.models.WalletPayment;
+import com.jobportal.desktop.models.*;
+import com.jobportal.desktop.user.repository.EmployerRepository;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 
 import java.math.BigDecimal;
 
 public class PaymentController {
 
-    private static final BigDecimal FEATURED_FEE = new BigDecimal("1500.00");
-    private static final String CURRENCY = "EGP";
-    private static long nextPaymentId = 104L;
+    private static final BigDecimal FEATURED_FEE = new BigDecimal("49.00");
+    private static final String CURRENCY = "USD";
 
     @FXML private Label subtitleLabel;
-    @FXML private ToggleGroup methodGroup;
     @FXML private RadioButton cardRadio;
-    @FXML private RadioButton walletRadio;
-    @FXML private VBox cardFieldsBox;
+    @FXML private HBox cardFieldsBox;
     @FXML private TextField cardholderField;
-    @FXML private TextField cardNumberField;
-    @FXML private TextField cardExpiryField;
-    @FXML private TextField cardCvvField;
+    @FXML private TextField lastFourField;
     @FXML private HBox walletFieldsBox;
     @FXML private ComboBox<String> walletProviderCombo;
     @FXML private TextField walletNumberField;
     @FXML private Label jobTitleLabel;
     @FXML private Label jobMetaLabel;
 
+    private final EmployerRepository repository;
     private Job targetJob;
+
+    public PaymentController(EmployerRepository repository) {
+        this.repository = repository;
+    }
 
     @FXML
     private void initialize() {
-        Object data = Router.getData();
-        if (data instanceof Job job) {
-            targetJob = job;
-        } else {
-            targetJob = new Job();
-            targetJob.setTitle("Product designer · New role");
-            targetJob.setLocation("Washington, DC");
-            targetJob.setWorkType("Hybrid");
-        }
+        targetJob = (Job) Router.getData();
+        String company = repository.getCurrentCompany(currentUser())
+                .map(Company::getName).orElse("your company");
 
-        String title = targetJob.getTitle() != null ? targetJob.getTitle() : "New Job Listing";
-        jobTitleLabel.setText(title);
-        subtitleLabel.setText("Complete payment to publish " + title + " as Featured.");
-
-        String location = targetJob.getLocation() != null ? targetJob.getLocation() : "Remote";
-        String workType = targetJob.getWorkType() != null ? targetJob.getWorkType() : "Full-time";
-        jobMetaLabel.setText(location + " · " + workType);
-
+        jobTitleLabel.setText(targetJob.getTitle());
+        jobMetaLabel.setText(company + " · " + targetJob.getLocation() + " · " + targetJob.getWorkType());
+        subtitleLabel.setText("Complete payment to publish " + targetJob.getTitle()
+                + " as Featured for " + company + ".");
         handleMethodChange();
     }
 
     @FXML
     private void handleMethodChange() {
-        boolean isCard = cardRadio.isSelected();
-        cardFieldsBox.setVisible(isCard);
-        cardFieldsBox.setManaged(isCard);
-        walletFieldsBox.setVisible(!isCard);
-        walletFieldsBox.setManaged(!isCard);
+        boolean card = cardRadio.isSelected();
+        cardFieldsBox.setVisible(card);
+        cardFieldsBox.setManaged(card);
+        walletFieldsBox.setVisible(!card);
+        walletFieldsBox.setManaged(!card);
     }
 
     @FXML
     private void handleBack() {
-        Router.goTo(Screens.EMPLOYER_CREATE_JOB);
+        Job job = targetJob;
+        Router.<CreateJobController>goTo(Screens.EMPLOYER_CREATE_JOB, c -> c.prefill(job));
     }
 
     @FXML
     private void handlePay() {
-        User payer = Router.context().isSignedIn() ? Router.context().currentUser() : null;
-        long paymentId = nextPaymentId++;
-
+        long id = repository.nextPaymentId();
         Payment payment;
-        boolean inputsValid;
-        String errorMessage;
+        String error;
 
         if (cardRadio.isSelected()) {
-            String holder = cardholderField.getText() != null ? cardholderField.getText().trim() : "";
-            String digits = cardNumberField.getText() != null
-                    ? cardNumberField.getText().replaceAll("[\\s-]", "")
-                    : "";
-            String expiry = cardExpiryField.getText() != null ? cardExpiryField.getText().trim() : "";
-            String cvv = cardCvvField.getText() != null ? cardCvvField.getText().trim() : "";
-
-            boolean validCardNumber = digits.matches("\\d{16}");
-            boolean validExpiry = expiry.matches("(0[1-9]|1[0-2])/\\d{2}");
-            boolean validCvv = cvv.matches("\\d{3,4}");
-            inputsValid = !holder.isEmpty() && validCardNumber && validExpiry && validCvv;
-
-            String lastFour = validCardNumber ? digits.substring(12) : "****";
-            payment = new CardPayment(
-                    paymentId,
-                    payer,
-                    targetJob,
-                    FEATURED_FEE,
-                    CURRENCY,
-                    holder,
-                    lastFour
-            );
-            errorMessage = "Invalid card details. Enter cardholder name, 16-digit card number, expiry (MM/YY), and CVV.";
+            String digits = lastFourField.getText().trim();
+            payment = new CardPayment(id, currentUser(), targetJob, FEATURED_FEE, CURRENCY,
+                    cardholderField.getText().trim(), digits.matches("\\d{4}") ? digits : "****");
+            error = "Invalid card details or payment declined. Check details and try again.";
         } else {
-            String provider = walletProviderCombo.getValue() != null ? walletProviderCombo.getValue() : "";
-            String number = walletNumberField.getText() != null ? walletNumberField.getText().trim() : "";
-            inputsValid = !provider.isEmpty() && number.matches("\\d{10,15}");
-            payment = new WalletPayment(
-                    paymentId,
-                    payer,
-                    targetJob,
-                    FEATURED_FEE,
-                    CURRENCY,
-                    provider,
-                    number
-            );
-            errorMessage = "Invalid wallet details. Choose a wallet provider and enter a valid mobile number (11 digits).";
+            payment = new WalletPayment(id, currentUser(), targetJob, FEATURED_FEE, CURRENCY,
+                    walletProviderCombo.getValue(), walletNumberField.getText().trim());
+            error = "Invalid wallet details or payment declined. Check details and try again.";
         }
 
-        boolean success = inputsValid && payment.processPayment();
-        if (!success) {
-            payment.setStatus(PaymentStatus.FAILED);
-        }
+        boolean paid = payment.processPayment();
+        repository.savePayment(payment);
 
-        if (success) {
-            String receiptId = "RCT-2026-" + paymentId;
-            PaymentDialogController dialog = DialogHelper.show(
-                    Screens.PAYMENT_COMPLETED_DIALOG,
-                    c -> c.setPaymentData(payment, receiptId, null)
-            );
-            if (dialog.shouldGoToOverview()) {
-                Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, (Object) null);
-            }
+        if (paid) {
+            // save before the dialog, so closing it can't lead to paying twice
+            Job saved = repository.saveDraft(currentUser(), targetJob);
+            repository.updateJobStatus(currentUser(), saved.getId(), "ACTIVE");
+            DialogHelper.<PaymentDialogController>show(Screens.PAYMENT_COMPLETED_DIALOG,
+                    c -> c.setPaymentData(payment, "RCT-2026-" + id, null));
+            Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, saved);
         } else {
-            PaymentDialogController dialog = DialogHelper.show(
-                    Screens.PAYMENT_FAILED_DIALOG,
-                    c -> c.setPaymentData(payment, null, errorMessage)
-            );
+            PaymentDialogController dialog = DialogHelper.show(Screens.PAYMENT_FAILED_DIALOG,
+                    c -> c.setPaymentData(payment, null, error));
             if (dialog.shouldGoToOverview()) {
                 targetJob.setFeatured(false);
-                Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, (Object) null);
+                Job saved = repository.saveDraft(currentUser(), targetJob);
+                Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, saved);
             }
         }
+    }
+
+    private User currentUser() {
+        return Router.context().currentUser();
     }
 }

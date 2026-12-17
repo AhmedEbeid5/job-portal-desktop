@@ -1,8 +1,9 @@
 package com.jobportal.desktop.user.controller.employer;
 
 import com.jobportal.desktop.models.Payment;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 
 public class PaymentDialogController {
@@ -13,59 +14,34 @@ public class PaymentDialogController {
     @FXML private Label jobLabel;
     @FXML private Label methodLabel;
     @FXML private Label amountLabel;
-    @FXML private Button continueButton;
-    @FXML private Button tryAgainButton;
-    @FXML private Button saveRegularButton;
 
-    private boolean shouldGoToOverview = false;
+    private boolean goToOverview;
 
     public void setPaymentData(Payment payment, String receiptId, String errorMessage) {
-        String jobTitle = (payment.getJob() != null && payment.getJob().getTitle() != null)
-                ? payment.getJob().getTitle()
-                : "Product designer · New role";
+        String title = payment.getJob().getTitle();
+        jobLabel.setText(title);
+        methodLabel.setText(payment.getPaymentMethod());
+        amountLabel.setText(payment.getCurrency() + " " + payment.getAmount());
 
-        if (jobLabel != null) {
-            jobLabel.setText(jobTitle);
-        }
-        if (methodLabel != null) {
-            methodLabel.setText(payment.getPaymentMethod());
-        }
-        if (amountLabel != null) {
-            amountLabel.setText(payment.getCurrency() + " " + payment.getAmount());
-        }
-        if (receiptIdLabel != null && receiptId != null) {
+        if (receiptId != null) { // completed dialog
             receiptIdLabel.setText(receiptId);
+            subtitleLabel.setText("Featured payment for " + title + " succeeded.");
         }
-        if (errorMessageLabel != null && errorMessage != null) {
+        if (errorMessage != null) { // failed dialog
             errorMessageLabel.setText(errorMessage);
         }
     }
 
     public boolean shouldGoToOverview() {
-        return shouldGoToOverview;
+        return goToOverview;
     }
 
-    @FXML
-    private void handleContinue() {
-        shouldGoToOverview = true;
-        close(continueButton);
-    }
+    @FXML private void handleContinue(ActionEvent e)    { close(e, true); }
+    @FXML private void handleTryAgain(ActionEvent e)    { close(e, false); }
+    @FXML private void handleSaveRegular(ActionEvent e) { close(e, true); }
 
-    @FXML
-    private void handleTryAgain() {
-        shouldGoToOverview = false;
-        close(tryAgainButton);
-    }
-
-    @FXML
-    private void handleSaveRegular() {
-        shouldGoToOverview = true;
-        close(saveRegularButton);
-    }
-
-    private void close(Button source) {
-        if (source != null && source.getScene() != null) {
-            source.getScene().getWindow().hide();
-        }
+    private void close(ActionEvent e, boolean overview) {
+        goToOverview = overview;
+        ((Node) e.getSource()).getScene().getWindow().hide();
     }
 }

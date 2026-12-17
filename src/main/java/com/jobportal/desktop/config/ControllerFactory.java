@@ -4,12 +4,7 @@ import com.jobportal.desktop.auth.controller.AuthController;
 import com.jobportal.desktop.user.controller.admin.AdminCompaniesController;
 import com.jobportal.desktop.user.controller.admin.AdminContactsController;
 import com.jobportal.desktop.user.controller.admin.FindUserController;
-import com.jobportal.desktop.user.controller.employer.ContactAdmin;
-import com.jobportal.desktop.user.controller.employer.CreateJobController;
-import com.jobportal.desktop.user.controller.employer.EmployerDashboard;
-import com.jobportal.desktop.user.controller.employer.JobApplicants;
-import com.jobportal.desktop.user.controller.employer.JobOverview;
-import com.jobportal.desktop.user.controller.employer.ViewApplicant;
+import com.jobportal.desktop.user.controller.employer.*;
 import com.jobportal.desktop.user.controller.seeker.*;
 
 public final class ControllerFactory {
@@ -47,6 +42,8 @@ public final class ControllerFactory {
             return new ViewApplicant(ctx.employerRepository());
         if (type == ContactAdmin.class)
             return new ContactAdmin(ctx.contactRepository());
+        if (type == PaymentController.class)
+            return new PaymentController(ctx.employerRepository());
 
 
         return noArg(type);   // controllers that need nothing

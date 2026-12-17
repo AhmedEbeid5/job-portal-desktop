@@ -204,12 +204,15 @@ public class EmployerDashboard {
                     return;
                 }
 
-                titleLabel.setText(safe(job.getTitle()));
+                titleLabel.setText(job.getTitle());
 
-                String mode = Boolean.TRUE.equals(job.getRemote()) ? "Remote" : safe(job.getWorkType());
-                String type = safe(job.getJobType());
-                String separator = (!mode.isEmpty() && !type.isEmpty()) ? " · " : "";
-                subtitleLabel.setText(mode + separator + type);
+                String mode = job.getWorkType();
+                String type = job.getJobType();
+                boolean hasMode = mode != null && !mode.isBlank();
+                boolean hasType = type != null && !type.isBlank();
+                subtitleLabel.setText((hasMode ? mode : "")
+                        + (hasMode && hasType ? " · " : "")
+                        + (hasType ? type : ""));
 
                 statusLabel.setText(job.getStatus() != null ? job.getStatus().toUpperCase(Locale.ROOT) : "");
                 applicantsLabel.setText(String.valueOf(applicantsCount(job)));
@@ -255,7 +258,7 @@ public class EmployerDashboard {
         int published = 0;
         int applicants = 0;
         for (Job job : allJobs) {
-            if ("ACTIVE".equalsIgnoreCase(safe(job.getStatus()))) {
+            if ("ACTIVE".equalsIgnoreCase(job.getStatus())) {
                 published++;
             }
             applicants += applicantsCount(job);

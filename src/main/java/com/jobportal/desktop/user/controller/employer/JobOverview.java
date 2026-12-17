@@ -111,16 +111,16 @@ public class JobOverview {
             return;
         }
 
-        String title = firstNonBlank(job.getTitle(), "Untitled job");
+        String title = job.getTitle() != null && !job.getTitle().isBlank()
+                ? job.getTitle()
+                : "Untitled job";
         String company = companyName(job);
-        String workType = safe(job.getWorkType());
-        String jobType = safe(job.getJobType());
-        String modeText = Boolean.TRUE.equals(job.getRemote()) ? "Remote" : workType;
+        String modeText = Boolean.TRUE.equals(job.getRemote()) ? "Remote" : job.getWorkType();
 
         pageTitleLabel.setText(title);
         breadcrumbSubtitleLabel.setText(company + " · Job overview");
         jobTitleCardLabel.setText(title);
-        jobMetaLabel.setText(buildDotSeparated(company, modeText, jobType));
+        jobMetaLabel.setText(buildDotSeparated(company, modeText, job.getJobType()));
 
         int applicants = 0;
         if (job.getId() != null) {
@@ -130,34 +130,37 @@ public class JobOverview {
         salaryValueLabel.setText(formatSalary(job));
         deadlineValueLabel.setText(formatDeadline(job.getApplicationDeadline()));
 
-        String description = safe(job.getDescription());
-        if (!description.isEmpty()) {
+        String description = job.getDescription();
+        if (description != null && !description.isBlank()) {
             aboutRoleLabel.setText(description);
         }
 
-        String experience = safe(job.getExperienceLevel());
+        String experience = job.getExperienceLevel();
         String expLine = buildDotSeparated(
-                safe(job.getCategory()),
-                !experience.isEmpty() ? experience + " experience" : ""
+                job.getCategory(),
+                experience != null && !experience.isBlank() ? experience + " experience" : null
         );
         if (!expLine.isEmpty()) {
             experienceLabel.setText(expLine);
         }
 
-        String requirements = safe(job.getRequirements());
-        if (!requirements.isEmpty()) {
+        String requirements = job.getRequirements();
+        if (requirements != null && !requirements.isBlank()) {
             requirementsLabel.setText("Requirements: " + requirements);
         }
 
-        String benefits = safe(job.getBenefits());
-        if (!benefits.isEmpty()) {
+        String benefits = job.getBenefits();
+        if (benefits != null && !benefits.isBlank()) {
             benefitsLabel.setText("Benefits: " + benefits);
         }
 
         manageNoteLabel.setText(
                 "Status changes preserve all existing applications. You can only manage jobs assigned to " + company + "."
         );
-        renderStatus(safe(job.getStatus()).isEmpty() ? "DRAFT" : job.getStatus());
+
+        String jobStatus = job.getStatus();
+        renderStatus(jobStatus != null && !jobStatus.isBlank() ? jobStatus : "DRAFT");
+
     }
 
     private void showBlankState() {

@@ -1,10 +1,6 @@
 package com.jobportal.desktop.user.repository;
 
-import com.jobportal.desktop.models.Company;
-import com.jobportal.desktop.models.Job;
-import com.jobportal.desktop.models.JobApplication;
-import com.jobportal.desktop.models.JobApplicationStatus;
-import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.models.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,11 +10,6 @@ public interface EmployerRepository {
 
     List<Job> getCompanyJobs(User employer);
 
-    List<Job> getActiveJobs(User employer);
-
-    List<Job> getDraftJobs(User employer);
-
-    List<Job> getClosedJobs(User employer);
 
     Job saveDraft(User employer, Job draft);
 
@@ -32,4 +23,7 @@ public interface EmployerRepository {
 
     Optional<JobApplication> updateApplicantStatus(User employer, Long applicationId,
                                                    JobApplicationStatus status, String notes);
+
+    long nextPaymentId();
+    void savePayment(Payment payment);
 }

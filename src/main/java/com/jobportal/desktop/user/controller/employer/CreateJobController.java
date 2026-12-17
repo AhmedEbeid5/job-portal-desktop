@@ -69,18 +69,19 @@ public class CreateJobController {
             showError(error, true);
             return;
         }
+        if (repository.getCurrentCompany(currentEmployer()).isEmpty()) {
+            showError("Your account is not assigned to a company.", true);
+            return;
+        }
 
         Job job = buildJob();
+
         if (featuredCheck.isSelected()) {
-            Router.goTo(Screens.EMPLOYER_PAYMENT, job);
+            Router.goTo(Screens.EMPLOYER_PAYMENT, job); // payment screen receives the job
             return;
         }
 
         Job saved = repository.saveDraft(currentEmployer(), job);
-        if (saved == null) {
-            showError("Your account is not assigned to a company.", true);
-            return;
-        }
         Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, saved);
     }
 
@@ -167,5 +168,28 @@ public class CreateJobController {
     private String value(ComboBox<String> combo) {
         String value = combo != null ? combo.getValue() : null;
         return value != null ? value : "";
+    }
+    public void prefill(Job job) {
+        jobTitleField.setText(job.getTitle());
+        locationField.setText(job.getLocation());
+        workTypeCombo.setValue(job.getWorkType());
+        jobTypeCombo.setValue(job.getJobType());
+        categoryCombo.setValue(job.getCategory());
+        experienceCombo.setValue(job.getExperienceLevel());
+        minSalaryField.setText(job.getSalaryMin().toPlainString());
+        maxSalaryField.setText(job.getSalaryMax().toPlainString());
+        currencyCombo.setValue(job.getSalaryCurrency());
+        String p = job.getSalaryPeriod(); // saved in lowercase
+        salaryPeriodCombo.setValue(Character.toUpperCase(p.charAt(0)) + p.substring(1));
+        descriptionArea.setText(job.getDescription());
+        requirementsArea.setText(job.getRequirements());
+        benefitsArea.setText(job.getBenefits());
+        featuredCheck.setSelected(job.getFeatured());
+        urgentCheck.setSelected(job.getUrgent());
+        if (job.getApplicationDeadline() != null) {
+            deadlineField.setText(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
+                    .withZone(ZoneId.systemDefault())
+                    .format(job.getApplicationDeadline()));
+        }
     }
 }

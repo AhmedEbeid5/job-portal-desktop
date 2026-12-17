@@ -1,15 +1,7 @@
 package com.jobportal.desktop.user.repository.impl;
 
-import com.jobportal.desktop.data.CompanyDataSource;
-import com.jobportal.desktop.data.JobApplicationDataSource;
-import com.jobportal.desktop.data.JobDataSource;
-import com.jobportal.desktop.data.ProfileDataSource;
-import com.jobportal.desktop.models.Company;
-import com.jobportal.desktop.models.Job;
-import com.jobportal.desktop.models.JobApplication;
-import com.jobportal.desktop.models.JobApplicationStatus;
-import com.jobportal.desktop.models.Profile;
-import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.data.*;
+import com.jobportal.desktop.models.*;
 import com.jobportal.desktop.user.repository.EmployerRepository;
 
 import java.time.Instant;
@@ -24,15 +16,18 @@ public class InMemoryEmployerRepository implements EmployerRepository {
     private final JobDataSource jobDataSource;
     private final JobApplicationDataSource jobApplicationDataSource;
     private final ProfileDataSource profileDataSource;
+    private final PaymentDataSource paymentDataSource;
 
     public InMemoryEmployerRepository(CompanyDataSource companyDataSource,
                                       JobDataSource jobDataSource,
                                       JobApplicationDataSource jobApplicationDataSource,
-                                      ProfileDataSource profileDataSource) {
+                                      ProfileDataSource profileDataSource,
+                                      PaymentDataSource paymentDataSource) {
         this.companyDataSource = companyDataSource;
         this.jobDataSource = jobDataSource;
         this.jobApplicationDataSource = jobApplicationDataSource;
         this.profileDataSource = profileDataSource;
+        this.paymentDataSource = paymentDataSource;
     }
 
     @Override
@@ -57,21 +52,6 @@ public class InMemoryEmployerRepository implements EmployerRepository {
         List<Job> jobs = jobDataSource.findEmployerJobs(companyId);
         refreshApplicantCounts(jobs);
         return jobs;
-    }
-
-    @Override
-    public List<Job> getActiveJobs(User employer) {
-        return filterByStatus(getCompanyJobs(employer), "ACTIVE");
-    }
-
-    @Override
-    public List<Job> getDraftJobs(User employer) {
-        return filterByStatus(getCompanyJobs(employer), "DRAFT");
-    }
-
-    @Override
-    public List<Job> getClosedJobs(User employer) {
-        return filterByStatus(getCompanyJobs(employer), "CLOSED");
     }
 
     @Override
@@ -178,6 +158,16 @@ public class InMemoryEmployerRepository implements EmployerRepository {
             attachProfile(updated.get());
         }
         return updated;
+    }
+
+    @Override
+    public long nextPaymentId() {
+        return paymentDataSource.nextId();
+    }
+
+
+    @Override public void savePayment(Payment payment) {
+        paymentDataSource.save(payment);
     }
 
     private List<Job> filterByStatus(List<Job> jobs, String status) {
