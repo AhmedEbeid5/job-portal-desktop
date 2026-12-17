@@ -97,11 +97,10 @@
         <!-- Column header (same widths as the cells) -->
         <GridPane style="-fx-background-color:#f8fafc; -fx-background-radius:8;">
             <columnConstraints>
-                <ColumnConstraints percentWidth="32" />
-                <ColumnConstraints percentWidth="16" />
-                <ColumnConstraints percentWidth="22" />
-                <ColumnConstraints percentWidth="14" />
-                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="38" />
+                <ColumnConstraints percentWidth="18" />
+                <ColumnConstraints percentWidth="24" />
+                <ColumnConstraints percentWidth="20" />
             </columnConstraints>
 
             <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Job title" GridPane.columnIndex="0" />

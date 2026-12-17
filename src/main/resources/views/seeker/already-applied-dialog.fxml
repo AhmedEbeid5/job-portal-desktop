@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600" xmlns:fx="http://javafx.com/fxml"
+<VBox spacing="20" styleClass="seeker-dialog-card" prefWidth="600" maxWidth="600" maxHeight="-Infinity" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.jobportal.desktop.user.controller.seeker.AlreadyAppliedController">
 
         <Label text="You’ve already applied" styleClass="seeker-dialog-title"/>

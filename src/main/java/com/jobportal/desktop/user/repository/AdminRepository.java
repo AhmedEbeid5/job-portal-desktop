@@ -12,6 +12,8 @@ public interface AdminRepository {
 
     public List<Company> getCompanins ();
 
+    Optional<Company> getCompanyWithJobs(Long id);
+
     boolean deleteCompany(Long id);
 
     List<User> findUsers(String emailQuery);

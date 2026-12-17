@@ -36,10 +36,21 @@ public final class CompanyLogo {
                 clip.setArcHeight(size / 2);
                 iv.setClip(clip);
 
+                box.getChildren().add(iv);
+
                 img.errorProperty().addListener((o, was, failed) -> {
                     if (failed) box.getChildren().remove(iv);   // fall back to initials
                 });
-                box.getChildren().add(iv);
+                img.progressProperty().addListener((o, oldP, p) -> {
+                    if (p.doubleValue() == 1.0 && !img.isError()) {
+                        box.getChildren().remove(initials);
+                    }
+                });
+                if (img.isError()) {
+                    box.getChildren().remove(iv);
+                } else if (img.getProgress() == 1.0) {
+                    box.getChildren().remove(initials);
+                }
             } catch (IllegalArgumentException ignored) {
                 // invalid URL -> initials only
             }

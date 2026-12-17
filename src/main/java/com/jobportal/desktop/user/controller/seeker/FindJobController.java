@@ -19,7 +19,6 @@ public class FindJobController {
     private final JobSeekerRepository repository;
 
     @FXML private TextField searchField;
-    @FXML private Label resultsLabel;
     @FXML private ListView<Job> jobsList;
     @FXML private FiltersSidebarController filtersSidebarController;   // fx:id "filtersSidebar" + "Controller"
 
@@ -69,7 +68,11 @@ public class FindJobController {
     }
 
     private void onView(Job job) {
-        Router.goTo(Screens.JOB_DETAILS, job);
+        if ("CLOSED".equals(job.getStatus())) {
+            Router.goTo(Screens.JOB_DETAILS_CLOSED, job);
+        } else {
+            Router.goTo(Screens.JOB_DETAILS, job);
+        }
     }
 
     private void onSave(Job job) {
