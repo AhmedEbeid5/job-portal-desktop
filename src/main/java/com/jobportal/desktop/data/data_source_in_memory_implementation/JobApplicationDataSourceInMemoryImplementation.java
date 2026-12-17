@@ -85,6 +85,15 @@ public class JobApplicationDataSourceInMemoryImplementation implements JobApplic
 
     @Override
     public JobApplication save(JobApplication application) {
+        if (application.getId() == null) {
+            long nextId = 1;
+            for (JobApplication existing : applications) {
+                if (existing.getId() >= nextId) {
+                    nextId = existing.getId() + 1;
+                }
+            }
+            application.setId(nextId);
+        }
         applications.add(application);
         return application;
     }

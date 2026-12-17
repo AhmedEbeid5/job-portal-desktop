@@ -136,7 +136,7 @@
                                             <children>
                                                 <Button text="Back to job form" styleClass="btn-outline"
                                                         prefHeight="38.0" onAction="#handleBack" />
-                                                <Button text="Pay USD 49.00 &amp; publish" styleClass="btn-primary"
+                                                <Button text="Pay EGP 1,500.00 &amp; publish" styleClass="btn-primary"
                                                         prefHeight="38.0" onAction="#handlePay" />
                                             </children>
                                         </HBox>
@@ -176,7 +176,7 @@
                                             <children>
                                                 <Label styleClass="field-label" text="Total" />
                                                 <Region HBox.hgrow="ALWAYS" />
-                                                <Label styleClass="section-title" text="USD 49.00" />
+                                                <Label styleClass="section-title" text="EGP 1,500.00" />
                                             </children>
                                         </HBox>
                                     </children>

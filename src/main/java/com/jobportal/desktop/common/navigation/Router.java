@@ -128,9 +128,7 @@ public final class Router {
 
     private static Map<String, String> mapScreenWithTabs(String screen) {
         Map<String, String> tabs = new HashMap<>();
-        if (isOnboarding(screen)) {
-            tabs.put("Browse Jobs", Screens.BROWSE_JOBS);
-        }else if (screen.equals(Screens.ADMIN_COMPANIES) ||
+        if (screen.equals(Screens.ADMIN_COMPANIES) ||
                 screen.equals(Screens.ADMIN_COMPANY_INFO)||
                 screen.equals(Screens.ADMIN_CREATE_COMPANY)||
                 screen.equals(Screens.ADMIN_EDIT_COMPANY) ||
@@ -149,10 +147,13 @@ public final class Router {
                 screen.equals(Screens.SEEKER_PROFILE_EDIT)||
                 screen.equals(Screens.MY_APPLICATIONS) ||
                 screen.equals(Screens.SEEKER_SAVED) ||
-                screen.equals(Screens.APPLICATION_DETAILS)
+                screen.equals(Screens.APPLICATION_DETAILS) ||
+                screen.equals(Screens.SEEKER_HOME) ||
+                screen.equals(Screens.FIND_JOBS) ||
+                screen.equals(Screens.JOB_DETAILS)
         )
         {
-            tabs.put("Discover", Screens.SEEKER_PROFILE_EDIT);
+            tabs.put("Discover", Screens.FIND_JOBS);
             tabs.put("Saved", Screens.SEEKER_SAVED);
             tabs.put("Applications", Screens.MY_APPLICATIONS);
             tabs.put("Profile", Screens.SEEKER_PROFILE);
@@ -220,7 +221,10 @@ public final class Router {
                 screen.equals(Screens.SEEKER_PROFILE_EDIT)||
                 screen.equals(Screens.MY_APPLICATIONS) ||
                 screen.equals(Screens.SEEKER_SAVED) ||
-                screen.equals(Screens.APPLICATION_DETAILS)
+                screen.equals(Screens.APPLICATION_DETAILS) ||
+                screen.equals(Screens.SEEKER_HOME) ||
+                screen.equals(Screens.FIND_JOBS) ||
+                screen.equals(Screens.JOB_DETAILS)
         )
         {
             return userMenu("Job Seeker");

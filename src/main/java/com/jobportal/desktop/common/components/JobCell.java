@@ -26,7 +26,11 @@ public class JobCell extends ListCell<Job> {
     private static String title(Job j)    { return j.getTitle(); }
     private static String type(Job j)     { return j.getJobType(); }   // e.g. Full-time / Remote
     private static String location(Job j) { return j.getLocation(); }
-    private static String salary(Job j)   { return j.getSalaryCurrency() == null ? null : String.valueOf(j.getSalaryCurrency()); }
+    private static String salary(Job j) {
+        if (j.getSalaryMin() == null || j.getSalaryMax() == null) return j.getSalaryCurrency();
+        String cur = j.getSalaryCurrency() == null ? "EGP" : j.getSalaryCurrency();
+        return String.format("%s %,d - %,d / %s", cur, j.getSalaryMin().intValue(), j.getSalaryMax().intValue(), j.getSalaryPeriod() == null ? "year" : j.getSalaryPeriod());
+    }
     // =================================================
 
     @Override

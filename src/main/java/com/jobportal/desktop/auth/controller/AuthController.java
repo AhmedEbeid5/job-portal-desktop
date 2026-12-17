@@ -168,7 +168,7 @@ public class AuthController {
         }else if(loggedInUser.isEmployer()){
             Router.goTo(Screens.EMPLOYER_DASHBOARD);
         }else{
-            Router.goTo(Screens.SEEKER_PROFILE);
+            Router.goTo(Screens.SEEKER_HOME);
         }
 
     }

@@ -56,7 +56,7 @@
 
 .user-menu-popup .menu-item:focused,
 .user-menu-popup .menu-item:hover {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
 }
 
 .user-menu-popup .user-menu-logout .label {

@@ -193,7 +193,7 @@
 
 /* ---------- Inputs ---------- */
 .input {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
     -fx-background-radius: 8;
     -fx-border-color: -fx-border;
     -fx-border-radius: 8;
@@ -221,7 +221,7 @@
 }
 
 .input-icon {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
     -fx-background-radius: 8;
     -fx-border-color: -fx-border;
     -fx-border-radius: 8;
@@ -234,7 +234,7 @@
 }
 
 .input-combo {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
     -fx-background-radius: 8;
     -fx-border-color: -fx-border;
     -fx-border-radius: 8;
@@ -267,7 +267,7 @@
 }
 
 .input-area .content {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
     -fx-background-radius: 8;
     -fx-border-color: -fx-border;
     -fx-border-radius: 8;
@@ -283,7 +283,7 @@
 .page-title   { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -fx-text; }
 
 .table-header {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
     -fx-background-radius: 6;
     -fx-padding: 10 12;
 }
@@ -305,7 +305,7 @@
 .btn-outline,
 .btn-secondary { -fx-background-color: white; -fx-border-color: -fx-border; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: -fx-primary; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 16; -fx-cursor: hand; }
 .btn-outline:hover,
-.btn-secondary:hover { -fx-background-color: #f6f8fc; }
+.btn-secondary:hover { -fx-background-color: #f7f9fd; }
 
 
 
@@ -325,7 +325,7 @@
 }
 
 .detail-info {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
     -fx-background-radius: 6;
     -fx-padding: 12 14;
 }
@@ -580,7 +580,7 @@
 }
 
 .dialog-btn-secondary:hover {
-    -fx-background-color: #f6f8fc;
+    -fx-background-color: #f7f9fd;
 }
 
 .dialog-btn-primary {
@@ -951,6 +951,7 @@
 /* ListView container */
 .list-view.applications-list {
     -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
     -fx-background-insets: 0;
     -fx-padding: 0 12 0 0; /* breathing room before scrollbar */
 }
@@ -958,6 +959,26 @@
 .list-view.applications-list .list-cell {
     -fx-background-color: transparent;
     -fx-padding: 0 0 20 0; /* 20px gap between cards */
+}
+
+.list-view.applications-list .virtual-flow .clipped-container .sheet .list-cell:empty {
+    -fx-background-color: transparent;
+}
+
+.m3-page .list-view {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-background-insets: 0;
+}
+
+.m3-page .list-view .virtual-flow,
+.m3-page .list-view .virtual-flow .clipped-container,
+.m3-page .list-view .virtual-flow .clipped-container .sheet {
+    -fx-background-color: transparent;
+}
+
+.m3-page .list-view .list-cell:empty {
+    -fx-background-color: transparent;
 }
 
 /* Card */

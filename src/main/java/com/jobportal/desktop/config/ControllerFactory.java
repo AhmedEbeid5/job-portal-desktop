@@ -4,7 +4,7 @@ import com.jobportal.desktop.auth.controller.AuthController;
 import com.jobportal.desktop.user.controller.admin.AdminCompaniesController;
 import com.jobportal.desktop.user.controller.admin.AdminContactsController;
 import com.jobportal.desktop.user.controller.admin.FindUserController;
-import com.jobportal.desktop.user.controller.seeker.MyApplicationController;
+import com.jobportal.desktop.user.controller.seeker.*;
 
 public final class ControllerFactory {
     public static Object create(Class<?> type, AppContext ctx) {
@@ -19,6 +19,17 @@ public final class ControllerFactory {
             return new AuthController(ctx.authRepository());
         if (type == FindUserController.class)
             return new FindUserController(ctx.admin());
+        if(type == SeekerHomeController.class)
+            return new SeekerHomeController(ctx.getSeekerHomeRepository());
+        if (type == FindJobController.class)
+            return new FindJobController(ctx.getSeekerHomeRepository());
+        if (type == JobDetailsController.class)
+            return new JobDetailsController(ctx.getSeekerHomeRepository());
+        if (type == ApplyToJobController.class)
+            return new ApplyToJobController(ctx.getSeekerHomeRepository());
+        if (type == SavedJobsController.class)
+            return new SavedJobsController(ctx.getSeekerHomeRepository());
+
 
         return noArg(type);   // controllers that need nothing
     }
