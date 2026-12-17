@@ -32,6 +32,11 @@ public class InMemoryAdminRepository implements AdminRepository {
     }
 
     @Override
+    public Optional<Company> getCompanyWithJobs(Long id) {
+        return companyDataSource.findWithJobsById(id);
+    }
+
+    @Override
     public boolean deleteCompany(Long id) {
         return companyDataSource.deleteById(id);
     }

@@ -15,6 +15,7 @@ import javafx.scene.control.*;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.jobportal.desktop.common.components.CompanyLogo;
 import com.jobportal.desktop.common.navigation.Router;
@@ -287,33 +288,44 @@ public class AdminCompaniesController {
     // ================= DETAILS =================
     private void initDetails() {
         if (Router.getData() instanceof Company c) {
-            current = c;
-            bind(c);
+            Company loaded = c;
+            if (c.getId() != null) {
+                Optional<Company> fromRepo = adminRepository.getCompanyWithJobs(c.getId());
+                if (fromRepo.isPresent()) {
+                    loaded = fromRepo.get();
+                }
+            }
+            current = loaded;
+            bind(loaded);
 
             jobsList.setItems(FXCollections.observableArrayList(
-                    c.getJobs() == null ? List.of() : c.getJobs()));
-            jobsList.setCellFactory(lv -> new JobCell(this::openJob));
+                    loaded.getJobs() == null ? List.of() : loaded.getJobs()));
+            jobsList.setCellFactory(lv -> new JobCell());
             jobsList.setPlaceholder(new Label("No jobs posted yet"));
             jobsList.setSelectionModel(null);
         }
-    }
-    private void openJob(Job j) {
-        // navigate to the job details screen
     }
 
     private void bind(Company c) {
         pageTitleLabel.setText(c.getName());
         nameLabel.setText(c.getName());
-        metaLabel.setText(join(" · ", c.getIndustry(), c.getLocations()));
+        metaLabel.setText(join(" - ", c.getIndustry(), c.getLocations()));
         descriptionLabel.setText(orDash(c.getDescription()));
 
-        int jobs = c.getJobs() == null ? 0 : c.getJobs().size();
-        activeJobsChip.setText("Active jobs " + jobs);
+        int activeJobs = 0;
+        if (c.getJobs() != null) {
+            for (Job job : c.getJobs()) {
+                if (job.getStatus() != null && "ACTIVE".equalsIgnoreCase(job.getStatus())) {
+                    activeJobs++;
+                }
+            }
+        }
+        activeJobsChip.setText("Active jobs " + activeJobs);
 
         sizeLabel.setText(orDash(c.getSize()));
-        foundedLabel.setText(c.getFounded() == null ? "—" : String.valueOf(c.getFounded()));
-        employeesLabel.setText(c.getEmployees() == null ? "—" : c.getEmployees() + " employees");
-        ratingLabel.setText(c.getRating() == null ? "—" : c.getRating() + " / 5");
+        foundedLabel.setText(c.getFounded() == null ? "-" : String.valueOf(c.getFounded()));
+        employeesLabel.setText(c.getEmployees() == null ? "-" : c.getEmployees() + " employees");
+        ratingLabel.setText(c.getRating() == null ? "-" : c.getRating() + " / 5");
         websiteLabel.setText(orDash(c.getWebsite()));
 
         logoBox.getChildren().setAll(CompanyLogo.create(c, 56));
@@ -350,13 +362,13 @@ public class AdminCompaniesController {
 
     // ================= helpers =================
     private static String orDash(String s) {
-        return (s == null || s.isBlank()) ? "—" : s;
+        return (s == null || s.isBlank()) ? "-" : s;
     }
 
     private static String join(String sep, String... parts) {
         List<String> ok = new ArrayList<>();
         for (String p : parts) if (p != null && !p.isBlank()) ok.add(p);
-        return ok.isEmpty() ? "—" : String.join(sep, ok);
+        return ok.isEmpty() ? "-" : String.join(sep, ok);
     }
 
     private void loadCompanies() {

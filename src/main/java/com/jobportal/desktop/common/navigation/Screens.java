@@ -26,6 +26,7 @@ public final class Screens {
     public static final String SIGN_IN_REQUIRED_DIALOG = "/views/seeker/sign-in-required-dialog.fxml";
     public static final String EXPERIENCE_LEVEL_DIALOG = "/views/seeker/experience-level-dialog.fxml";
 
+
     public static final String ADMIN_FIND_USER = "/views/admin/find-user.fxml";
     public static final String PROMOTE_DIALOG = "/views/admin/promote-dialog.fxml";
     public static final String ASSIGN_DIALOG  = "/views/admin/assign-dialog.fxml";

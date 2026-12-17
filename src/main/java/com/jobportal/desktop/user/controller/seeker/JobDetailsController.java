@@ -69,7 +69,7 @@ public class JobDetailsController {
         fillBullets(benefitsList, job.getBenefits());
 
         showBadges();
-        salaryLabel.setText(String.format("%,d - %,d", job.getSalaryMin().intValue(), job.getSalaryMax().intValue()));
+        salaryLabel.setText(String.format("$%,d–$%,d", job.getSalaryMin().intValue(), job.getSalaryMax().intValue()));
         salaryUnit.setText(job.getSalaryCurrency() + " / " + job.getSalaryPeriod());
         companyLabel.setText(company);
         workTypeLabel.setText(job.getLocation() + " · " + job.getWorkType() + " work type");
@@ -144,14 +144,14 @@ public class JobDetailsController {
         }
 
         JobApplication existing = repository.findApplication(Router.context().currentUser(), job);
-//        if (existing != null) {
-//            DialogHelper.show(Screens.ALREADY_APPLIED_DIALOG,
-//                    (AlreadyAppliedController controller) -> controller.setApplication(existing));
-//            return;
-//        }
-//
-//        DialogHelper.show(Screens.APPLY_DIALOG,
-//                (ApplyToJobController controller) -> controller.setJob(job));
+        if (existing != null) {
+            DialogHelper.show(Screens.ALREADY_APPLIED_DIALOG,
+                    (AlreadyAppliedController  controller) -> controller.setApplication(existing));
+            return;
+        }
+
+        DialogHelper.show(Screens.APPLY_DIALOG,
+                (ApplyToJobController controller) -> controller.setJob(job));
     }
 
     private void onSave() {
