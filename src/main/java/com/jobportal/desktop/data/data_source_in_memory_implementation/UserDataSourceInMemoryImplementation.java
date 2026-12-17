@@ -15,11 +15,11 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     private final List<User> users = new ArrayList<>();
 
     public UserDataSourceInMemoryImplementation() {
-        users.add(user(1L, "System Admin", "admin@jobportal.com", "10000000001", "ROLE_ADMIN", null, null));
-        users.add(user(2L, "Sarah Chen", "sarah.chen@techcorp.com", "10000000002", "ROLE_EMPLOYER", 1L, "TechCorp Inc."));
-        users.add(user(3L, "Ahmed Ebeid", "ahmed.ebeid@example.com", "01012345678", "ROLE_JOB_SEEKER", null, null));
-        users.add(user(4L, "Mona Hassan", "mona.hassan@example.com", "01087654321", "ROLE_JOB_SEEKER", null, null));
-        users.add(user(5L, "David Kim", "david.kim@figma.com", "10000000005", "ROLE_EMPLOYER", 30L, "Figma"));
+        users.add(user(1L, "System Admin", "admin@jobportal.com", "10000000001", Role.ROLE_ADMIN, null, null, "password123"));
+        users.add(user(2L, "Sarah Chen", "sarah.chen@techcorp.com", "10000000002", Role.ROLE_EMPLOYER, 1L, "TechCorp Inc.", "password123"));
+        users.add(user(3L, "Ahmed Ebeid", "ahmed.ebeid@example.com", "01012345678", Role.ROLE_JOB_SEEKER, null, null, "password123"));
+        users.add(user(4L, "Mona Hassan", "mona.hassan@example.com", "01087654321", Role.ROLE_JOB_SEEKER, null, null, "password123"));
+        users.add(user(5L, "David Kim", "david.kim@figma.com", "10000000005", Role.ROLE_EMPLOYER, 30L, "Figma", "password123"));
     }
 
     @Override
@@ -70,10 +70,10 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     }
 
     @Override
-    public Optional<User> updateRole(Long userId, String role) {
+    public Optional<User> updateRole(Long userId, Role role) {
         Optional<User> result = findById(userId);
         if (result.isPresent()) {
-            result.get().setRole(role(role));
+            result.get().setRole(role);
         }
         return result;
     }
@@ -92,17 +92,23 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
 
     @Override
     public User save(User user) {
+        user.setId(users.isEmpty() ? 1L : users.getLast().getId() + 1);
+        user.setCreatedAt(Instant.now());
+        user.setCreatedBy("SYSTEM");
         users.add(user);
         return user;
     }
 
-    private User user(long id, String name, String email, String mobileNumber, String roleName, Long companyId, String companyName) {
+
+    //
+    private User user(long id, String name, String email, String mobileNumber, Role role, Long companyId, String companyName, String password) {
         User user = new User();
         user.setId(id);
         user.setName(name);
+        user.setPasswordHash(password);
         user.setEmail(email);
         user.setMobileNumber(mobileNumber);
-        user.setRole(role(roleName));
+        user.setRole(role);
         user.setCreatedAt(createdAt);
         user.setCreatedBy("SYSTEM");
 
@@ -115,9 +121,5 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
         return user;
     }
 
-    private Role role(String name) {
-        Role role = new Role();
-        role.setName(name);
-        return role;
-    }
+
 }

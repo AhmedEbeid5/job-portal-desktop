@@ -8,7 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 
-public class ContactController {
+public class SeekerContactController {
 
     @FXML private TextField sebjectTextField;
     @FXML private TextField messageTextField;

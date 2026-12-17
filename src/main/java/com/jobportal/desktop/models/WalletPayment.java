@@ -1,7 +1,6 @@
 package com.jobportal.desktop.models;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 
 public class WalletPayment extends Payment {
     private String walletProvider;
@@ -23,19 +22,10 @@ public class WalletPayment extends Payment {
     }
 
     @Override
-    public boolean processPayment() {
+    protected boolean hasValidPaymentDetails() {
         boolean validProvider = walletProvider != null && !walletProvider.isBlank();
         boolean validNumber = walletNumber != null && walletNumber.matches("\\d{10,15}");
-        if (!hasValidAmount() || !validProvider || !validNumber) {
-            setStatus(PaymentStatus.FAILED);
-            return false;
-        }
-        setStatus(PaymentStatus.COMPLETED);
-        setPaidAt(Instant.now());
-        if (getJob() != null) {
-            getJob().setFeatured(true);
-        }
-        return true;
+        return validProvider && validNumber;
     }
 
     @Override

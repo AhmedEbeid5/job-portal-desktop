@@ -2,8 +2,8 @@ package com.jobportal.desktop.common.navigation;
 
 public final class Screens {
     public static final String SIGN_IN     = "/views/auth/login.fxml";
-    public static final String BROWSE_JOBS = "/views/seeker/BrowseJobs.fxml";
-    public static final String MY_PROFILE  = "/views/seeker/MyProfile.fxml";
+    public static final String BROWSE_JOBS = "/views/seeker/browse-jobs.fxml";
+    public static final String MY_PROFILE  = "/views/seeker/seeker-profile.fxml";
     public static final String ON_BOARDING  = "/views/auth/on-boarding.fxml";
     public static final String ON_BOARDING1  = "/views/auth/on-boarding1.fxml";
     public static final String ON_BOARDING2  = "/views/auth/on-boarding2.fxml";
@@ -12,18 +12,19 @@ public final class Screens {
     public static final String SEEKER_SIGN_UP = "/views/auth/seeker-sign-up.fxml";
     public static final String SEEKER_SIGN_UP_STEP2 = "/views/auth/filling-details.fxml";
 
-    public static final String SEEKER_HOME = "/views/seeker/JobSeekerHome.fxml";
-    public static final String FIND_JOBS = "/views/seeker/FindJobs.fxml";
-    public static final String SEARCH_RESULTS = "/views/seeker/SearchResults.fxml";
-    public static final String NO_MATCHING_JOBS = "/views/seeker/NoMatchingJobs.fxml";
-    public static final String JOB_DETAILS = "/views/seeker/JobDetails.fxml";
-    public static final String JOB_DETAILS_SEEKER = "/views/seeker/JobDetailsSeeker.fxml";
-    public static final String JOB_DETAILS_CLOSED = "/views/seeker/JobDetailsClosed.fxml";
-    public static final String APPLY_DIALOG = "/views/seeker/ApplyToJobDialog.fxml";
-    public static final String APPLICATION_SENT_DIALOG = "/views/seeker/ApplicationSentDialog.fxml";
-    public static final String ALREADY_APPLIED_DIALOG = "/views/seeker/AlreadyAppliedDialog.fxml";
-    public static final String SIGN_IN_REQUIRED_DIALOG = "/views/seeker/SignInRequiredDialog.fxml";
-    public static final String EXPERIENCE_LEVEL_DIALOG = "/views/seeker/ExperienceLevelDialog.fxml";
+    public static final String SEEKER_HOME = "/views/seeker/job-seeker-home.fxml";
+    public static final String FIND_JOBS = "/views/seeker/find-jobs.fxml";
+    public static final String FILTERS_SIDEBAR = "/views/seeker/filters-sidebar.fxml";
+    public static final String SEARCH_RESULTS = "/views/seeker/search-results.fxml";
+    public static final String NO_MATCHING_JOBS = "/views/seeker/no-matching-jobs.fxml";
+    public static final String JOB_DETAILS = "/views/seeker/job-details.fxml";
+    public static final String JOB_DETAILS_SEEKER = "/views/seeker/job-details-seeker.fxml";
+    public static final String JOB_DETAILS_CLOSED = "/views/seeker/job-details-closed.fxml";
+    public static final String APPLY_DIALOG = "/views/seeker/apply-to-job-dialog.fxml";
+    public static final String APPLICATION_SENT_DIALOG = "/views/seeker/application-sent-dialog.fxml";
+    public static final String ALREADY_APPLIED_DIALOG = "/views/seeker/already-applied-dialog.fxml";
+    public static final String SIGN_IN_REQUIRED_DIALOG = "/views/seeker/sign-in-required-dialog.fxml";
+    public static final String EXPERIENCE_LEVEL_DIALOG = "/views/seeker/experience-level-dialog.fxml";
 
     public static final String ADMIN_FIND_USER = "/views/admin/find-user.fxml";
     public static final String PROMOTE_DIALOG = "/views/admin/promote-dialog.fxml";

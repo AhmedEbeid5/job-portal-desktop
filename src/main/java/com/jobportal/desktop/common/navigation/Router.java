@@ -6,11 +6,14 @@ import com.jobportal.desktop.config.ControllerFactory;
 import com.jobportal.desktop.config.ThemeConfig;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -20,12 +23,25 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Consumer;
 
 public final class Router {
     private static Scene scene;
     private static Object navigationData;
     private static final BorderPane shell = new BorderPane();
+    private static final Set<String> EMPLOYER_SCREENS = Set.of(
+            Screens.EMPLOYER_ACCESS,
+            Screens.EMPLOYER_CREATE_JOB,
+            Screens.EMPLOYER_DASHBOARD,
+            Screens.EMPLOYER_JOB_OVERVIEW,
+            Screens.EMPLOYER_JOB_APPLICANTS,
+            Screens.EMPLOYER_CONTACT,
+            Screens.UPDATE_STATUS,
+            Screens.NOTES_STATUS,
+            Screens.EMPLOYER_VIEW_APPLICANT,
+            Screens.EMPLOYER_PAYMENT
+    );
     private static AppContext ctx;
 
     private Router() {}
@@ -75,7 +91,7 @@ public final class Router {
     private static FXMLLoader loader(String fxmlPath) {
         FXMLLoader loader = new FXMLLoader(
                 Objects.requireNonNull(Router.class.getResource(fxmlPath)));
-        loader.setControllerFactory(type -> ControllerFactory.create(fxmlPath, type, context()));
+        loader.setControllerFactory(type -> ControllerFactory.create(type, context()));
         return loader;
     }
 
@@ -106,11 +122,13 @@ public final class Router {
                 || screen.equals(Screens.ON_BOARDING3);
     }
 
+    private static boolean isEmployerScreen(String screen) {
+        return EMPLOYER_SCREENS.contains(screen);
+    }
+
     private static Map<String, String> mapScreenWithTabs(String screen) {
         Map<String, String> tabs = new HashMap<>();
-        if (isOnboarding(screen)) {
-            tabs.put("Browse Jobs", Screens.BROWSE_JOBS);
-        }else if (screen.equals(Screens.ADMIN_COMPANIES) ||
+        if (screen.equals(Screens.ADMIN_COMPANIES) ||
                 screen.equals(Screens.ADMIN_COMPANY_INFO)||
                 screen.equals(Screens.ADMIN_CREATE_COMPANY)||
                 screen.equals(Screens.ADMIN_EDIT_COMPANY) ||
@@ -129,26 +147,19 @@ public final class Router {
                 screen.equals(Screens.SEEKER_PROFILE_EDIT)||
                 screen.equals(Screens.MY_APPLICATIONS) ||
                 screen.equals(Screens.SEEKER_SAVED) ||
-                screen.equals(Screens.APPLICATION_DETAILS)
+                screen.equals(Screens.APPLICATION_DETAILS) ||
+                screen.equals(Screens.SEEKER_HOME) ||
+                screen.equals(Screens.FIND_JOBS) ||
+                screen.equals(Screens.JOB_DETAILS)
         )
         {
-            tabs.put("Discover", Screens.SEEKER_PROFILE_EDIT);
+            tabs.put("Discover", Screens.FIND_JOBS);
             tabs.put("Saved", Screens.SEEKER_SAVED);
             tabs.put("Applications", Screens.MY_APPLICATIONS);
             tabs.put("Profile", Screens.SEEKER_PROFILE);
             tabs.put("Contact", Screens.SEEKER_CONTACT);
             //   tabs.getStyleClass().add();
-        }else if (screen.equals(Screens.EMPLOYER_ACCESS) ||
-                screen.equals(Screens.EMPLOYER_CREATE_JOB) ||
-                screen.equals(Screens.EMPLOYER_DASHBOARD) ||
-                screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
-                screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
-                screen.equals(Screens.EMPLOYER_CONTACT) ||
-                screen.equals(Screens.UPDATE_STATUS) ||
-                screen.equals(Screens.NOTES_STATUS) ||
-                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT) ||
-                screen.equals(Screens.EMPLOYER_PAYMENT)
-        )
+        }else if (isEmployerScreen(screen))
         {
             tabs.put("Company jobs", Screens.EMPLOYER_DASHBOARD);
             tabs.put("Create job", Screens.EMPLOYER_CREATE_JOB);
@@ -204,41 +215,49 @@ public final class Router {
 
         )
         {
-            Label admin = new Label("Admin");
-            admin.getStyleClass().add("badge-admin");
-            return admin;
+            return userMenu("Admin");
         }else if (screen.equals(Screens.SEEKER_CONTACT) ||
                 screen.equals(Screens.SEEKER_PROFILE)||
                 screen.equals(Screens.SEEKER_PROFILE_EDIT)||
                 screen.equals(Screens.MY_APPLICATIONS) ||
                 screen.equals(Screens.SEEKER_SAVED) ||
-                screen.equals(Screens.APPLICATION_DETAILS)
+                screen.equals(Screens.APPLICATION_DETAILS) ||
+                screen.equals(Screens.SEEKER_HOME) ||
+                screen.equals(Screens.FIND_JOBS) ||
+                screen.equals(Screens.JOB_DETAILS)
         )
         {
-            Label job_seeker = new Label("Job Seeker");
-            job_seeker.getStyleClass().add("badge-admin");
-            return job_seeker;
+            return userMenu("Job Seeker");
         }
-        if(screen.equals(Screens.EMPLOYER_ACCESS) ||
-                screen.equals(Screens.EMPLOYER_CREATE_JOB) ||
-                screen.equals(Screens.EMPLOYER_DASHBOARD) ||
-                screen.equals(Screens.EMPLOYER_JOB_OVERVIEW) ||
-                screen.equals(Screens.EMPLOYER_JOB_APPLICANTS) ||
-                screen.equals(Screens.EMPLOYER_CONTACT) ||
-                screen.equals(Screens.UPDATE_STATUS) ||
-                screen.equals(Screens.NOTES_STATUS) ||
-                screen.equals(Screens.EMPLOYER_VIEW_APPLICANT) ||
-                screen.equals(Screens.EMPLOYER_PAYMENT)
-        )
+        if (isEmployerScreen(screen))
         {
-            Label employer = new Label("Employer");
-            employer.getStyleClass().add("badge-admin");
-            return employer;
+            return userMenu("Employer");
         }
         return null;
     }
 
-    // import javafx.stage.Window;
+    private static Node userMenu(String labelText) {
+        Label label = new Label(labelText + "  ▾");
+        label.getStyleClass().addAll("badge-admin", "user-menu");
+        ContextMenu menu = new ContextMenu();
+        menu.getStyleClass().add("user-menu-popup");
+        MenuItem logout = new MenuItem("Logout");
+        logout.getStyleClass().add("user-menu-logout");
+        logout.setOnAction(e -> {
+            context().signOut();
+            goTo(Screens.SIGN_IN);
+        });
+        menu.getItems().add(logout);
+        label.setOnMouseClicked(e -> {
+            if (menu.isShowing()) {
+                menu.hide();
+            } else {
+                menu.show(label, Side.BOTTOM, 0, 6);
+            }
+        });
+        return label;
+    }
+
     public static Window getWindow() {
         return scene.getWindow();
     }

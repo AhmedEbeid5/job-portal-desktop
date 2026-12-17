@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.jobportal.desktop.user.controller.seeker.ContactController" spacing="24.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="com.jobportal.desktop.user.controller.seeker.SeekerContactController" spacing="24.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox>
          <children>

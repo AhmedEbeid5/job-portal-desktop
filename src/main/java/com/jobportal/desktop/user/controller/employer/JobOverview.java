@@ -270,12 +270,12 @@ public class JobOverview {
     private String formatSalary(Job job) {
         Number min = invokeNumber(job, "getSalaryMin", "getMinSalary");
         Number max = invokeNumber(job, "getSalaryMax", "getMaxSalary");
-        String currency = firstNonBlank(invokeString(job, "getCurrency"), "USD");
+        String currency = firstNonBlank(invokeString(job, "getSalaryCurrency", "getCurrency"), "EGP");
         String period = firstNonBlank(invokeString(job, "getSalaryPeriod", "getPeriod"), "year");
 
         NumberFormat nf = NumberFormat.getIntegerInstance(Locale.US);
         if (min != null && max != null) {
-            return currency + " " + nf.format(min.longValue()) + "–" + nf.format(max.longValue()) + " / " + period.toLowerCase(Locale.ROOT);
+            return currency + " " + nf.format(min.longValue()) + " - " + nf.format(max.longValue()) + " / " + period.toLowerCase(Locale.ROOT);
         }
         if (min != null) {
             return currency + " " + nf.format(min.longValue()) + " / " + period.toLowerCase(Locale.ROOT);

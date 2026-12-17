@@ -9,7 +9,7 @@ public abstract class Payment extends BaseEntity implements Payable {
     private Job job;
     private BigDecimal amount;
     private String currency;
-    private PaymentStatus status = PaymentStatus.PENDING;
+    private PaymentStatus status;
     private Instant paidAt;
 
     public Payment() {
@@ -25,6 +25,22 @@ public abstract class Payment extends BaseEntity implements Payable {
     }
 
     public abstract String getPaymentMethod();
+
+    protected abstract boolean hasValidPaymentDetails();
+
+    @Override
+    public boolean processPayment() {
+        if (!hasValidAmount() || !hasValidPaymentDetails()) {
+            setStatus(PaymentStatus.FAILED);
+            return false;
+        }
+        setStatus(PaymentStatus.COMPLETED);
+        setPaidAt(Instant.now());
+        if (getJob() != null) {
+            getJob().setFeatured(true);
+        }
+        return true;
+    }
 
     protected boolean hasValidAmount() {
         return amount != null && amount.compareTo(BigDecimal.ZERO) > 0;

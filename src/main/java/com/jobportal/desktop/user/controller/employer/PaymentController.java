@@ -22,8 +22,8 @@ import java.math.BigDecimal;
 
 public class PaymentController {
 
-    private static final BigDecimal FEATURED_FEE = new BigDecimal("49.00");
-    private static final String CURRENCY = "USD";
+    private static final BigDecimal FEATURED_FEE = new BigDecimal("1500.00");
+    private static final String CURRENCY = "EGP";
     private static long nextPaymentId = 104L;
 
     @FXML private Label subtitleLabel;

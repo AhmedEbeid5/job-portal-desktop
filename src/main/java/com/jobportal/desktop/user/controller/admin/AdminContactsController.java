@@ -5,7 +5,7 @@ import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Contact;
-import com.jobportal.desktop.user.repository.ContactRepository;
+import com.jobportal.desktop.contact.repository.ContactRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;

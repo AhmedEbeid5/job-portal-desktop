@@ -2,7 +2,7 @@ package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.data.ProfileSession;
+// import com.jobportal.desktop.data.ProfileSession;
 import com.jobportal.desktop.models.Profile;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -38,13 +38,13 @@ public class UpdateProfileFileController {
         chooseDiffBtn.setOnAction(e -> chooseFile());
         cancelBtn.setOnAction(e -> close());
 
-        Profile profile = ProfileSession.profile();
-        if (notBlank(profile.getProfilePictureName())) {
-            profilePhotoTextField.setText(profile.getProfilePictureName() + " \u00b7 Current");
-        }
-        if (notBlank(profile.getResumeName())) {
-            resumeTextField.setText(profile.getResumeName() + " \u00b7 Current");
-        }
+//        Profile profile = ProfileSession.profile();
+//        if (notBlank(profile.getProfilePictureName())) {
+//            profilePhotoTextField.setText(profile.getProfilePictureName() + " \u00b7 Current");
+//        }
+//        if (notBlank(profile.getResumeName())) {
+//            resumeTextField.setText(profile.getResumeName() + " \u00b7 Current");
+//        }
     }
 
     private void chooseFile() {
@@ -91,18 +91,18 @@ public class UpdateProfileFileController {
     }
 
     private void onUpload() {
-        if (supportedSelection) {
-            if (selectedPhoto != null) {
-                ProfileSession.updatePhoto(selectedPhoto, selectedPhotoName, selectedPhotoType);
-            }
-            if (selectedResume != null) {
-                ProfileSession.updateResume(selectedResume, selectedResumeName, selectedResumeType);
-            }
-        }
-
-        close();
-        String next = supportedSelection ? Screens.FILES_READY : Screens.UPDATE_FILE_FAILED;
-        Platform.runLater(() -> DialogHelper.show(next, null));
+//        if (supportedSelection) {
+//            if (selectedPhoto != null) {
+//                ProfileSession.updatePhoto(selectedPhoto, selectedPhotoName, selectedPhotoType);
+//            }
+//            if (selectedResume != null) {
+//                ProfileSession.updateResume(selectedResume, selectedResumeName, selectedResumeType);
+//            }
+//        }
+//
+//        close();
+//        String next = supportedSelection ? Screens.FILES_READY : Screens.UPDATE_FILE_FAILED;
+//        Platform.runLater(() -> DialogHelper.show(next, null));
     }
 
     private void fail() {

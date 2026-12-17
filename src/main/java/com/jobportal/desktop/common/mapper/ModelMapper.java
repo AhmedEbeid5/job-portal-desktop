@@ -18,6 +18,7 @@ import com.jobportal.desktop.models.User;
 import java.util.ArrayList;
 import java.util.List;
 
+// should be deleted after ahmed zizo remove his dto classes and use the models directly
 public final class ModelMapper {
     private ModelMapper() {
     }

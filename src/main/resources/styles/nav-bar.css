@@ -24,3 +24,41 @@
     -fx-text-fill: -fx-primary;
     -fx-font-family: "Inter 24pt SemiBold";
 }
+
+.user-menu {
+    -fx-cursor: hand;
+}
+
+.user-menu:hover {
+    -fx-background-color: #e4ebff;
+}
+
+.user-menu-popup {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 12, 0, 0, 4);
+}
+
+.user-menu-popup .menu-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 8 14;
+}
+
+.user-menu-popup .menu-item .label {
+    -fx-text-fill: -fx-text;
+    -fx-font-family: "Inter 24pt Medium";
+    -fx-font-size: 12px;
+}
+
+.user-menu-popup .menu-item:focused,
+.user-menu-popup .menu-item:hover {
+    -fx-background-color: #f7f9fd;
+}
+
+.user-menu-popup .user-menu-logout .label {
+    -fx-text-fill: -fx-danger;
+}

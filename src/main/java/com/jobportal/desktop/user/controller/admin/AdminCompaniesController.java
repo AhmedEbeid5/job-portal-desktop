@@ -3,6 +3,7 @@ package com.jobportal.desktop.user.controller.admin;
 import com.jobportal.desktop.common.components.CompanyCell;
 import com.jobportal.desktop.common.components.JobCell;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
+import com.jobportal.desktop.common.validation.FormValidator;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.user.repository.AdminRepository;
@@ -56,6 +57,7 @@ public class AdminCompaniesController {
     @FXML private Button saveChangesBtn;
     @FXML private Button uploadLogoBtn;
     @FXML private Button previewValidationBtn;
+    @FXML private Label formErrorLabel;
 
 // ========company details ============
     @FXML private TextField companyNameField;
@@ -108,9 +110,12 @@ public class AdminCompaniesController {
             return;
         }
 
-        if (!validateCompanyForm()) {
+        String error = validateCompanyForm();
+        if (error != null) {
+            showFormError(error);
             return;
         }
+        clearFormError();
 
         current.setName(text(companyNameField));
         current.setIndustry(text(industryField));
@@ -130,6 +135,7 @@ public class AdminCompaniesController {
     }
     // ================= CREATE / EDIT FORM =================
     private void initForm() {
+        clearFormError();
         // clear the red border as soon as a field has content
         for (TextInputControl control : formFields()) {
             control.textProperty().addListener((obs, old, value) -> {
@@ -164,9 +170,12 @@ public class AdminCompaniesController {
     }
 
     private void onCreateCompany() {
-        if (!validateCompanyForm()) {
+        String error = validateCompanyForm();
+        if (error != null) {
+            showFormError(error);
             return;
         }
+        clearFormError();
 
         Company company = new Company();
         company.setName(text(companyNameField));
@@ -213,36 +222,41 @@ public class AdminCompaniesController {
     }
 
     /** Validates every required field on the create/edit form. */
-    private boolean validateCompanyForm() {
-        List<TextInputControl> invalid = new ArrayList<>();
+    private String validateCompanyForm() {
+        String error = FormValidator.validateCompany(
+                text(companyNameField), text(industryField), text(companySizeField),
+                text(locationsField), text(foundingYearField), text(employeeCountField),
+                text(websiteField), text(logoLinkField), text(descriptionArea));
 
-        requireText(companyNameField, invalid);
-        requireText(industryField, invalid);
-        requireText(companySizeField, invalid);
-        requireText(locationsField, invalid);
-        requireText(foundingYearField, invalid);
-        requireText(employeeCountField, invalid);
-        requireText(websiteField, invalid);
-        requireText(descriptionArea, invalid);
+        markFieldError(companyNameField, "Company name is required.".equals(error));
+        markFieldError(industryField, "Industry is required.".equals(error));
+        markFieldError(companySizeField, "Company size is required.".equals(error));
+        markFieldError(locationsField, "Locations is required.".equals(error));
+        markFieldError(foundingYearField, error != null && error.contains("founding year"));
+        markFieldError(employeeCountField, error != null && error.contains("employee count"));
+        markFieldError(websiteField, error != null && error.contains("website"));
+        markFieldError(logoLinkField, error != null && error.contains("logo"));
+        markFieldError(descriptionArea, "Description is required.".equals(error));
 
-        if (!text(foundingYearField).isEmpty() && integerOrNull(foundingYearField) == null) {
-            if (!invalid.contains(foundingYearField)) invalid.add(foundingYearField);
-        }
-        if (!text(employeeCountField).isEmpty() && integerOrNull(employeeCountField) == null) {
-            if (!invalid.contains(employeeCountField)) invalid.add(employeeCountField);
-        }
-
-        for (TextInputControl control : formFields()) {
-            setFieldError(control, invalid.contains(control));
-        }
-
-        return invalid.isEmpty();
+        return error;
     }
 
-    private static void requireText(TextInputControl control, List<TextInputControl> invalid) {
-        if (control != null && text(control).isEmpty()) {
-            invalid.add(control);
-        }
+    private static void markFieldError(TextInputControl control, boolean invalid) {
+        setFieldError(control, invalid);
+    }
+
+    private void showFormError(String message) {
+        if (formErrorLabel == null) return;
+        formErrorLabel.setText(message);
+        formErrorLabel.setVisible(true);
+        formErrorLabel.setManaged(true);
+    }
+
+    private void clearFormError() {
+        if (formErrorLabel == null) return;
+        formErrorLabel.setText("");
+        formErrorLabel.setVisible(false);
+        formErrorLabel.setManaged(false);
     }
 
     private List<TextInputControl> formFields() {

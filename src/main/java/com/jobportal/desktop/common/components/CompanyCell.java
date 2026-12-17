@@ -32,27 +32,29 @@ public class CompanyCell extends ListCell<Company> {
         }
 
         GridPane row = new GridPane();
-        int[] widths = {30, 22, 14, 14, 20};
+        int[] widths = {30, 20, 13, 13, 10, 14};
         for (int w : widths) {
             ColumnConstraints cc = new ColumnConstraints();
             cc.setPercentWidth(w);
             row.getColumnConstraints().add(cc);
         }
 
-        // Company name + locations
+        // Company logo + name + locations
         Label name = new Label(c.getName());
         name.setStyle("-fx-font-weight:bold; -fx-text-fill:-fx-text;");
         Label loc = new Label(c.getLocations() == null ? "" : c.getLocations());
         loc.getStyleClass().add("muted-small");
-        VBox nameBox = new VBox(2, name, loc);
-        nameBox.setStyle("-fx-padding:16 14;");
+        VBox textBox = new VBox(2, name, loc);
+        HBox nameBox = new HBox(10, CompanyLogo.create(c, 40), textBox);
         nameBox.setAlignment(Pos.CENTER_LEFT);
+        nameBox.setStyle("-fx-padding:12 14;");
 
-        // Industry / size
+        // Industry / size / rating
         Label industry = cell(c.getIndustry());
         String sizeText = c.getSize() != null ? c.getSize()
-                : (c.getEmployees() != null ? String.valueOf(c.getEmployees()) : "—");
+                : (c.getEmployees() != null ? String.valueOf(c.getEmployees()) : "??");
         Label size = cell(sizeText);
+        Label rating = cell(c.getRating() == null ? "??" : c.getRating() + " / 5");
 
         // Active jobs (filter by status here if your Job model has one)
         int jobCount = c.getJobs() == null ? 0 : c.getJobs().size();
@@ -80,7 +82,8 @@ public class CompanyCell extends ListCell<Company> {
         row.add(industry, 1, 0);
         row.add(size, 2, 0);
         row.add(jobs, 3, 0);
-        row.add(action, 4, 0);
+        row.add(rating, 4, 0);
+        row.add(action, 5, 0);
 
         setGraphic(row);
         setText(null);

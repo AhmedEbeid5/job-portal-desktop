@@ -16,7 +16,6 @@ import java.util.List;
 
 public class MyApplicationController {
 
-    /** Demo login (AuthResponseFactory) signs in user 3, "Ahmed Ebeid". */
     private static final Long SIGNED_IN_USER_ID = 3L;
 
     private final JobApplicationDataSource applicationDataSource;

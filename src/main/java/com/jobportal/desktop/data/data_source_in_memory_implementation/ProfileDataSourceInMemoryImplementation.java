@@ -58,6 +58,18 @@ public class ProfileDataSourceInMemoryImplementation implements ProfileDataSourc
         return profile;
     }
 
+    @Override
+    public Profile saveForFirstTime(User user) {
+        Profile profile = new Profile();
+        profile.setId(profiles.isEmpty() ? 1L : profiles.getLast().getId() + 1);
+        profile.setUser(user);
+        profile.setCreatedAt(Instant.now());
+        profile.setUpdatedAt(Instant.now());
+        profile.setCreatedBy("SYSTEM");
+        profiles.add(profile);
+        return profile;
+    }
+
     private Profile profile(long id, long userId, String jobTitle, String location, String experienceLevel, String professionalBio, String portfolioWebsite, String profilePictureName, String profilePictureType, String resumeName, String resumeType) {
         User user = new User();
         user.setId(userId);

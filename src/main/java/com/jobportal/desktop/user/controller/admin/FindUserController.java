@@ -4,8 +4,8 @@ import com.jobportal.desktop.common.components.UserCard;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Company;
-import com.jobportal.desktop.models.Role;
 import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.user.repository.AdminRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -18,10 +18,16 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class FindUserController {
+
+    private final AdminRepository adminRepository;
+
+    public FindUserController(AdminRepository adminRepository) {
+        this.adminRepository = adminRepository;
+    }
 
     @FXML private Label pageTitle, pageSubtitle, searchHeading, searchHint;
     @FXML private TextField searchField;
@@ -39,12 +45,6 @@ public class FindUserController {
 
     private final ObservableList<User> users = FXCollections.observableArrayList();
 
-    private final List<User> allUsers = List.of(
-            user(1L, "Jordan Lee", "jordan.lee@example.com", "JOB_SEEKER"),
-            user(2L, "Avery Morgan", "avery.morgan@example.com", "ADMIN"),
-            user(3L, "Sam Carter", "sam.carter@example.com", "EMPLOYER")
-    );
-
     @FXML
     private void initialize() {
         UserCard.applyColumns(headerGrid);
@@ -53,28 +53,19 @@ public class FindUserController {
         userList.setCellFactory(lv -> new UserCard(this::onViewUser));
         userList.setPlaceholder(new Label("No users found."));
 
-        users.setAll(fetchUsers(""));
+        loadUsers("");
     }
 
     // ---------- search ----------
 
     @FXML
     private void onSearch() {
-        users.setAll(fetchUsers(searchField.getText()));
+        loadUsers(searchField.getText());
         showDirectory();
     }
 
-    // TODO: replace the body with your service call
-    private List<User> fetchUsers(String email) {
-        String q = email == null ? "" : email.trim().toLowerCase();
-
-        List<User> result = new ArrayList<>();
-        for (User u : allUsers) {
-            if (u.getEmail().toLowerCase().contains(q)) {
-                result.add(u);
-            }
-        }
-        return result;
+    private void loadUsers(String email) {
+        users.setAll(adminRepository.findUsers(email));
     }
 
     // ---------- switching between the two views ----------
@@ -141,24 +132,25 @@ public class FindUserController {
 
     @FXML
     private void onPromote() {
+        if (selectedUser == null || selectedUser.getId() == null) return;
         PromoteDialogController dialog = DialogHelper.show(Screens.PROMOTE_DIALOG,
                 (PromoteDialogController c) -> c.setUser(selectedUser));
 
         if (dialog.isConfirmed()) {
-            // TODO: call your service to promote the user
-            Role role = new Role();
-            role.setName("EMPLOYER");
-            selectedUser.setRole(role);
-            userList.refresh();
-            onViewUser(selectedUser);
+            Optional<User> updated = adminRepository.promoteToEmployer(selectedUser.getId());
+            if (updated.isPresent()) {
+                User user = updated.get();
+                selectedUser = user;
+                loadUsers(searchField.getText());
+                onViewUser(user);
+            }
         }
     }
 
     @FXML
     private void onAssign() {
-        //temp
-        List<Company> companies = List.of(
-                company("Northstar"), company("Orbit Labs"));
+        if (selectedUser == null || selectedUser.getId() == null) return;
+        List<Company> companies = adminRepository.getCompaniesForAssignment();
         AssignDialogController dialog = DialogHelper.show(Screens.ASSIGN_DIALOG,
                 (AssignDialogController c) -> {
                     c.setUser(selectedUser);
@@ -167,9 +159,13 @@ public class FindUserController {
 
         Company chosen = dialog.getSelected();
         if (chosen != null) {
-            // TODO: call your service to assign the company
-            selectedUser.setCompany(chosen);
-            onViewUser(selectedUser);
+            Optional<User> updated = adminRepository.assignCompany(selectedUser.getId(), chosen);
+            if (updated.isPresent()) {
+                User user = updated.get();
+                selectedUser = user;
+                loadUsers(searchField.getText());
+                onViewUser(user);
+            }
         }
     }
 
@@ -187,23 +183,5 @@ public class FindUserController {
 
     private String roleName(User user) {
         return user.getRole() == null ? "" : user.getRole().getName();
-    }
-
-    // temporary
-    private User user(Long id, String name, String email, String roleName) {
-        User u = new User();
-        u.setId(id);
-        u.setName(name);
-        u.setEmail(email);
-        Role role = new Role();
-        role.setName(roleName);
-        u.setRole(role);
-        return u;
-    }
-    // temporary
-    private Company company(String name) {
-        Company c = new Company();
-        c.setName(name);
-        return c;
     }
 }

@@ -55,12 +55,11 @@
         <TextArea fx:id="bioArea" promptText="Tell employers about your strengths, interests and the kind of work you're looking for."
                   wrapText="true" prefRowCount="4" styleClass="input-area"/>
 
+        <Label fx:id="profileErrorLabel" managed="${profileErrorLabel.visible}" styleClass="error-text" wrapText="true"/>
         <Button text="Save and continue  →" maxWidth="Infinity" styleClass="btn-primary" onAction="#onSaveProfile">
-<!--            onAction="#onSaveProfile"-->
             <VBox.margin><Insets top="12"/></VBox.margin>
         </Button>
         <Button text="Skip for now" maxWidth="Infinity" styleClass="signin-link" onAction="#onSkipProfile"/>
-<!--        onAction="#onSkipProfile"-->
     </VBox>
 
 

@@ -14,7 +14,7 @@
             <graphic>
                 <ImageView fitHeight="18" fitWidth="18" preserveRatio="true">
                     <image>
-                        <Image url="@/icons/save_icon.png"/>
+                        <Image url="@../../icons/save_icon.png"/>
                     </image>
                 </ImageView>
             </graphic>

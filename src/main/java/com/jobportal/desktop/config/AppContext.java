@@ -1,5 +1,7 @@
 package com.jobportal.desktop.config;
 
+import com.jobportal.desktop.auth.repository.AuthRepository;
+import com.jobportal.desktop.auth.repository.impl.InMemoryAuthRepositoryImpl;
 import com.jobportal.desktop.data.CompanyDataSource;
 import com.jobportal.desktop.data.ContactDataSource;
 import com.jobportal.desktop.data.JobApplicationDataSource;
@@ -16,9 +18,11 @@ import com.jobportal.desktop.data.data_source_in_memory_implementation.SavedJobD
 import com.jobportal.desktop.data.data_source_in_memory_implementation.UserDataSourceInMemoryImplementation;
 import com.jobportal.desktop.models.User;
 import com.jobportal.desktop.user.repository.AdminRepository;
-import com.jobportal.desktop.user.repository.ContactRepository;
+import com.jobportal.desktop.contact.repository.ContactRepository;
+import com.jobportal.desktop.user.repository.JobSeekerRepository;
 import com.jobportal.desktop.user.repository.impl.InMemoryAdminRepository;
-import com.jobportal.desktop.user.repository.impl.InMemoryContactRepository;
+import com.jobportal.desktop.contact.repository.impl.InMemoryContactRepository;
+import com.jobportal.desktop.user.repository.impl.InMemoryJobSeekerRepository;
 
 /**
  * Composition root: created exactly once in JobifyApp.start().
@@ -42,6 +46,8 @@ public final class AppContext {
     // ---- repositories: stateless wrappers over the data sources above ----
     private final AdminRepository adminRepository;
     private final ContactRepository contactRepository;
+    private final AuthRepository authRepository;
+    private final JobSeekerRepository seekerHomeRepository;
 
     // ---- session ----
     private User currentUser;
@@ -63,9 +69,10 @@ public final class AppContext {
         this.contactDataSource = new ContactDataSourceInMemoryImplementation();
 
         // Repositories share those same data source instances, so every screen sees the same state.
-        this.adminRepository = new InMemoryAdminRepository(companyDataSource);
+        this.adminRepository = new InMemoryAdminRepository(companyDataSource, userDataSource);
         this.contactRepository = new InMemoryContactRepository(contactDataSource);
-
+        this.authRepository = new InMemoryAuthRepositoryImpl(userDataSource, profileDataSource);
+        this.seekerHomeRepository = new InMemoryJobSeekerRepository(jobDataSource, savedJobDataSource,jobApplicationDataSource);
         // Add more as they are implemented, e.g.:
         // this.jobRepository = new InMemoryJobRepository(jobDataSource);
         // this.applicationRepository = new InMemoryJobApplicationRepository(jobApplicationDataSource);
@@ -79,9 +86,12 @@ public final class AppContext {
     public ContactRepository contactRepository() {
         return contactRepository;
     }
+    public AuthRepository authRepository() {
+        return authRepository;
+    }
     // ---- session ----
 
-    public void signIn(User user) {
+    public void setUser(User user) {
         this.currentUser = user;
     }
 
@@ -102,6 +112,10 @@ public final class AppContext {
 
     public Long currentUserId() {
         return currentUser().getId();
+    }
+
+    public JobSeekerRepository getSeekerHomeRepository() {
+        return seekerHomeRepository;
     }
 
     // ---- raw data sources ----

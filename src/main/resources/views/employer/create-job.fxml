@@ -187,10 +187,10 @@
                                                     <children>
                                                         <Label text="Currency *">
                                                         </Label>
-                                                        <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="USD">
+                                                        <ComboBox styleClass="input-combo" maxWidth="Infinity" prefHeight="38.0" value="EGP">
                                                             <items>
                                                                 <FXCollections fx:factory="observableArrayList">
-                                                                    <String fx:value="USD" />
+                                                                    <String fx:value="EGP" />
                                                                     <String fx:value="EUR" />
                                                                     <String fx:value="GBP" />
                                                                     <String fx:value="CAD" />
