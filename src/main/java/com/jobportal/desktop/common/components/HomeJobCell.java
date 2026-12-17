@@ -1,5 +1,6 @@
 package com.jobportal.desktop.common.components;
 
+import com.jobportal.desktop.config.ThemeConfig;
 import com.jobportal.desktop.models.Job;
 import javafx.scene.control.ListCell;
 import java.util.function.Consumer;
@@ -14,7 +15,7 @@ public class HomeJobCell extends ListCell<Job> {
     public HomeJobCell(Function<Job,Boolean> isSaved, Consumer<Job> onSave) {
         this.isSaved = isSaved;
         this.onSave = onSave;
-        setStyle("-fx-background-color: transparent; -fx-padding: 0 0 12 0;");
+        setStyle(ThemeConfig.STYLE_TRANSPARENT_LIST);
         setPrefWidth(0);   // avoids a horizontal scrollbar
     }
 

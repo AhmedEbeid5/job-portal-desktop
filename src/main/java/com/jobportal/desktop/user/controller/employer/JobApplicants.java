@@ -3,9 +3,11 @@ package com.jobportal.desktop.user.controller.employer;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.user.repository.EmployerRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -16,53 +18,23 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
-import java.lang.reflect.Method;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public class JobApplicants {
 
-    public static class ApplicantItem {
-        private final String candidateName;
-        private final String email;
-        private final String appliedAt;
-        private String status;
-
-        public ApplicantItem(String candidateName, String email, String appliedAt, String status) {
-            this.candidateName = candidateName;
-            this.email = email;
-            this.appliedAt = appliedAt;
-            this.status = status;
-        }
-
-        public String getCandidateName() {
-            return candidateName;
-        }
-
-        public String getEmail() {
-            return email;
-        }
-
-        public String getAppliedAt() {
-            return appliedAt;
-        }
-
-        public String getStatus() {
-            return status;
-        }
-
-        public void setStatus(String status) {
-            this.status = status;
-        }
-    }
-
     private static final int PAGE_SIZE = 3;
-    private static Job lastOpenedJob;
+
+    private static final DateTimeFormatter DATE_TIME_FORMATTER =
+            DateTimeFormatter.ofPattern("MMM d, yyyy · HH:mm", Locale.ENGLISH)
+                    .withZone(ZoneId.systemDefault());
 
     @FXML
     private Label subtitleLabel;
@@ -80,10 +52,7 @@ public class JobApplicants {
     private Label sortOrderLabel;
 
     @FXML
-    private HBox headerHBox;
-
-    @FXML
-    private ListView<ApplicantItem> applicantsListView;
+    private ListView<JobApplication> applicantsListView;
 
     @FXML
     private Label paginationInfoLabel;
@@ -94,11 +63,17 @@ public class JobApplicants {
     @FXML
     private Button nextButton;
 
-    private final List<ApplicantItem> allApplicants = new ArrayList<>();
-    private final ObservableList<ApplicantItem> displayedApplicants = FXCollections.observableArrayList();
+    private final EmployerRepository repository;
+
+    private final List<JobApplication> allApplicants = new ArrayList<>();
+    private final ObservableList<JobApplication> displayedApplicants = FXCollections.observableArrayList();
 
     private Job currentJob;
     private int currentPage = 0;
+
+    public JobApplicants(EmployerRepository repository) {
+        this.repository = repository;
+    }
 
     @FXML
     public void initialize() {
@@ -107,32 +82,30 @@ public class JobApplicants {
 
         Object data = Router.getData();
         if (data instanceof Job job) {
-            this.currentJob = job;
-            lastOpenedJob = job;
-        } else if (lastOpenedJob != null) {
-            this.currentJob = lastOpenedJob;
+            currentJob = job;
         }
 
-        if (this.currentJob != null) {
-            String title = firstNonBlank(invokeString(this.currentJob, "getTitle", "getJobTitle"), "Product designer");
-            String company = firstNonBlank(invokeString(this.currentJob, "getCompanyName", "getCompany"), "Northstar");
-            subtitleLabel.setText(title + " · " + company + " · Applications shown oldest first.");
-            jobCompanyHeaderLabel.setText(title + " · " + company);
-        }
+        String title = currentJob != null && currentJob.getTitle() != null && !currentJob.getTitle().isBlank()
+                ? currentJob.getTitle()
+                : "Job";
+        String company = currentJob != null ? companyName(currentJob) : "your company";
+        subtitleLabel.setText(title + " · " + company + " · Applications shown oldest first.");
+        jobCompanyHeaderLabel.setText(title + " · " + company);
+        sortOrderLabel.setText("Sorted by application time · Oldest first");
 
-        // Sample test data matching the view
-        loadSampleApplicants();
+        loadApplicants();
+    }
+
+    private void loadApplicants() {
+        allApplicants.clear();
+        if (currentJob != null) {
+            allApplicants.addAll(repository.getApplicants(currentEmployer(), currentJob));
+        }
+        currentPage = 0;
         refreshPage();
     }
 
-    private void loadSampleApplicants() {
-        allApplicants.clear();
-        allApplicants.add(new ApplicantItem("Sam Rivera", "sam.rivera@example.com", "Nov 1, 2026 · 09:14", "PENDING"));
-        allApplicants.add(new ApplicantItem("Riley Chen", "riley.chen@example.com", "Nov 2, 2026 · 10:32", "IN_REVIEW"));
-        allApplicants.add(new ApplicantItem("Alex Morgan", "alex.morgan@example.com", "Nov 3, 2026 · 14:05", "INTERVIEW"));
-    }
-
-    public void setApplicants(List<ApplicantItem> applicants) {
+    public void setApplicants(List<JobApplication> applicants) {
         allApplicants.clear();
         if (applicants != null) {
             allApplicants.addAll(applicants);
@@ -209,7 +182,7 @@ public class JobApplicants {
                 rowCard.add(viewApplicationButton, 4, 0);
 
                 viewApplicationButton.setOnAction(e -> {
-                    ApplicantItem item = getItem();
+                    JobApplication item = getItem();
                     if (item != null) {
                         onViewApplication(item);
                     }
@@ -218,12 +191,12 @@ public class JobApplicants {
                 setStyle("-fx-background-color: transparent; -fx-padding: 0 0 8 0;");
             }
 
-            private GridPane createRowCard(ListView<ApplicantItem> lv) {
+            private GridPane createRowCard(ListView<JobApplication> listView) {
                 GridPane grid = new GridPane();
                 grid.setAlignment(Pos.CENTER_LEFT);
                 grid.setMinHeight(64.0);
                 grid.setPrefHeight(64.0);
-                grid.prefWidthProperty().bind(lv.widthProperty().subtract(16.0));
+                grid.prefWidthProperty().bind(listView.widthProperty().subtract(16.0));
                 grid.setPadding(new Insets(10, 24, 10, 24));
                 grid.setStyle(
                         "-fx-background-color: #FFFFFF;" +
@@ -258,31 +231,34 @@ public class JobApplicants {
             }
 
             @Override
-            protected void updateItem(ApplicantItem item, boolean empty) {
+            protected void updateItem(JobApplication item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setGraphic(null);
-                } else {
-                    candidateLabel.setText(item.getCandidateName() != null ? item.getCandidateName() : "");
-                    emailLabel.setText(item.getEmail() != null ? item.getEmail() : "");
-                    appliedAtLabel.setText(item.getAppliedAt() != null ? item.getAppliedAt() : "");
-
-                    String st = item.getStatus() != null ? item.getStatus().toUpperCase(Locale.ROOT) : "PENDING";
-                    statusLabel.setText(st);
-                    if ("REJECTED".equals(st)) {
-                        statusLabel.setTextFill(Color.web("#DC2626"));
-                    } else {
-                        statusLabel.setTextFill(Color.web("#2563EB"));
-                    }
-
-                    setGraphic(rowCard);
+                    return;
                 }
+
+                User applicant = item.getUser();
+                String candidateName = applicant != null && applicant.getName() != null && !applicant.getName().isBlank()
+                        ? applicant.getName()
+                        : "Applicant";
+                candidateLabel.setText(candidateName);
+                emailLabel.setText(applicant != null && applicant.getEmail() != null ? applicant.getEmail() : "");
+                appliedAtLabel.setText(formatAppliedAt(item.getAppliedAt()));
+
+                String status = item.getStatus() != null ? item.getStatus().toUpperCase(Locale.ROOT) : "";
+                statusLabel.setText(status.isEmpty() ? "PENDING" : status);
+                statusLabel.setTextFill("REJECTED".equals(status)
+                        ? Color.web("#DC2626")
+                        : Color.web("#2563EB"));
+
+                setGraphic(rowCard);
             }
         });
     }
 
     @FXML
-    public void handleBackToJob(ActionEvent event) {
+    public void handleBackToJob() {
         if (currentJob != null) {
             Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, currentJob);
         } else {
@@ -291,7 +267,7 @@ public class JobApplicants {
     }
 
     @FXML
-    public void handlePreviousPage(ActionEvent event) {
+    public void handlePreviousPage() {
         if (currentPage > 0) {
             currentPage--;
             refreshPage();
@@ -299,7 +275,7 @@ public class JobApplicants {
     }
 
     @FXML
-    public void handleNextPage(ActionEvent event) {
+    public void handleNextPage() {
         int maxPage = Math.max(0, (allApplicants.size() - 1) / PAGE_SIZE);
         if (currentPage < maxPage) {
             currentPage++;
@@ -307,29 +283,25 @@ public class JobApplicants {
         }
     }
 
-    private void onViewApplication(ApplicantItem item) {
-        if (currentJob != null) {
-            lastOpenedJob = currentJob;
-        }
+    private void onViewApplication(JobApplication item) {
         Router.goTo(Screens.EMPLOYER_VIEW_APPLICANT, item);
     }
 
-    private String invokeString(Object target, String... methodNames) {
-        for (String name : methodNames) {
-            try {
-                Method m = target.getClass().getMethod(name);
-                Object res = m.invoke(target);
-                if (res != null) {
-                    return res.toString();
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return null;
+    private String formatAppliedAt(Instant appliedAt) {
+        return appliedAt != null ? DATE_TIME_FORMATTER.format(appliedAt) : "";
     }
 
-    private String firstNonBlank(String a, String b) {
-        if (a != null && !a.isBlank()) return a;
-        return b != null ? b : "";
+    private String companyName(Job job) {
+        if (job.getCompany() != null && job.getCompany().getName() != null && !job.getCompany().getName().isBlank()) {
+            return job.getCompany().getName();
+        }
+        return "your company";
+    }
+
+    private User currentEmployer() {
+        if (!Router.context().isSignedIn()) {
+            return null;
+        }
+        return Router.context().currentUser();
     }
 }

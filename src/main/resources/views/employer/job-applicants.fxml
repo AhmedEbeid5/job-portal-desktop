@@ -170,11 +170,13 @@
                                       AnchorPane.rightAnchor="25.0">
                                     <children>
                                         <Button fx:id="previousButton"
+                                                onAction="#handlePreviousPage"
                                                 mnemonicParsing="false"
                                                 styleClass="btn-outline"
                                                 text="Previous">
                                         </Button>
                                         <Button fx:id="nextButton"
+                                                onAction="#handleNextPage"
                                                 mnemonicParsing="false"
                                                 styleClass="btn-outline"
                                                 text="Next">

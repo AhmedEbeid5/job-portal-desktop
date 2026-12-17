@@ -4,6 +4,12 @@ import com.jobportal.desktop.auth.controller.AuthController;
 import com.jobportal.desktop.user.controller.admin.AdminCompaniesController;
 import com.jobportal.desktop.user.controller.admin.AdminContactsController;
 import com.jobportal.desktop.user.controller.admin.FindUserController;
+import com.jobportal.desktop.user.controller.employer.ContactAdmin;
+import com.jobportal.desktop.user.controller.employer.CreateJobController;
+import com.jobportal.desktop.user.controller.employer.EmployerDashboard;
+import com.jobportal.desktop.user.controller.employer.JobApplicants;
+import com.jobportal.desktop.user.controller.employer.JobOverview;
+import com.jobportal.desktop.user.controller.employer.ViewApplicant;
 import com.jobportal.desktop.user.controller.seeker.*;
 
 public final class ControllerFactory {
@@ -29,6 +35,18 @@ public final class ControllerFactory {
             return new ApplyToJobController(ctx.getSeekerHomeRepository());
         if (type == SavedJobsController.class)
             return new SavedJobsController(ctx.getSeekerHomeRepository());
+        if (type == EmployerDashboard.class)
+            return new EmployerDashboard(ctx.employerRepository());
+        if (type == CreateJobController.class)
+            return new CreateJobController(ctx.employerRepository());
+        if (type == JobOverview.class)
+            return new JobOverview(ctx.employerRepository());
+        if (type == JobApplicants.class)
+            return new JobApplicants(ctx.employerRepository());
+        if (type == ViewApplicant.class)
+            return new ViewApplicant(ctx.employerRepository());
+        if (type == ContactAdmin.class)
+            return new ContactAdmin(ctx.contactRepository());
 
 
         return noArg(type);   // controllers that need nothing

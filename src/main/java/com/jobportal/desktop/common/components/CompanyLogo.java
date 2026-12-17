@@ -1,5 +1,6 @@
 package com.jobportal.desktop.common.components;
 
+import com.jobportal.desktop.config.ThemeConfig;
 import com.jobportal.desktop.models.Company;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -16,10 +17,10 @@ public final class CompanyLogo {
         box.setMinSize(size, size);
         box.setPrefSize(size, size);
         box.setMaxSize(size, size);
-        box.setStyle("-fx-background-color:#eff6ff; -fx-background-radius:" + (size / 4) + ";");
+        box.setStyle(ThemeConfig.COMPANY_LOGO_BOX + (size / 4) + ";");
 
         Label initials = new Label(initialsOf(c.getName()));
-        initials.setStyle("-fx-font-weight:bold; -fx-font-size:" + (size * 0.38) + "; -fx-text-fill:-fx-primary;");
+        initials.setStyle(ThemeConfig.COMPANY_LOGO_INITIALS_PREFIX + (size * 0.38) + "; -fx-text-fill:-fx-primary;");
         box.getChildren().add(initials);
 
         String logo = c.getLogo();

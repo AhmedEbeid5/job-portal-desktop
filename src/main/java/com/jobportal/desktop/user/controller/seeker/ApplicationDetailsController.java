@@ -24,6 +24,7 @@ public class ApplicationDetailsController {
             DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.US).withZone(ZoneId.systemDefault());
 
     @FXML private Button browseJobsBtn;
+    @FXML private Button viewJobBtn;
     @FXML private Button withdrawBtn;
     @FXML private VBox v1;
     @FXML private VBox v2;
@@ -39,9 +40,8 @@ public class ApplicationDetailsController {
 
     @FXML
     private void initialize() {
-        // There is no seeker jobs/discover screen yet; the navbar maps Discover
-        // to the same placeholder, so keep both entry points consistent.
-        browseJobsBtn.setOnAction(e -> Router.goTo(Screens.SEEKER_PROFILE_EDIT));
+        browseJobsBtn.setOnAction(e -> Router.goTo(Screens.FIND_JOBS));
+        viewJobBtn.setOnAction(e -> openJob());
 
         // MyApplicationController passes the clicked JobApplication through Router.
         if (Router.getData() instanceof JobApplication selected) {
@@ -90,6 +90,14 @@ public class ApplicationDetailsController {
             jobNamelabel.setText("No application selected");
         }
         show(v1);
+    }
+
+    private void openJob() {
+        if (application != null && application.getJob() != null) {
+            Router.goTo(Screens.JOB_DETAILS, application.getJob());
+        } else {
+            Router.goTo(Screens.FIND_JOBS);
+        }
     }
 
     /** Exactly one of the two cards is visible and takes layout space. */
