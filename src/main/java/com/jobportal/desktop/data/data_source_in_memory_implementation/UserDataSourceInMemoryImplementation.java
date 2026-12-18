@@ -20,6 +20,7 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
         users.add(user(3L, "Ahmed Ebeid", "ahmed.ebeid@example.com", "01012345678", Role.ROLE_JOB_SEEKER, null, null, "password123"));
         users.add(user(4L, "Mona Hassan", "mona.hassan@example.com", "01087654321", Role.ROLE_JOB_SEEKER, null, null, "password123"));
         users.add(user(5L, "David Kim", "david.kim@figma.com", "10000000005", Role.ROLE_EMPLOYER, 30L, "Figma", "password123"));
+        users.add(user(6L, "System Admin2", "admin2@jobportal.com", "10000000006", Role.ROLE_ADMIN, null, null, "password123"));
     }
 
     @Override
