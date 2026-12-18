@@ -1,9 +1,7 @@
 package com.jobportal.desktop.common.components;
 
-import com.jobportal.desktop.config.ThemeConfig;
-import com.jobportal.desktop.models.Company;
-import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.models.JobApplicationStatus;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,10 +17,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-/**
- * Card for the seeker "My applications" list (Figma 27:418).
- * Card: white, 16 radius, #e1e7f0 border, 24 padding, 16 inner gap, 20 gap between cards.
- */
 public class JobApplicationCell extends ListCell<JobApplication> {
 
     private static final DateTimeFormatter APPLIED_FMT =
@@ -33,7 +27,7 @@ public class JobApplicationCell extends ListCell<JobApplication> {
     public JobApplicationCell(Consumer<JobApplication> onView) {
         this.onView = onView;
         setPrefWidth(0);
-        setStyle(ThemeConfig.STYLE_APPLICATION_CELL);
+        setStyle("-fx-background-color:transparent; -fx-padding:0 0 20 0;");
     }
 
     @Override
@@ -45,10 +39,9 @@ public class JobApplicationCell extends ListCell<JobApplication> {
             return;
         }
 
-        Job job = application.getJob();
-        Company company = job == null ? null : job.getCompany();
+        com.jobportal.desktop.models.Job job = application.getJob();
+        com.jobportal.desktop.models.Company company = job == null ? null : job.getCompany();
 
-        // ---- Header: role · company + status ----
         Label title = new Label(roleTitle(job, company));
         title.getStyleClass().add("application-title");
         title.setTextOverrun(OverrunStyle.ELLIPSIS);
@@ -63,18 +56,15 @@ public class JobApplicationCell extends ListCell<JobApplication> {
         header.setAlignment(Pos.TOP_LEFT);
         header.setMinWidth(0);
 
-        // ---- Applied date ----
         Label applied = new Label("Applied " + appliedOn(application.getAppliedAt()));
         applied.getStyleClass().add("application-meta");
 
-        // ---- Employer note (or the default received message) ----
         Label note = new Label(noteText(application));
         note.getStyleClass().add("application-note");
         note.setWrapText(true);
         note.setMinWidth(0);
         note.setMaxWidth(Double.MAX_VALUE);
 
-        // ---- Action ----
         Button view = new Button("View application");
         view.getStyleClass().add("btn-application");
         view.setOnAction(e -> onView.accept(application));
@@ -88,15 +78,19 @@ public class JobApplicationCell extends ListCell<JobApplication> {
         setText(null);
     }
 
-    private static String roleTitle(Job job, Company company) {
+    private static String roleTitle(com.jobportal.desktop.models.Job job, com.jobportal.desktop.models.Company company) {
         String title = orDash(job == null ? null : job.getTitle());
         String name = company == null ? null : company.getName();
         return (name == null || name.isBlank()) ? title : title + " · " + name;
     }
 
-    /** Figma shows the raw status, upper-cased: PENDING, IN_REVIEW, … */
     private static String statusText(String status) {
-        return (status == null || status.isBlank()) ? "—" : status.trim().toUpperCase(Locale.ROOT);
+        if (status == null || status.isBlank()) return "—";
+        try {
+            return JobApplicationStatus.valueOf(status.trim().toUpperCase(Locale.ROOT)).name();
+        } catch (IllegalArgumentException ex) {
+            return status.trim().toUpperCase(Locale.ROOT);
+        }
     }
 
     private static String appliedOn(Instant appliedAt) {

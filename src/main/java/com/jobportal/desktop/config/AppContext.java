@@ -2,17 +2,23 @@ package com.jobportal.desktop.config;
 
 import com.jobportal.desktop.auth.repository.AuthRepository;
 import com.jobportal.desktop.auth.repository.impl.InMemoryAuthRepositoryImpl;
+import com.jobportal.desktop.contact.repository.ContactRepository;
+import com.jobportal.desktop.contact.repository.impl.InMemoryContactRepository;
 import com.jobportal.desktop.data.*;
 import com.jobportal.desktop.data.data_source_in_memory_implementation.*;
 import com.jobportal.desktop.models.User;
 import com.jobportal.desktop.user.repository.AdminRepository;
-import com.jobportal.desktop.contact.repository.ContactRepository;
 import com.jobportal.desktop.user.repository.EmployerRepository;
+import com.jobportal.desktop.user.repository.JobApplicationRepository;
 import com.jobportal.desktop.user.repository.JobSeekerRepository;
+import com.jobportal.desktop.user.repository.ProfileRepository;
+import com.jobportal.desktop.user.repository.SavedJobRepository;
 import com.jobportal.desktop.user.repository.impl.InMemoryAdminRepository;
-import com.jobportal.desktop.contact.repository.impl.InMemoryContactRepository;
 import com.jobportal.desktop.user.repository.impl.InMemoryEmployerRepository;
+import com.jobportal.desktop.user.repository.impl.InMemoryJobApplicationRepository;
 import com.jobportal.desktop.user.repository.impl.InMemoryJobSeekerRepository;
+import com.jobportal.desktop.user.repository.impl.InMemoryProfileRepository;
+import com.jobportal.desktop.user.repository.impl.InMemorySavedJobRepository;
 
 /**
  * Composition root: created exactly once in JobifyApp.start().
@@ -40,8 +46,11 @@ public final class AppContext {
     private final AuthRepository authRepository;
     private final JobSeekerRepository seekerHomeRepository;
     private final EmployerRepository employerRepository;
+    private final ProfileRepository profileRepository;
+    private final JobApplicationRepository jobApplicationRepository;
+    private final SavedJobRepository savedJobRepository;
 
-    // ---- session ----
+    // ---- session (set by AuthController on real sign-in / sign-up) ----
     private User currentUser;
 
     public AppContext() {
@@ -65,38 +74,33 @@ public final class AppContext {
         this.adminRepository = new InMemoryAdminRepository(companyDataSource, userDataSource);
         this.contactRepository = new InMemoryContactRepository(contactDataSource);
         this.authRepository = new InMemoryAuthRepositoryImpl(userDataSource, profileDataSource);
-        this.seekerHomeRepository = new InMemoryJobSeekerRepository(jobDataSource, savedJobDataSource,jobApplicationDataSource);
+        this.seekerHomeRepository = new InMemoryJobSeekerRepository(jobDataSource, savedJobDataSource, jobApplicationDataSource);
         this.employerRepository = new InMemoryEmployerRepository(
-                 companyDataSource, jobDataSource, jobApplicationDataSource, profileDataSource,paymentDataSource);
-        // Add more as they are implemented, e.g.:
-        // this.jobRepository = new InMemoryJobRepository(jobDataSource);
-        // this.applicationRepository = new InMemoryJobApplicationRepository(jobApplicationDataSource);
+                companyDataSource, jobDataSource, jobApplicationDataSource, profileDataSource, paymentDataSource);
+        this.profileRepository = new InMemoryProfileRepository(userDataSource, profileDataSource);
+        this.jobApplicationRepository = new InMemoryJobApplicationRepository(jobApplicationDataSource);
+        this.savedJobRepository = new InMemorySavedJobRepository(savedJobDataSource);
     }
 
     // ---- repositories for controllers ----
 
-    public AdminRepository admin() {
-        return adminRepository;
-    }
-    public ContactRepository contactRepository() {
-        return contactRepository;
-    }
-    public AuthRepository authRepository() {
-        return authRepository;
-    }
+    public AdminRepository admin() { return adminRepository; }
+    public ContactRepository contactRepository() { return contactRepository; }
+    public AuthRepository authRepository() { return authRepository; }
+    public JobSeekerRepository getSeekerHomeRepository() { return seekerHomeRepository; }
+    public EmployerRepository employerRepository() { return employerRepository; }
+
+    public ProfileRepository profiles() { return profileRepository; }
+    public JobApplicationRepository jobApplications() { return jobApplicationRepository; }
+    public SavedJobRepository savedJobs() { return savedJobRepository; }
+
     // ---- session ----
 
-    public void setUser(User user) {
-        this.currentUser = user;
-    }
+    public void setUser(User user) { this.currentUser = user; }
 
-    public void signOut() {
-        this.currentUser = null;
-    }
+    public void signOut() { this.currentUser = null; }
 
-    public boolean isSignedIn() {
-        return currentUser != null;
-    }
+    public boolean isSignedIn() { return currentUser != null; }
 
     public User currentUser() {
         if (currentUser == null) {
@@ -105,27 +109,17 @@ public final class AppContext {
         return currentUser;
     }
 
-    public Long currentUserId() {
-        return currentUser().getId();
-    }
-
-    public JobSeekerRepository getSeekerHomeRepository() {
-        return seekerHomeRepository;
-    }
-
-    public EmployerRepository employerRepository() {
-        return employerRepository;
-    }
+    public Long currentUserId() { return currentUser().getId(); }
 
     // ---- raw data sources ----
     // Exposed only for repositories not created here yet and for auth/demo code.
     // Controllers should go through a repository, not these.
 
-    public CompanyDataSource companyDataSource()          { return companyDataSource; }
-    public JobDataSource jobDataSource()                  { return jobDataSource; }
-    public UserDataSource userDataSource()                { return userDataSource; }
-    public ProfileDataSource profileDataSource()          { return profileDataSource; }
+    public CompanyDataSource companyDataSource() { return companyDataSource; }
+    public JobDataSource jobDataSource() { return jobDataSource; }
+    public UserDataSource userDataSource() { return userDataSource; }
+    public ProfileDataSource profileDataSource() { return profileDataSource; }
     public JobApplicationDataSource jobApplicationDataSource() { return jobApplicationDataSource; }
-    public SavedJobDataSource savedJobDataSource()        { return savedJobDataSource; }
-    public ContactDataSource contactDataSource()          { return contactDataSource; }
+    public SavedJobDataSource savedJobDataSource() { return savedJobDataSource; }
+    public ContactDataSource contactDataSource() { return contactDataSource; }
 }

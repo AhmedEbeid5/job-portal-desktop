@@ -3,7 +3,7 @@ package com.jobportal.desktop.user.controller.seeker;
 import com.jobportal.desktop.common.components.JobApplicationCell;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.data.JobApplicationDataSource;
+import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.JobApplication;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -16,12 +16,10 @@ import java.util.List;
 
 public class MyApplicationController {
 
-    private static final Long SIGNED_IN_USER_ID = 3L;
+    private final AppContext context;
 
-    private final JobApplicationDataSource applicationDataSource;
-
-    public MyApplicationController(JobApplicationDataSource applicationDataSource) {
-        this.applicationDataSource = applicationDataSource;
+    public MyApplicationController(AppContext context) {
+        this.context = context;
     }
 
     private static final Comparator<JobApplication> NEWEST_FIRST =
@@ -51,9 +49,8 @@ public class MyApplicationController {
     }
 
     private void loadApplications() {
-        // Seed data lives in JobApplicationDataSourceInMemoryImplementation.
-        // Real call will be: jobApplicationService.findByUserId(currentUserId);
-        List<JobApplication> mine = applicationDataSource.findByUserId(SIGNED_IN_USER_ID);
+        // Load applications for the signed-in user through the repository (shared state).
+        List<JobApplication> mine = context.jobApplications().findByUserId(context.currentUserId());
         mine.sort(NEWEST_FIRST);
         applications.setAll(mine);
     }

@@ -48,6 +48,7 @@ public final class Screens {
     public static final String UPDATE_FILE_FAILED = "/views/seeker/dialog/update-file-failed.fxml";
     public static final String UPDATE_PROFILE_FILE = "/views/seeker/dialog/update-profile-file.fxml";
     public static final String WITHDRAW_APPLICATION = "/views/seeker/dialog/withdraw-application.fxml";
+    public static final String REMOVE_SAVED_JOB = "/views/seeker/dialog/remove-saved-job.fxml";
 
     public static final String EMPLOYER_ACCESS= "/views/employer/company-access.fxml";
     public static final String EMPLOYER_CREATE_JOB = "/views/employer/create-job.fxml";
