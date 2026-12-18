@@ -10,6 +10,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+import java.time.Instant;
+
 import static com.jobportal.desktop.common.navigation.Screens.EMPLOYER_DASHBOARD;
 import static com.jobportal.desktop.common.navigation.Screens.SEEKER_MESSAGE_SENT;
 
@@ -65,6 +67,7 @@ public class ContactAdmin {
         contact.setMessage(message);
         contact.setUserType("EMPLOYER");
         contact.setStatus("PENDING");
+        contact.setCreatedAt(Instant.now());
         contactRepository.send(contact);
 
         showError("", false);

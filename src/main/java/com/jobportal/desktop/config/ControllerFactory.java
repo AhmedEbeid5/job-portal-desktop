@@ -11,7 +11,7 @@ public final class ControllerFactory {
     public static Object create(Class<?> type, AppContext ctx) {
         // instanceof will be wrong if there is sub-classes
         if (type == AdminCompaniesController.class)
-            return new AdminCompaniesController(ctx.admin());
+            return new AdminCompaniesController(ctx.adminRepository());
         if (type == MyApplicationController.class)
             return new MyApplicationController(ctx);
         if (type == AdminContactsController.class)
@@ -19,7 +19,7 @@ public final class ControllerFactory {
         if (type == AuthController.class)
             return new AuthController(ctx.authRepository());
         if (type == FindUserController.class)
-            return new FindUserController(ctx.admin());
+            return new FindUserController(ctx.adminRepository());
         if(type == SeekerHomeController.class)
             return new SeekerHomeController(ctx.getSeekerHomeRepository());
         if (type == FindJobController.class)
@@ -29,7 +29,7 @@ public final class ControllerFactory {
         if (type == ApplyToJobController.class)
             return new ApplyToJobController(ctx.getSeekerHomeRepository());
         if (type == SavedJobsController.class)
-            return new SavedJobsController(ctx);
+            return new SavedJobsController(ctx.getSeekerHomeRepository());
 
         // Seeker profile / application / saved-job flows backed by AppContext repositories.
         if (type == MyProfileController.class)
@@ -46,6 +46,8 @@ public final class ControllerFactory {
             return new ApplicationWithdrawnController(ctx);
         if (type == RemoveSavedJobController.class)
             return new RemoveSavedJobController(ctx);
+        if (type == SeekerContactController.class)
+            return new SeekerContactController(ctx.contactRepository());
 
         if (type == EmployerDashboard.class)
             return new EmployerDashboard(ctx.employerRepository());

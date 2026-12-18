@@ -80,7 +80,6 @@ public class CreateJobController {
             Router.goTo(Screens.EMPLOYER_PAYMENT, job); // payment screen receives the job
             return;
         }
-
         Job saved = repository.saveDraft(currentEmployer(), job);
         Router.goTo(Screens.EMPLOYER_JOB_OVERVIEW, saved);
     }

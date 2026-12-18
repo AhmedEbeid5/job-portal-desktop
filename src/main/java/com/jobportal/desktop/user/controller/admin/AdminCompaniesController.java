@@ -195,9 +195,9 @@ public class AdminCompaniesController {
 
         Instant now = Instant.now();
         company.setCreatedAt(now);
-        company.setCreatedBy("ADMIN");
+        company.setCreatedBy(Router.context().currentUser().getName());
         company.setUpdatedAt(now);
-        company.setUpdatedBy("ADMIN");
+        company.setUpdatedBy(Router.context().currentUser().getName());
 
         adminRepository.addCompany(company);          // saves into CompanyDataSource
         Router.goTo(Screens.ADMIN_COMPANIES);         // list reloads from the repo

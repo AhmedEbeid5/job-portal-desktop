@@ -88,6 +88,10 @@ public class InMemoryEmployerRepository implements EmployerRepository {
         if (draft.getSalaryPeriod() == null || draft.getSalaryPeriod().isBlank()) {
             draft.setSalaryPeriod("year");
         }
+        draft.setCreatedBy(employer.getName());
+        draft.setCreatedAt(Instant.now());
+        draft.setUpdatedBy(employer.getName());
+        draft.setUpdatedAt(Instant.now());
         return jobDataSource.save(draft);
     }
 

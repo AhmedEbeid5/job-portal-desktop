@@ -1,15 +1,10 @@
 package com.jobportal.desktop.data.data_source_in_memory_implementation;
 
 import com.jobportal.desktop.data.ContactDataSource;
-import com.jobportal.desktop.dto.PageResponseDto;
-import com.jobportal.desktop.dto.PageableDto;
-import com.jobportal.desktop.dto.SortDto;
-import com.jobportal.desktop.dto.SortOrderDto;
 import com.jobportal.desktop.models.Contact;
 
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -62,42 +57,7 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
         return Optional.empty();
     }
 
-    @Override
-    public PageResponseDto<Contact> findPage(int pageNumber, int pageSize, String sortBy, String sortDir) {
-        int safePageNumber = Math.max(pageNumber, 0);
-        int safePageSize = pageSize <= 0 ? 10 : pageSize;
-        String direction = "desc".equalsIgnoreCase(sortDir) ? "desc" : "asc";
-        String property = sortBy == null || sortBy.isBlank() ? "createdAt" : sortBy;
 
-        List<Contact> sorted = new ArrayList<>(contacts);
-        Comparator<Contact> comparator = comparatorFor(property);
-        if ("desc".equals(direction)) {
-            comparator = comparator.reversed();
-        }
-        sorted.sort(comparator);
-
-        long totalElements = sorted.size();
-        int totalPages = (int) Math.ceil((double) totalElements / safePageSize);
-        int from = Math.min(safePageNumber * safePageSize, sorted.size());
-        int to = Math.min(from + safePageSize, sorted.size());
-        List<Contact> content = new ArrayList<>(sorted.subList(from, to));
-
-        SortDto sort = new SortDto(false, true, false, List.of(new SortOrderDto(direction.toUpperCase(), property, false, "NATIVE")));
-        PageableDto pageable = new PageableDto(safePageNumber, safePageSize, (long) safePageNumber * safePageSize, true, false, sort);
-        return new PageResponseDto<>(
-                content,
-                pageable,
-                totalPages == 0 || safePageNumber >= totalPages - 1,
-                totalElements,
-                totalPages,
-                safePageSize,
-                safePageNumber,
-                sort,
-                safePageNumber == 0,
-                content.size(),
-                content.isEmpty()
-        );
-    }
 
     @Override
     public Contact save(Contact contact) {
@@ -128,14 +88,4 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
         return contact;
     }
 
-    private Comparator<Contact> comparatorFor(String property) {
-        return switch (property) {
-            case "name" -> Comparator.comparing((Contact contact) -> contact.getName(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "userType" -> Comparator.comparing((Contact contact) -> contact.getUserType(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "subject" -> Comparator.comparing((Contact contact) -> contact.getSubject(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "status" -> Comparator.comparing((Contact contact) -> contact.getStatus(), Comparator.nullsLast(Comparator.naturalOrder()));
-            case "email" -> Comparator.comparing((Contact contact) -> contact.getEmail(), Comparator.nullsLast(Comparator.naturalOrder()));
-            default -> Comparator.comparing((Contact contact) -> contact.getCreatedAt(), Comparator.nullsLast(Comparator.naturalOrder()));
-        };
-    }
 }

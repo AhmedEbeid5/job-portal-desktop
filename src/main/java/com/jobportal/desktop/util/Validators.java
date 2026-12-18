@@ -85,9 +85,4 @@ public final class Validators {
         if (min != null && max != null) return min.compareTo(max) <= 0;
         return true;
     }
-
-    /** Convenience overload for whole-number callers. */
-    public static boolean isSalaryRange(long min, long max) {
-        return isSalaryRange(BigDecimal.valueOf(min), BigDecimal.valueOf(max));
-    }
 }

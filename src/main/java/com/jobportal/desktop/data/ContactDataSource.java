@@ -1,6 +1,5 @@
 package com.jobportal.desktop.data;
 
-import com.jobportal.desktop.dto.PageResponseDto;
 import com.jobportal.desktop.models.Contact;
 
 import java.util.List;
@@ -16,8 +15,6 @@ public interface ContactDataSource {
     List<Contact> findNew();
 
     Optional<Contact> findById(Long id);
-
-    PageResponseDto<Contact> findPage(int pageNumber, int pageSize, String sortBy, String sortDir);
 
     Contact save(Contact contact);
 
