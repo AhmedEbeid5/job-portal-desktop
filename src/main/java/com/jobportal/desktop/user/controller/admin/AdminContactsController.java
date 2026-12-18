@@ -108,7 +108,7 @@ public class AdminContactsController {
 
         if (current.getId() != null) {
             System.out.println("in 3.5");
-            contactRepository.close(current.getId());
+            contactRepository.close(Router.context().currentUser().getName(),current.getId());
         }
 
         System.out.println("in 4");

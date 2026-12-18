@@ -58,6 +58,7 @@ public class SeekerContactController {
         contact.setUserType("JOB_SEEKER");
         contact.setStatus("PENDING");
         contact.setCreatedAt(Instant.now());
+        contact.setCreatedBy(user != null && user.getName() != null ? user.getName() : "Seeker");
         contactRepository.send(contact);
 
         DialogHelper.show(Screens.SEEKER_MESSAGE_SENT, null);

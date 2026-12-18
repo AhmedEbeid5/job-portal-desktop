@@ -1,10 +1,12 @@
 package com.jobportal.desktop.contact.repository.impl;
 
+import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.data.ContactDataSource;
 import com.jobportal.desktop.models.Contact;
 import com.jobportal.desktop.contact.repository.ContactRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public class InMemoryContactRepository implements ContactRepository {
 
@@ -30,8 +32,14 @@ public class InMemoryContactRepository implements ContactRepository {
     }
 
     @Override
-    public boolean close(Long id) {
-        return contactDataSource.updateStatus(id, "CLOSED").isPresent();
+    public boolean close(String username,Long id) {
+        Optional<Contact> c = contactDataSource.updateStatus(id, "CLOSED");
+        if(c.isPresent()){
+            c.get().setUpdatedAt(java.time.Instant.now());
+            c.get().setUpdatedBy(username);
+            return true;
+        }
+        return false;
     }
 
 

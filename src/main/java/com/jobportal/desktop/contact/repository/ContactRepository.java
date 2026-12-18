@@ -8,5 +8,5 @@ public interface ContactRepository {
     List<Contact> findPending();
     List<Contact> findAll();
     Contact send(Contact contact);
-    boolean close(Long id);
+    boolean close(String username, Long id);
 }

@@ -68,6 +68,7 @@ public class ContactAdmin {
         contact.setUserType("EMPLOYER");
         contact.setStatus("PENDING");
         contact.setCreatedAt(Instant.now());
+        contact.setCreatedBy(user != null && user.getName() != null ? user.getName() : "Employer");
         contactRepository.send(contact);
 
         showError("", false);
