@@ -1,9 +1,10 @@
 package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.dialogs.DialogHelper;
+import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Profile;
+import com.jobportal.desktop.user.repository.ProfileRepository;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -17,7 +18,7 @@ import java.util.Locale;
 
 public class UpdateProfileFileController {
 
-    private final AppContext context;
+    private final ProfileRepository profileRepository;
 
     @FXML private TextField profilePhotoTextField;
     @FXML private TextField resumeTextField;
@@ -33,8 +34,8 @@ public class UpdateProfileFileController {
     private String selectedResumeType;
     private boolean supportedSelection;
 
-    public UpdateProfileFileController(AppContext context) {
-        this.context = context;
+    public UpdateProfileFileController(ProfileRepository profileRepository) {
+        this.profileRepository = profileRepository;
     }
 
     @FXML
@@ -43,7 +44,7 @@ public class UpdateProfileFileController {
         chooseDiffBtn.setOnAction(e -> chooseFile());
         cancelBtn.setOnAction(e -> close());
 
-        Profile profile = context.profiles().findByUserId(context.currentUserId());
+        Profile profile = profileRepository.findByUserId(Router.context().currentUserId());
         if (notBlank(profile.getProfilePictureName())) {
             profilePhotoTextField.setText(profile.getProfilePictureName() + " \u00b7 Current");
         }
@@ -95,13 +96,13 @@ public class UpdateProfileFileController {
     }
 
     private void onUpload() {
-        Long userId = context.currentUserId();
+        Long userId = Router.context().currentUserId();
         if (supportedSelection) {
             if (selectedPhoto != null) {
-                context.profiles().updatePhoto(userId, selectedPhoto, selectedPhotoName, selectedPhotoType);
+                profileRepository.updatePhoto(userId, selectedPhoto, selectedPhotoName, selectedPhotoType);
             }
             if (selectedResume != null) {
-                context.profiles().updateResume(userId, selectedResume, selectedResumeName, selectedResumeType);
+                profileRepository.updateResume(userId, selectedResume, selectedResumeName, selectedResumeType);
             }
         }
 

@@ -2,7 +2,6 @@ package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.JobApplication;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -10,17 +9,11 @@ import javafx.scene.control.Label;
 
 public class ApplicationWithdrawnController {
 
-    private final AppContext context;
-
     @FXML private Button backToAppBtn;
     @FXML private Button doneBtn;
     @FXML private Label messageLabel;
 
     private JobApplication application;
-
-    public ApplicationWithdrawnController(AppContext context) {
-        this.context = context;
-    }
 
     @FXML
     private void initialize() {

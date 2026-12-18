@@ -13,7 +13,7 @@ public final class ControllerFactory {
         if (type == AdminCompaniesController.class)
             return new AdminCompaniesController(ctx.admin());
         if (type == MyApplicationController.class)
-            return new MyApplicationController(ctx);
+            return new MyApplicationController(ctx.jobApplications());
         if (type == AdminContactsController.class)
             return new AdminContactsController(ctx.contactRepository());
         if (type == AuthController.class)
@@ -29,23 +29,24 @@ public final class ControllerFactory {
         if (type == ApplyToJobController.class)
             return new ApplyToJobController(ctx.getSeekerHomeRepository());
         if (type == SavedJobsController.class)
-            return new SavedJobsController(ctx);
-
-        // Seeker profile / application / saved-job flows backed by AppContext repositories.
-        if (type == MyProfileController.class)
-            return new MyProfileController(ctx);
-        if (type == ProfileEditController.class)
-            return new ProfileEditController(ctx);
-        if (type == UpdateProfileFileController.class)
-            return new UpdateProfileFileController(ctx);
-        if (type == FilesReadyController.class)
-            return new FilesReadyController(ctx);
-        if (type == WithdrawApplicationController.class)
-            return new WithdrawApplicationController(ctx);
-        if (type == ApplicationWithdrawnController.class)
-            return new ApplicationWithdrawnController(ctx);
+            return new SavedJobsController(ctx.savedJobs());
+        if (type == SeekerContactController.class)
+            return new SeekerContactController(ctx.contactRepository());
         if (type == RemoveSavedJobController.class)
-            return new RemoveSavedJobController(ctx);
+            return new RemoveSavedJobController(ctx.savedJobs());
+
+        // Seeker controllers receive only the repository they need.
+        // The signed-in user comes from Router.context(), like the employer controllers.
+        if (type == MyProfileController.class)
+            return new MyProfileController(ctx.profiles());
+        if (type == ProfileEditController.class)
+            return new ProfileEditController(ctx.profiles());
+        if (type == UpdateProfileFileController.class)
+            return new UpdateProfileFileController(ctx.profiles());
+        if (type == FilesReadyController.class)
+            return new FilesReadyController(ctx.profiles());
+        if (type == WithdrawApplicationController.class)
+            return new WithdrawApplicationController(ctx.jobApplications());
 
         if (type == EmployerDashboard.class)
             return new EmployerDashboard(ctx.employerRepository());

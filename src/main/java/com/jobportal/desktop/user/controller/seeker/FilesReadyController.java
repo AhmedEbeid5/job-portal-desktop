@@ -3,8 +3,8 @@ package com.jobportal.desktop.user.controller.seeker;
 import com.jobportal.desktop.common.components.ProfilePhoto;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Profile;
+import com.jobportal.desktop.user.repository.ProfileRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,15 +12,15 @@ import javafx.scene.image.ImageView;
 
 public class FilesReadyController {
 
-    private final AppContext context;
+    private final ProfileRepository profileRepository;
 
     @FXML private Button doneBtn;
     @FXML private ImageView myImage;
     @FXML private Label imageNameLabel;
     @FXML private Label resumeNameLabel;
 
-    public FilesReadyController(AppContext context) {
-        this.context = context;
+    public FilesReadyController(ProfileRepository profileRepository) {
+        this.profileRepository = profileRepository;
     }
 
     @FXML
@@ -33,7 +33,7 @@ public class FilesReadyController {
     }
 
     private void showSavedFiles() {
-        Profile profile = context.profiles().findByUserId(context.currentUserId());
+        Profile profile = profileRepository.findByUserId(Router.context().currentUserId());
         ProfilePhoto.render(myImage, profile.getProfilePicture(), 80);
 
         String photoName = profile.getProfilePictureName();

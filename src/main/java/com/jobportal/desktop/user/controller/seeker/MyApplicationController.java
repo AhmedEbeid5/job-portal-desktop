@@ -3,8 +3,8 @@ package com.jobportal.desktop.user.controller.seeker;
 import com.jobportal.desktop.common.components.JobApplicationCell;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.user.repository.JobApplicationRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -16,10 +16,10 @@ import java.util.List;
 
 public class MyApplicationController {
 
-    private final AppContext context;
+    private final JobApplicationRepository jobApplicationRepository;
 
-    public MyApplicationController(AppContext context) {
-        this.context = context;
+    public MyApplicationController(JobApplicationRepository jobApplicationRepository) {
+        this.jobApplicationRepository = jobApplicationRepository;
     }
 
     private static final Comparator<JobApplication> NEWEST_FIRST =
@@ -50,7 +50,7 @@ public class MyApplicationController {
 
     private void loadApplications() {
         // Load applications for the signed-in user through the repository (shared state).
-        List<JobApplication> mine = context.jobApplications().findByUserId(context.currentUserId());
+        List<JobApplication> mine = jobApplicationRepository.findByUserId(Router.context().currentUserId());
         mine.sort(NEWEST_FIRST);
         applications.setAll(mine);
     }

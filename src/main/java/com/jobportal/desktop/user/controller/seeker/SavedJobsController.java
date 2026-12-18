@@ -3,9 +3,9 @@ package com.jobportal.desktop.user.controller.seeker;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.user.repository.SavedJobRepository;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -30,15 +30,15 @@ public class SavedJobsController {
     private static final DateTimeFormatter DATE_FMT =
             DateTimeFormatter.ofPattern("d MMM yyyy", Locale.US).withZone(ZoneId.systemDefault());
 
-    private final AppContext context;
+    private final SavedJobRepository savedJobRepository;
 
     @FXML private ScrollPane savedScroll;
     @FXML private VBox savedList;
     @FXML private VBox contentVbox;
     @FXML private Button browseJobsBtn;
 
-    public SavedJobsController(AppContext context) {
-        this.context = context;
+    public SavedJobsController(SavedJobRepository savedJobRepository) {
+        this.savedJobRepository = savedJobRepository;
     }
 
     @FXML
@@ -48,8 +48,8 @@ public class SavedJobsController {
     }
 
     public void loadSavedJobs() {
-        List<Job> jobs = context.isSignedIn()
-                ? context.savedJobs().findByUserId(context.currentUserId())
+        List<Job> jobs = Router.context().isSignedIn()
+                ? savedJobRepository.findByUserId(Router.context().currentUserId())
                 : List.of();
         savedList.getChildren().clear();
         for (Job job : jobs) {

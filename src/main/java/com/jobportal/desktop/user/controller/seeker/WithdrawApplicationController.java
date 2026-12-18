@@ -2,10 +2,10 @@ package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.user.repository.JobApplicationRepository;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,7 +13,7 @@ import javafx.scene.control.Label;
 
 public class WithdrawApplicationController {
 
-    private final AppContext context;
+    private final JobApplicationRepository jobApplicationRepository;
 
     @FXML private Button withdrawBtn;
     @FXML private Button keepBtn;
@@ -21,8 +21,8 @@ public class WithdrawApplicationController {
 
     private JobApplication application;
 
-    public WithdrawApplicationController(AppContext context) {
-        this.context = context;
+    public WithdrawApplicationController(JobApplicationRepository jobApplicationRepository) {
+        this.jobApplicationRepository = jobApplicationRepository;
     }
 
     @FXML
@@ -44,7 +44,7 @@ public class WithdrawApplicationController {
         if (application != null && application.getUser() != null && application.getJob() != null) {
             Long userId = application.getUser().getId();
             Long jobId = application.getJob().getId();
-            removed = context.jobApplications().withdraw(userId, jobId);
+            removed = jobApplicationRepository.withdraw(userId, jobId);
             if (removed) {
                 Job job = application.getJob();
                 Integer count = job.getApplicationsCount();

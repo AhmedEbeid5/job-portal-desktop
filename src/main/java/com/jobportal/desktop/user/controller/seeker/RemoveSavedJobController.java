@@ -1,15 +1,16 @@
 package com.jobportal.desktop.user.controller.seeker;
 
-import com.jobportal.desktop.config.AppContext;
+import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
+import com.jobportal.desktop.user.repository.SavedJobRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class RemoveSavedJobController {
 
-    private final AppContext context;
+    private final SavedJobRepository savedJobRepository;
 
     @FXML private Label jobLabel;
     @FXML private Button removeBtn;
@@ -18,8 +19,8 @@ public class RemoveSavedJobController {
     private Job job;
     private Runnable onRemoved;
 
-    public RemoveSavedJobController(AppContext context) {
-        this.context = context;
+    public RemoveSavedJobController(SavedJobRepository savedJobRepository) {
+        this.savedJobRepository = savedJobRepository;
     }
 
     @FXML
@@ -41,7 +42,7 @@ public class RemoveSavedJobController {
 
     private void onRemove() {
         if (job != null && job.getId() != null) {
-            context.savedJobs().remove(context.currentUserId(), job.getId());
+            savedJobRepository.remove(Router.context().currentUserId(), job.getId());
         }
         close();
         if (onRemoved != null) {

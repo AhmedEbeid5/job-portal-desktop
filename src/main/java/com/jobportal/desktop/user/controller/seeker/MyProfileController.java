@@ -4,9 +4,9 @@ import com.jobportal.desktop.common.components.ProfilePhoto;
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
-import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Profile;
 import com.jobportal.desktop.models.User;
+import com.jobportal.desktop.user.repository.ProfileRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,7 +14,7 @@ import javafx.scene.image.ImageView;
 
 public class MyProfileController {
 
-    private final AppContext context;
+    private final ProfileRepository profileRepository;
 
     @FXML private Button editProfileBtn;
     @FXML private Button photoAndResumeBtn;
@@ -30,8 +30,8 @@ public class MyProfileController {
     @FXML private Label portfolioLabel;
     @FXML private Label resumeUploadedLabel;
 
-    public MyProfileController(AppContext context) {
-        this.context = context;
+    public MyProfileController(ProfileRepository profileRepository) {
+        this.profileRepository = profileRepository;
     }
 
     @FXML
@@ -43,9 +43,9 @@ public class MyProfileController {
     }
 
     private void showProfile() {
-        Long userId = context.currentUserId();
-        User user = context.profiles().findUser(userId);
-        Profile profile = user.getProfile() != null ? user.getProfile() : context.profiles().findByUserId(userId);
+        Long userId = Router.context().currentUserId();
+        User user = profileRepository.findUser(userId);
+        Profile profile = user.getProfile() != null ? user.getProfile() : profileRepository.findByUserId(userId);
 
         String jobTitle = text(profile.getJobTitle(), "Not set");
         String location = text(profile.getLocation(), "Not set");
