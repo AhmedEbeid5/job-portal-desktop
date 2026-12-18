@@ -96,15 +96,22 @@ public class AdminContactsController {
 
     @FXML
     private void onCloseMessage() {
+        System.out.println("in 1");
         if (current == null) return;
+
+        System.out.println("in 2");
 
         CloseMessageController confirm = DialogHelper.show(Screens.CLOSE_MESSAGE_DIALOG,
                 (CloseMessageController c) -> c.setContact(current));
         if (!confirm.isConfirmed()) return;
+        System.out.println("in 3");
 
         if (current.getId() != null) {
+            System.out.println("in 3.5");
             contactRepository.close(current.getId());
         }
+
+        System.out.println("in 4");
 
         current = null;
         Router.goTo(Screens.ADMIN_MESSAGES);
