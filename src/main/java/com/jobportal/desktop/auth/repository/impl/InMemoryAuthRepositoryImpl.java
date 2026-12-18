@@ -36,12 +36,14 @@ public class InMemoryAuthRepositoryImpl implements AuthRepository {
     public Optional<User> signUp(User user, String password, String jobTitle, String location, String experienceLevel, String professionalBio) {
         try {
             User savedUser = userDataSource.save(user);
-            Profile p = new Profile();
-            p.setJobTitle(jobTitle);
-            p.setLocation(location);
-            p.setExperienceLevel(experienceLevel);
-            p.setProfessionalBio(professionalBio);
-            p = profileDataSource.saveForFirstTime(savedUser);
+            Profile p = profileDataSource.saveForFirstTime(savedUser);
+            // Step 2 is optional: only store what the seeker actually entered.
+            // Empty values are left untouched so the profile keeps its defaults.
+            if (hasText(jobTitle)) p.setJobTitle(jobTitle.trim());
+            if (hasText(location)) p.setLocation(location.trim());
+            if (hasText(experienceLevel)) p.setExperienceLevel(experienceLevel.trim());
+            if (hasText(professionalBio)) p.setProfessionalBio(professionalBio.trim());
+            profileDataSource.save(p);
             savedUser.setProfile(p);
             savedUser.setPasswordHash(password); // i will hash the password before saving it
             savedUser.setRole(Role.ROLE_JOB_SEEKER);
@@ -73,5 +75,9 @@ public class InMemoryAuthRepositoryImpl implements AuthRepository {
     @Override
     public void logout(User user) {
 
+    }
+
+    private static boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 }
