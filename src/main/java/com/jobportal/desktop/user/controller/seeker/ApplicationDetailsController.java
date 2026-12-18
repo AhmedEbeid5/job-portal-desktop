@@ -6,6 +6,7 @@ import com.jobportal.desktop.common.navigation.Screens;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.models.JobApplication;
+import com.jobportal.desktop.models.JobApplicationStatus;
 import com.jobportal.desktop.models.Profile;
 import com.jobportal.desktop.models.User;
 import javafx.fxml.FXML;
@@ -24,8 +25,8 @@ public class ApplicationDetailsController {
             DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.US).withZone(ZoneId.systemDefault());
 
     @FXML private Button browseJobsBtn;
-    @FXML private Button viewJobBtn;
     @FXML private Button withdrawBtn;
+    @FXML private Button viewJobBtn;
     @FXML private VBox v1;
     @FXML private VBox v2;
     @FXML private Label jobNamelabel;
@@ -40,10 +41,11 @@ public class ApplicationDetailsController {
 
     @FXML
     private void initialize() {
-        browseJobsBtn.setOnAction(e -> Router.goTo(Screens.FIND_JOBS));
-        viewJobBtn.setOnAction(e -> openJob());
+        browseJobsBtn.setOnAction(e -> Router.goTo(Screens.SEEKER_PROFILE_EDIT));
+        if (viewJobBtn != null) {
+            viewJobBtn.setOnAction(e -> openJob());
+        }
 
-        // MyApplicationController passes the clicked JobApplication through Router.
         if (Router.getData() instanceof JobApplication selected) {
             showApplication(selected);
         } else {
@@ -71,6 +73,14 @@ public class ApplicationDetailsController {
         show(v2);
     }
 
+    private void openJob() {
+        if (application != null && application.getJob() != null) {
+            Router.goTo(Screens.JOB_DETAILS, application.getJob());
+        } else {
+            Router.goTo(Screens.FIND_JOBS);
+        }
+    }
+
     /**
      * Called by the withdrawn dialog's Done button. The page stays on
      * application-details.fxml, the record card (v2) disappears and the
@@ -92,14 +102,6 @@ public class ApplicationDetailsController {
         show(v1);
     }
 
-    private void openJob() {
-        if (application != null && application.getJob() != null) {
-            Router.goTo(Screens.JOB_DETAILS, application.getJob());
-        } else {
-            Router.goTo(Screens.FIND_JOBS);
-        }
-    }
-
     /** Exactly one of the two cards is visible and takes layout space. */
     private void show(VBox visibleCard) {
         v1.setVisible(visibleCard == v1);
@@ -116,7 +118,12 @@ public class ApplicationDetailsController {
     }
 
     private static String statusText(String status) {
-        return fallback(status, "—").toUpperCase(Locale.ROOT);
+        if (status == null || status.isBlank()) return "—";
+        try {
+            return JobApplicationStatus.valueOf(status.trim().toUpperCase(Locale.ROOT)).name();
+        } catch (IllegalArgumentException ex) {
+            return status.trim().toUpperCase(Locale.ROOT);
+        }
     }
 
     private static String appliedOn(Instant appliedAt) {

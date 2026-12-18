@@ -2,7 +2,7 @@ package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Screens;
-// import com.jobportal.desktop.data.ProfileSession;
+import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Profile;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -15,8 +15,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Locale;
 
-
 public class UpdateProfileFileController {
+
+    private final AppContext context;
 
     @FXML private TextField profilePhotoTextField;
     @FXML private TextField resumeTextField;
@@ -32,27 +33,30 @@ public class UpdateProfileFileController {
     private String selectedResumeType;
     private boolean supportedSelection;
 
+    public UpdateProfileFileController(AppContext context) {
+        this.context = context;
+    }
+
     @FXML
     private void initialize() {
         uploadBtn.setOnAction(e -> onUpload());
         chooseDiffBtn.setOnAction(e -> chooseFile());
         cancelBtn.setOnAction(e -> close());
 
-//        Profile profile = ProfileSession.profile();
-//        if (notBlank(profile.getProfilePictureName())) {
-//            profilePhotoTextField.setText(profile.getProfilePictureName() + " \u00b7 Current");
-//        }
-//        if (notBlank(profile.getResumeName())) {
-//            resumeTextField.setText(profile.getResumeName() + " \u00b7 Current");
-//        }
+        Profile profile = context.profiles().findByUserId(context.currentUserId());
+        if (notBlank(profile.getProfilePictureName())) {
+            profilePhotoTextField.setText(profile.getProfilePictureName() + " \u00b7 Current");
+        }
+        if (notBlank(profile.getResumeName())) {
+            resumeTextField.setText(profile.getResumeName() + " \u00b7 Current");
+        }
     }
 
     private void chooseFile() {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Choose a profile photo or resume");
         chooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter(
-                        "Profile files", "*.png", "*.jpg", "*.jpeg", "*.pdf", "*.doc", "*.docx"),
+                new FileChooser.ExtensionFilter("Profile files", "*.png", "*.jpg", "*.jpeg", "*.pdf", "*.doc", "*.docx"),
                 new FileChooser.ExtensionFilter("All files", "*.*"));
 
         File file = chooser.showOpenDialog(chooseDiffBtn.getScene().getWindow());
@@ -91,18 +95,19 @@ public class UpdateProfileFileController {
     }
 
     private void onUpload() {
-//        if (supportedSelection) {
-//            if (selectedPhoto != null) {
-//                ProfileSession.updatePhoto(selectedPhoto, selectedPhotoName, selectedPhotoType);
-//            }
-//            if (selectedResume != null) {
-//                ProfileSession.updateResume(selectedResume, selectedResumeName, selectedResumeType);
-//            }
-//        }
-//
-//        close();
-//        String next = supportedSelection ? Screens.FILES_READY : Screens.UPDATE_FILE_FAILED;
-//        Platform.runLater(() -> DialogHelper.show(next, null));
+        Long userId = context.currentUserId();
+        if (supportedSelection) {
+            if (selectedPhoto != null) {
+                context.profiles().updatePhoto(userId, selectedPhoto, selectedPhotoName, selectedPhotoType);
+            }
+            if (selectedResume != null) {
+                context.profiles().updateResume(userId, selectedResume, selectedResumeName, selectedResumeType);
+            }
+        }
+
+        close();
+        String next = supportedSelection ? Screens.FILES_READY : Screens.UPDATE_FILE_FAILED;
+        Platform.runLater(() -> DialogHelper.show(next, null));
     }
 
     private void fail() {

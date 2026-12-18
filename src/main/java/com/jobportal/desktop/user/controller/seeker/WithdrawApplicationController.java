@@ -2,6 +2,7 @@ package com.jobportal.desktop.user.controller.seeker;
 
 import com.jobportal.desktop.common.dialogs.DialogHelper;
 import com.jobportal.desktop.common.navigation.Screens;
+import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.models.JobApplication;
@@ -10,8 +11,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-
 public class WithdrawApplicationController {
+
+    private final AppContext context;
 
     @FXML private Button withdrawBtn;
     @FXML private Button keepBtn;
@@ -19,13 +21,13 @@ public class WithdrawApplicationController {
 
     private JobApplication application;
 
+    public WithdrawApplicationController(AppContext context) {
+        this.context = context;
+    }
+
     @FXML
     private void initialize() {
-        withdrawBtn.setOnAction(e -> {
-            close();
-            Platform.runLater(() -> DialogHelper.show(Screens.APPLICATION_WITHDRAWN,
-                    (ApplicationWithdrawnController controller) -> controller.setApplication(application)));
-        });
+        withdrawBtn.setOnAction(e -> onWithdraw());
         keepBtn.setOnAction(e -> close());
     }
 
@@ -35,6 +37,31 @@ public class WithdrawApplicationController {
         if (jobLabel != null && application != null) {
             jobLabel.setText(roleAndCompany(application.getJob()));
         }
+    }
+
+    private void onWithdraw() {
+        boolean removed = false;
+        if (application != null && application.getUser() != null && application.getJob() != null) {
+            Long userId = application.getUser().getId();
+            Long jobId = application.getJob().getId();
+            removed = context.jobApplications().withdraw(userId, jobId);
+            if (removed) {
+                Job job = application.getJob();
+                Integer count = job.getApplicationsCount();
+                if (count != null && count > 0) {
+                    job.setApplicationsCount(count - 1);
+                }
+            }
+        }
+
+        JobApplication withdrawn = application;
+        close();
+        final boolean wasRemoved = removed;
+        Platform.runLater(() -> DialogHelper.show(Screens.APPLICATION_WITHDRAWN,
+                (ApplicationWithdrawnController controller) -> {
+                    controller.setApplication(withdrawn);
+                    controller.setRemoved(wasRemoved);
+                }));
     }
 
     private static String roleAndCompany(Job job) {

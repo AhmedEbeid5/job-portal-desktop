@@ -3,19 +3,25 @@ package com.jobportal.desktop.user.controller.seeker;
 import com.jobportal.desktop.common.components.ProfilePhoto;
 import com.jobportal.desktop.common.navigation.Router;
 import com.jobportal.desktop.common.navigation.Screens;
+import com.jobportal.desktop.config.AppContext;
 import com.jobportal.desktop.models.Profile;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 
-
 public class FilesReadyController {
+
+    private final AppContext context;
 
     @FXML private Button doneBtn;
     @FXML private ImageView myImage;
     @FXML private Label imageNameLabel;
     @FXML private Label resumeNameLabel;
+
+    public FilesReadyController(AppContext context) {
+        this.context = context;
+    }
 
     @FXML
     private void initialize() {
@@ -27,21 +33,18 @@ public class FilesReadyController {
     }
 
     private void showSavedFiles() {
-        // TODO: Implement this method
-        // Profile profile = ProfileSession.profile();
-        // ProfilePhoto.render(myImage, profile.getProfilePicture(), 80);
+        Profile profile = context.profiles().findByUserId(context.currentUserId());
+        ProfilePhoto.render(myImage, profile.getProfilePicture(), 80);
 
-//        String photoName = profile.getProfilePictureName();
-//        imageNameLabel.setText(
-//                photoName == null || photoName.isBlank()
-//                        ? "No profile photo uploaded"
-//                        : photoName + " \u00b7 Uploaded");
-//
-//        String resumeName = profile.getResumeName();
-//        resumeNameLabel.setText(
-//                resumeName == null || resumeName.isBlank()
-//                        ? "No resume uploaded"
-//                        : resumeName + " \u00b7 Uploaded");
+        String photoName = profile.getProfilePictureName();
+        imageNameLabel.setText(photoName == null || photoName.isBlank()
+                ? "No profile photo uploaded"
+                : photoName + " \u00b7 Uploaded");
+
+        String resumeName = profile.getResumeName();
+        resumeNameLabel.setText(resumeName == null || resumeName.isBlank()
+                ? "No resume uploaded"
+                : resumeName + " \u00b7 Uploaded");
     }
 
     private void close() {

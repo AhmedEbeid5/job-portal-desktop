@@ -13,7 +13,7 @@ public final class ControllerFactory {
         if (type == AdminCompaniesController.class)
             return new AdminCompaniesController(ctx.admin());
         if (type == MyApplicationController.class)
-            return new MyApplicationController(ctx.jobApplicationDataSource());
+            return new MyApplicationController(ctx);
         if (type == AdminContactsController.class)
             return new AdminContactsController(ctx.contactRepository());
         if (type == AuthController.class)
@@ -29,7 +29,24 @@ public final class ControllerFactory {
         if (type == ApplyToJobController.class)
             return new ApplyToJobController(ctx.getSeekerHomeRepository());
         if (type == SavedJobsController.class)
-            return new SavedJobsController(ctx.getSeekerHomeRepository());
+            return new SavedJobsController(ctx);
+
+        // Seeker profile / application / saved-job flows backed by AppContext repositories.
+        if (type == MyProfileController.class)
+            return new MyProfileController(ctx);
+        if (type == ProfileEditController.class)
+            return new ProfileEditController(ctx);
+        if (type == UpdateProfileFileController.class)
+            return new UpdateProfileFileController(ctx);
+        if (type == FilesReadyController.class)
+            return new FilesReadyController(ctx);
+        if (type == WithdrawApplicationController.class)
+            return new WithdrawApplicationController(ctx);
+        if (type == ApplicationWithdrawnController.class)
+            return new ApplicationWithdrawnController(ctx);
+        if (type == RemoveSavedJobController.class)
+            return new RemoveSavedJobController(ctx);
+
         if (type == EmployerDashboard.class)
             return new EmployerDashboard(ctx.employerRepository());
         if (type == CreateJobController.class)
