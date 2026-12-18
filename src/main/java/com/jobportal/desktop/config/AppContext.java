@@ -84,7 +84,7 @@ public final class AppContext {
 
     // ---- repositories for controllers ----
 
-    public AdminRepository admin() { return adminRepository; }
+    public AdminRepository adminRepository() { return adminRepository; }
     public ContactRepository contactRepository() { return contactRepository; }
     public AuthRepository authRepository() { return authRepository; }
     public JobSeekerRepository getSeekerHomeRepository() { return seekerHomeRepository; }

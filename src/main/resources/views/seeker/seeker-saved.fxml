@@ -3,43 +3,41 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox fx:controller="com.jobportal.desktop.user.controller.seeker.SavedJobsController" alignment="TOP_LEFT" maxWidth="Infinity" maxHeight="Infinity" styleClass="m3-page" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <VBox>
             <children>
-                <Label prefHeight="48.0" prefWidth="294.0" styleClass="m3-title" text="Saved jobs" />
-                <Label styleClass="m3-subtitle" text="Your shortlist of opportunities worth coming back to.">
+                <Label fx:id="appDetailsLabel" prefHeight="48.0" prefWidth="294.0" styleClass="m3-title" text="Saved jobs">
+                </Label>
+                <Label fx:id="jobNamelabel" styleClass="m3-subtitle" text="Your shortlist of opportunities worth coming back to.">
                     <VBox.margin>
                         <Insets top="6.0" />
                     </VBox.margin>
                 </Label>
             </children>
         </VBox>
-
-        <VBox VBox.vgrow="ALWAYS" maxHeight="Infinity">
+        <VBox VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="16.0">
             <VBox.margin>
                 <Insets top="24.0" />
             </VBox.margin>
             <children>
-                <ScrollPane fx:id="savedScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="m3-scroll" VBox.vgrow="ALWAYS">
-                    <content>
-                        <VBox fx:id="savedList" spacing="16.0" />
-                    </content>
-                </ScrollPane>
-
-                <VBox fx:id="contentVbox" managed="false" visible="false" VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="16.0" styleClass="card">
+                <VBox fx:id="emptyStateBox" spacing="16.0" styleClass="card">
                     <children>
-                        <Label prefHeight="36.0" styleClass="m3-empty-title" text="Keep your next move close." />
-                        <Label prefHeight="23.0" styleClass="m3-body" text="Save a job from its details page and it will appear here. Removing a saved job does not affect an application." wrapText="true" />
-                        <Button fx:id="browseJobsBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="190.0" styleClass="m3-btn-primary" text="Explore jobs" />
+                        <Label fx:id="noAppLabel" prefHeight="36.0" styleClass="m3-empty-title" text="Keep your next move close.">
+                        </Label>
+                        <Label fx:id="withdrawInfoLAbel" prefHeight="23.0" styleClass="m3-body" text="Save a job from its details page and it will appear here. Removing a saved job does not affect an application." wrapText="true">
+                        </Label>
+                        <Button fx:id="browseJobsBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="190.0" styleClass="m3-btn-primary" text="Explore jobs">
+                        </Button>
                     </children>
                     <padding>
                         <Insets bottom="56.0" left="24.0" right="24.0" top="56.0" />
                     </padding>
                 </VBox>
+                <ListView fx:id="savedJobsList" VBox.vgrow="ALWAYS" maxHeight="Infinity" visible="false" managed="false" style="-fx-background-color: transparent; -fx-control-inner-background: transparent; -fx-padding: 0;" />
             </children>
         </VBox>
     </children>

@@ -4,9 +4,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+<ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent;" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.jobportal.desktop.user.controller.seeker.FindJobController">
-    <VBox spacing="18">
+    <VBox spacing="18" styleClass="m3-page">
         <padding>
             <Insets top="24" right="40" bottom="24" left="40"/>
         </padding>
