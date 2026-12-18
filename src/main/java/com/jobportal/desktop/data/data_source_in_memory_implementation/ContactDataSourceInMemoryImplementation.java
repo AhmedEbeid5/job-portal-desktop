@@ -33,7 +33,9 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     public List<Contact> findByStatus(String status) {
         List<Contact> result = new ArrayList<>();
         for (Contact contact : contacts) {
+
             if (status.equalsIgnoreCase(contact.getStatus())) {
+                System.out.println(contact.getName() + " - " + contact.getStatus());
                 result.add(contact);
             }
         }
@@ -99,6 +101,7 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
 
     @Override
     public Contact save(Contact contact) {
+        contact.setId(contacts.isEmpty() ? 1L : contacts.getLast().getId() + 1);
         contacts.add(contact);
         return contact;
     }
@@ -107,6 +110,7 @@ public class ContactDataSourceInMemoryImplementation implements ContactDataSourc
     public Optional<Contact> updateStatus(Long id, String status) {
         Optional<Contact> result = findById(id);
         result.ifPresent(contact -> contact.setStatus(status));
+        System.out.println(result.get().getStatus());
         return result;
     }
 

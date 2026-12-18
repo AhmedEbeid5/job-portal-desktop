@@ -15,7 +15,7 @@ public class UserDataSourceInMemoryImplementation implements UserDataSource {
     private final List<User> users = new ArrayList<>();
 
     public UserDataSourceInMemoryImplementation() {
-        users.add(user(1L, "System Admin", "admin@jobportal.com", "10000000001", Role.ROLE_ADMIN, null, null, "password123"));
+            users.add(user(1L, "System Admin", "admin@jobportal.com", "10000000001", Role.ROLE_ADMIN, null, null, "password123"));
         users.add(user(2L, "Sarah Chen", "sarah.chen@techcorp.com", "10000000002", Role.ROLE_EMPLOYER, 1L, "TechCorp Inc.", "password123"));
         users.add(user(3L, "Ahmed Ebeid", "ahmed.ebeid@example.com", "01012345678", Role.ROLE_JOB_SEEKER, null, null, "password123"));
         users.add(user(4L, "Mona Hassan", "mona.hassan@example.com", "01087654321", Role.ROLE_JOB_SEEKER, null, null, "password123"));

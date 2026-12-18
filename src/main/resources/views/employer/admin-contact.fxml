@@ -1,123 +1,111 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane styleClass="page" fx:controller="com.jobportal.desktop.user.controller.employer.ContactAdmin" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1" xmlns:fx="http://javafx.com/fxml/1">
-    <children>
-        <ScrollPane fitToWidth="true" style="-fx-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <content>
-                <VBox spacing="0.0">
-                    <padding>
-                        <Insets bottom="48.0" left="64.0" right="64.0" top="0.0" />
-                    </padding>
-                    <children>
-                        <Label styleClass="hero-title" text="Contact Jobify" wrapText="true">
-                            <VBox.margin>
-                                <Insets bottom="8.0" />
-                            </VBox.margin>
-                        </Label>
-                        <Label styleClass="m3-meta" text="Have a question or an issue? Send the team a message." wrapText="true">
-                            <VBox.margin>
-                                <Insets bottom="24.0" />
-                            </VBox.margin>
-                        </Label>
+<AnchorPane styleClass="page" fx:controller="com.jobportal.desktop.user.controller.employer.ContactAdmin"
+            prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1"
+            xmlns:fx="http://javafx.com/fxml/1">
+    <ScrollPane fitToWidth="true"
+                style="-fx-background: #F8FAFC; -fx-background-color: transparent; -fx-border-color: transparent;"
+                AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+                AnchorPane.topAnchor="0.0">
+        <content>
+            <VBox spacing="0.0">
+                <padding>
+                    <Insets bottom="48.0" left="64.0" right="64.0" top="0.0"/>
+                </padding>
+                <children>
+                    <Label styleClass="hero-title" text="Contact Jobify" wrapText="true">
+                        <VBox.margin>
+                            <Insets bottom="8.0"/>
+                        </VBox.margin>
+                    </Label>
+                    <Label styleClass="m3-meta" text="Have a question or an issue? Send the team a message."
+                           wrapText="true">
+                        <VBox.margin>
+                            <Insets bottom="24.0"/>
+                        </VBox.margin>
+                    </Label>
 
-                        <GridPane hgap="24.0" vgap="24.0" VBox.vgrow="ALWAYS">
-                            <columnConstraints>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="66.0" />
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="34.0" />
-                            </columnConstraints>
-                            <rowConstraints>
-                                <RowConstraints vgrow="ALWAYS" />
-                            </rowConstraints>
-                            <children>
-                                <VBox spacing="0.0" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                                    <padding>
-                                        <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
-                                    </padding>
-                                    <children>
-                                        <Label text="Jordan Lee آ· jordan.lee@example.com" wrapText="true">
-                                            <VBox.margin>
-                                                <Insets bottom="16.0" />
-                                            </VBox.margin>
-                                        </Label>
-                                        <Label fx:id="emailLabel" text="Employer - email" wrapText="true">
-                                            <VBox.margin>
-                                                <Insets bottom="16.0" />
-                                            </VBox.margin>
-                                        </Label>
+                    <GridPane hgap="24.0" vgap="24.0" VBox.vgrow="ALWAYS">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="66.0"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="34.0"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints vgrow="ALWAYS"/>
+                        </rowConstraints>
+                        <children>
+                            <VBox spacing="0.0" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <padding>
+                                    <Insets bottom="28.0" left="32.0" right="32.0" top="24.0"/>
+                                </padding>
+                                <children>
+                                    <Label fx:id="emailLabel" text="Employer - email" wrapText="true">
+                                        <VBox.margin>
+                                            <Insets bottom="16.0"/>
+                                        </VBox.margin>
+                                    </Label>
 
-                                        <Label styleClass="field-label" text="Subject">
-                                        </Label>
-                                        <TextField fx:id="subjectField" styleClass="input" maxWidth="Infinity" prefHeight="38.0" promptText="Question about my company account">
-                                            <VBox.margin>
-                                                <Insets bottom="18.0" />
-                                            </VBox.margin>
-                                        </TextField>
+                                    <Label styleClass="field-label" text="Subject">
+                                    </Label>
+                                    <TextField fx:id="subjectField" styleClass="input" maxWidth="Infinity"
+                                               prefHeight="38.0" promptText="Question about my company account">
+                                        <VBox.margin>
+                                            <Insets bottom="18.0"/>
+                                        </VBox.margin>
+                                    </TextField>
 
-                                        <Label styleClass="field-label" text="Message">
-                                        </Label>
-                                        <TextArea fx:id="messageArea" styleClass="input-area" maxWidth="Infinity" prefHeight="110.0" promptText="Hi Jobify team, I need help with my employer account." wrapText="true">
-                                            <VBox.margin>
-                                                <Insets bottom="8.0" />
-                                            </VBox.margin>
-                                        </TextArea>
-                                        <Label fx:id="formErrorLabel" styleClass="m3-small" wrapText="true">
-                                            <VBox.margin>
-                                                <Insets bottom="14.0" />
-                                            </VBox.margin>
-                                        </Label>
+                                    <Label styleClass="field-label" text="Message">
+                                    </Label>
+                                    <TextArea fx:id="messageArea" styleClass="input-area" maxWidth="Infinity"
+                                              prefHeight="110.0"
+                                              promptText="Hi Jobify team, I need help with my employer account."
+                                              wrapText="true">
+                                        <VBox.margin>
+                                            <Insets bottom="8.0"/>
+                                        </VBox.margin>
+                                    </TextArea>
+                                    <Label fx:id="formErrorLabel" styleClass="m3-small" wrapText="true">
+                                        <VBox.margin>
+                                            <Insets bottom="14.0"/>
+                                        </VBox.margin>
+                                    </Label>
 
-                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                                            <children>
-                                                <Button mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Send message" onAction="#send">
-                                                    <padding>
-                                                        <Insets left="18.0" right="18.0" />
-                                                    </padding>
-                                                </Button>
-                                                <Button onAction="#cancel"
-                                                        mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Cancel">
-                                                </Button>
-                                            </children>
-                                        </HBox>
-                                        <TextFlow>
-                                            <children>
-                                                <Text fill="#64748B" text="Send a question or report an issue while you're signed in. Your name and email are included so the team can follow up.">
-                                                </Text>
-                                            </children>
-                                        </TextFlow>
-                                        <TextFlow>
-                                            <children>
-                                                <Text fill="#64748B" text="Please don't include your password or sensitive account details.">
-                                                </Text>
-                                            </children>
-                                        </TextFlow>
-                                    </children>
-                                </VBox>
-                            </children>
-                        </GridPane>
-                    </children>
-                </VBox>
-            </content>
-        </ScrollPane>
-    </children>
+                                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                        <children>
+                                            <Button mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary"
+                                                    text="Send message" onAction="#send">
+                                                <padding>
+                                                    <Insets left="18.0" right="18.0"/>
+                                                </padding>
+                                            </Button>
+                                            <Button onAction="#cancel"
+                                                    mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0"
+                                                    styleClass="btn-outline" text="Cancel">
+                                            </Button>
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+                        </children>
+                    </GridPane>
+                </children>
+            </VBox>
+        </content>
+    </ScrollPane>
 </AnchorPane>

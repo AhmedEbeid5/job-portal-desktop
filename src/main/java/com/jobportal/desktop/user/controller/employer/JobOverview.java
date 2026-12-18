@@ -17,6 +17,8 @@ import java.text.NumberFormat;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -146,12 +148,12 @@ public class JobOverview {
 
         String requirements = job.getRequirements();
         if (requirements != null && !requirements.isBlank()) {
-            requirementsLabel.setText("Requirements: " + requirements);
+            requirementsLabel.setText("Requirements:\n" + toLines(requirements));
         }
 
         String benefits = job.getBenefits();
         if (benefits != null && !benefits.isBlank()) {
-            benefitsLabel.setText("Benefits: " + benefits);
+            benefitsLabel.setText("Benefits:\n" + toLines(benefits));
         }
 
         manageNoteLabel.setText(
@@ -301,5 +303,9 @@ public class JobOverview {
             return null;
         }
         return Router.context().currentUser();
+    }
+    // Some jobs store a plain sentence, others a list like ["Figma", "Prototyping"].
+    private String toLines(String text) {
+        return text.replace("[", "").replace("]", "").replace("\"", "").replace(", ", "\n").trim();
     }
 }
