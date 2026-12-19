@@ -62,3 +62,31 @@
 .user-menu-popup .user-menu-logout .label {
     -fx-text-fill: -fx-danger;
 }
+
+/* ---------- Dropdown popup lists ---------- */
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-control-inner-background: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #dbe3ef;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(16, 33, 63, 0.18), 12, 0, 0, 4);
+}
+
+.combo-box-popup .list-view .virtual-flow,
+.combo-box-popup .list-view .virtual-flow .clipped-container,
+.combo-box-popup .list-view .virtual-flow .clipped-container .sheet {
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #10213f;
+    -fx-padding: 8 12;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #eef3ff;
+    -fx-text-fill: #2458e6;
+}
