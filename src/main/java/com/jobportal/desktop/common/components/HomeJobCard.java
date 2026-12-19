@@ -26,12 +26,15 @@ public class HomeJobCard extends StackPane {
         }
     }
 
-    public void setJob(Job job, boolean saved, Runnable onSave) {
+    public void setJob(Job job, boolean saved, Runnable onSave, Runnable onView) {
         companyLabel.setText(job.getCompany() == null ? "" : job.getCompany().getName());
         jobTitle.setText(job.getTitle());
         metaLabel.setText(job.getLocation() + " · " + job.getJobType() + " · " + job.getExperienceLevel());
-        salaryLabel.setText("$" + job.getSalaryMin().intValue() / 1000
-                + "k–$" + job.getSalaryMax().intValue() / 1000 + "k");
+        String currency = job.getSalaryCurrency() == null || job.getSalaryCurrency().isBlank()
+                ? "EGP"
+                : job.getSalaryCurrency();
+        salaryLabel.setText(currency + " " + job.getSalaryMin().intValue() / 1000
+                + "k - " + job.getSalaryMax().intValue() / 1000 + "k");
 
         long days = Duration.between(job.getPostedDate(), Instant.now()).toDays();
         postedLabel.setText(days < 1 ? "Today" : days + "d ago");
@@ -39,6 +42,8 @@ public class HomeJobCard extends StackPane {
         newLabel.setVisible(days <= 7);
 
         saveButton.setOpacity(saved ? 1 : 0.4);
+        saveButton.setOnMouseClicked(e -> e.consume());
         saveButton.setOnAction(e -> onSave.run());
+        setOnMouseClicked(e -> onView.run());
     }
 }

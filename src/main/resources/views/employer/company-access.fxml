@@ -83,8 +83,6 @@
                                     <children>
                                         <Button mnemonicParsing="false" onAction="#handleContactAdmin" styleClass="btn-primary" text="Contact administrator">
                                         </Button>
-                                        <Button mnemonicParsing="false" prefHeight="37.0" prefWidth="110.0" styleClass="btn-outline" text="Closed jobs">
-                                        </Button>
                                     </children>
                                 </HBox>
                                 <TextFlow>

@@ -73,6 +73,14 @@ public class InMemoryAuthRepositoryImpl implements AuthRepository {
     }
 
     @Override
+    public boolean emailExists(String email) {
+        if (email == null || email.isBlank()) {
+            return false;
+        }
+        return userDataSource.findByEmail(email.trim()).isPresent();
+    }
+
+    @Override
     public void logout(User user) {
 
     }
