@@ -69,8 +69,11 @@ public class JobDetailsController {
         fillBullets(benefitsList, job.getBenefits());
 
         showBadges();
-        salaryLabel.setText(String.format("$%,d–$%,d", job.getSalaryMin().intValue(), job.getSalaryMax().intValue()));
-        salaryUnit.setText(job.getSalaryCurrency() + " / " + job.getSalaryPeriod());
+        salaryLabel.setText(String.format("%,d - %,d", job.getSalaryMin().intValue(), job.getSalaryMax().intValue()));
+        String currency = job.getSalaryCurrency() == null || job.getSalaryCurrency().isBlank()
+                ? "EGP"
+                : job.getSalaryCurrency();
+        salaryUnit.setText(currency + " / " + job.getSalaryPeriod());
         companyLabel.setText(company);
         workTypeLabel.setText(job.getLocation() + " · " + job.getWorkType() + " work type");
         jobTypeLabel.setText(job.getJobType() + " · " + job.getCategory());

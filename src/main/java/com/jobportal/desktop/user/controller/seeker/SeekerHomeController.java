@@ -27,7 +27,7 @@ public class SeekerHomeController {
             repository.loadSavedJobs(Router.context().currentUser());
         }
         jobsList.setFixedCellSize(170);
-        jobsList.setCellFactory(list -> new HomeJobCell(this::isSaved, this::onSave));
+        jobsList.setCellFactory(list -> new HomeJobCell(this::isSaved, this::onView, this::onSave));
 
         Label placeholder = new Label("No jobs match your search");
         placeholder.getStyleClass().add("muted");
@@ -54,6 +54,14 @@ public class SeekerHomeController {
     private boolean isSaved(Job job) {
         return Router.context().isSignedIn()
                 && repository.isSaved(Router.context().currentUser(), job);
+    }
+
+    private void onView(Job job) {
+        if ("CLOSED".equals(job.getStatus())) {
+            Router.goTo(Screens.JOB_DETAILS_CLOSED, job);
+        } else {
+            Router.goTo(Screens.JOB_DETAILS, job);
+        }
     }
 
     private void onSave(Job job) {

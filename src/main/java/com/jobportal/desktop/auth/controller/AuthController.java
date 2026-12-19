@@ -123,6 +123,10 @@ public class AuthController {
             showError(errorLabel, error);
             return;
         }
+        if (authRepository.emailExists(email)) {
+            showError(errorLabel, "An account with this email already exists.");
+            return;
+        }
         clearError(errorLabel);
         if (seekerSelected) {
             pendingName = name;
@@ -131,8 +135,8 @@ public class AuthController {
             pendingPassword = password;
             Router.goTo(Screens.SEEKER_SIGN_UP_STEP2);
         } else {
-            User newUser = new User(nameField.getText(), emailField.getText(), phoneField.getText());
-            Optional<User> response = authRepository.signUpEmployer(newUser, passwordField.getText());
+            User newUser = new User(name, email, phone);
+            Optional<User> response = authRepository.signUpEmployer(newUser, password);
             if(response.isPresent()) {
                 appContext.setUser(response.get());
                 System.out.println("New employer account created: " + response.get().getEmail());
@@ -191,6 +195,11 @@ public class AuthController {
             Router.goTo(Screens.SEEKER_SIGN_UP);
             return;
         }
+        if (authRepository.emailExists(pendingEmail)) {
+            showError(profileErrorLabel, "An account with this email already exists.");
+            Router.goTo(Screens.SEEKER_SIGN_UP);
+            return;
+        }
         User newUser = new User(pendingName, pendingEmail, pendingPhone);
         Optional<User> saved = authRepository.signUp(
                 newUser,
@@ -211,7 +220,7 @@ public class AuthController {
         appContext.setUser(user);
         System.out.println("New seeker account created: " + user.getEmail() + ", profileId=" + user.getProfile().getId());
         clearPendingSignUp();
-        Router.goTo(Screens.SEEKER_PROFILE);
+        Router.goTo(Screens.SEEKER_HOME);
     }
 
     private static void clearPendingSignUp() {

@@ -159,6 +159,8 @@ public final class Router {
             tabs.put("Profile", Screens.SEEKER_PROFILE);
             tabs.put("Contact", Screens.SEEKER_CONTACT);
             //   tabs.getStyleClass().add();
+        }else if (screen.equals(Screens.EMPLOYER_ACCESS)) {
+            // no tabs, only end button
         }else if (isEmployerScreen(screen))
         {
             tabs.put("Company jobs", Screens.EMPLOYER_DASHBOARD);
