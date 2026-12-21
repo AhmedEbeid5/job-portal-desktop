@@ -52,11 +52,11 @@
 
         <GridPane hgap="40">
             <columnConstraints>
-                <ColumnConstraints percentWidth="20"/>
-                <ColumnConstraints percentWidth="20"/>
-                <ColumnConstraints percentWidth="20"/>
-                <ColumnConstraints percentWidth="20"/>
-                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+
             </columnConstraints>
 
             <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
@@ -74,12 +74,9 @@
                 <Label fx:id="employeesLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
             </VBox>
 
-            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
-                <Label text="Rating" styleClass="muted-small"/>
-                <Label fx:id="ratingLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
-            </VBox>
 
-            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="4">
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="3">
                 <Label text="Website" styleClass="muted-small"/>
                 <Label fx:id="websiteLabel" style="-fx-font-weight:bold; -fx-text-fill:-fx-text;"/>
             </VBox>

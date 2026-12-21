@@ -32,7 +32,7 @@ public class CompanyCell extends ListCell<Company> {
         }
 
         GridPane row = new GridPane();
-        int[] widths = {30, 20, 13, 13, 10, 14};
+        int[] widths = {30, 20, 13, 13, 24};
         for (int w : widths) {
             ColumnConstraints cc = new ColumnConstraints();
             cc.setPercentWidth(w);
@@ -49,12 +49,11 @@ public class CompanyCell extends ListCell<Company> {
         nameBox.setAlignment(Pos.CENTER_LEFT);
         nameBox.setStyle("-fx-padding:12 14;");
 
-        // Industry / size / rating
+        // Industry / size
         Label industry = cell(c.getIndustry());
         String sizeText = c.getSize() != null ? c.getSize()
                 : (c.getEmployees() != null ? String.valueOf(c.getEmployees()) : "??");
         Label size = cell(sizeText);
-        Label rating = cell(c.getRating() == null ? "??" : c.getRating() + " / 5");
 
         // Active jobs (filter by status here if your Job model has one)
         int jobCount = c.getJobs() == null ? 0 : c.getJobs().size();
@@ -82,8 +81,7 @@ public class CompanyCell extends ListCell<Company> {
         row.add(industry, 1, 0);
         row.add(size, 2, 0);
         row.add(jobs, 3, 0);
-        row.add(rating, 4, 0);
-        row.add(action, 5, 0);
+        row.add(action, 4, 0);
 
         setGraphic(row);
         setText(null);

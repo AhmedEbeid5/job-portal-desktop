@@ -32,21 +32,21 @@
         </HBox>
 
         <!-- Column header (same widths as the cells) -->
-        <GridPane style="-fx-background-color:#f8fafc; -fx-background-radius:8;">
+        <GridPane fx:id="companyHeader" style="-fx-background-color:#f8fafc; -fx-background-radius:8;">
             <columnConstraints>
                 <ColumnConstraints percentWidth="30" />
                 <ColumnConstraints percentWidth="20" />
                 <ColumnConstraints percentWidth="13" />
                 <ColumnConstraints percentWidth="13" />
-                <ColumnConstraints percentWidth="10" />
-                <ColumnConstraints percentWidth="14" />
+                <ColumnConstraints percentWidth="24" />
+
             </columnConstraints>
 
             <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Company" GridPane.columnIndex="0" />
             <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Industry" GridPane.columnIndex="1" />
             <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Team size" GridPane.columnIndex="2" />
             <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Active jobs" GridPane.columnIndex="3" />
-            <Label style="-fx-padding:9 14;" styleClass="muted-small" text="Rating" GridPane.columnIndex="4" />
+
         </GridPane>
 
         <!-- The actual list -->
