@@ -7,10 +7,17 @@ import com.jobportal.desktop.common.validation.FormValidator;
 import com.jobportal.desktop.models.Company;
 import com.jobportal.desktop.models.Job;
 import com.jobportal.desktop.user.repository.AdminRepository;
+import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Region;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -36,6 +43,7 @@ public class AdminCompaniesController {
 
     // ---------- List screen ----------
     @FXML private ListView<Company> companiesList;
+    @FXML private GridPane companyHeader;
     @FXML private Button createCompanyBtn;
 
     // ---------- Details screen ----------
@@ -47,7 +55,7 @@ public class AdminCompaniesController {
     @FXML private Label sizeLabel;
     @FXML private Label foundedLabel;
     @FXML private Label employeesLabel;
-    @FXML private Label ratingLabel;
+   // @FXML private Label ratingLabel;
     @FXML private Label websiteLabel;
     @FXML private StackPane logoBox;
     @FXML private Button editCompanyBtn;
@@ -98,6 +106,30 @@ public class AdminCompaniesController {
         companiesList.setSelectionModel(null);
         loadCompanies();
         createCompanyBtn.setOnAction(e -> Router.goTo(Screens.ADMIN_CREATE_COMPANY));
+        alignHeaderWithScrollbar();
+    }
+
+    /**
+     * The list rows live inside the ListView viewport, which is narrowed by the vertical
+     * scrollbar when it is visible, while the header GridPane spans the full card width.
+     * Reserve the scrollbar's width on the header so column percentages line up.
+     */
+    private void alignHeaderWithScrollbar() {
+        if (companyHeader == null) return;
+        Platform.runLater(() -> {
+            companiesList.applyCss();
+            companiesList.layout();
+            Node bar = companiesList.lookup(".scroll-bar:vertical");
+            if (!(bar instanceof Region scrollBar)) return;
+
+            DoubleBinding scrollbarWidth = Bindings.createDoubleBinding(
+                    () -> scrollBar.isVisible() ? scrollBar.getWidth() : 0.0,
+                    scrollBar.visibleProperty(),
+                    scrollBar.widthProperty());
+
+            companyHeader.paddingProperty().bind(Bindings.createObjectBinding(
+                    () -> new Insets(0, scrollbarWidth.get(), 0, 0), scrollbarWidth));
+        });
     }
 
     private void openCompany(Company c) {
@@ -325,7 +357,7 @@ public class AdminCompaniesController {
         sizeLabel.setText(orDash(c.getSize()));
         foundedLabel.setText(c.getFounded() == null ? "-" : String.valueOf(c.getFounded()));
         employeesLabel.setText(c.getEmployees() == null ? "-" : c.getEmployees() + " employees");
-        ratingLabel.setText(c.getRating() == null ? "-" : c.getRating() + " / 5");
+        // ratingLabel.setText(c.getRating() == null ? "-" : c.getRating() + " / 5");
         websiteLabel.setText(orDash(c.getWebsite()));
 
         logoBox.getChildren().setAll(CompanyLogo.create(c, 56));
