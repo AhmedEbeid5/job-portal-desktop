@@ -5,21 +5,11 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.Year;
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 public final class Validators {
 
-    private static final int MAX_EMAIL_LENGTH = 254;      // RFC 5321 total length
-    private static final int MAX_LOCAL_PART_LENGTH = 64;  // RFC 5321 local part (before '@')
-
-    // Local part: dot-separated chunks, so no leading, trailing or consecutive dots.
-    // Domain: one or more labels, each alphanumeric with optional interior hyphens
-    // (1-63 chars), followed by an alphabetic TLD. Empty labels ("a@.com", "a@foo..com")
-    // cannot match because every label must start with an alphanumeric character.
-    private static final Pattern EMAIL = Pattern.compile(
-            "^[A-Za-z0-9_%+-]+(?:\\.[A-Za-z0-9_%+-]+)*"
-                    + "@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+"
-                    + "[A-Za-z]{2,63}$");
+    private static final int MAX_EMAIL_LENGTH = 254;
+    private static final int MAX_LOCAL_PART_LENGTH = 64;
 
     private Validators() {}
 
@@ -36,10 +26,81 @@ public final class Validators {
         if (s == null || s.length() > MAX_EMAIL_LENGTH) return false;
 
         int at = s.lastIndexOf('@');
-        // 'at' is the length of the local part: reject missing '@', empty or too-long local part
         if (at < 1 || at > MAX_LOCAL_PART_LENGTH) return false;
 
-        return EMAIL.matcher(s).matches();
+        String local = s.substring(0, at);
+        String domain = s.substring(at + 1);
+        return isValidLocalPart(local) && isValidDomain(domain);
+    }
+
+    private static boolean isValidLocalPart(String local) {
+        if (local.isEmpty()) return false;
+        if (local.charAt(0) == '.' || local.charAt(local.length() - 1) == '.') return false;
+        for (int i = 0; i < local.length(); i++) {
+            char c = local.charAt(i);
+            if (c == '.') {
+                if (local.charAt(i - 1) == '.') return false;
+            } else if (!isLocalChar(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean isLocalChar(char c) {
+        return isLetter(c) || isDigit(c) || c == '_' || c == '%' || c == '+' || c == '-';
+    }
+
+    private static boolean isValidDomain(String domain) {
+        if (domain.isEmpty()) return false;
+        int labelStart = 0;
+        int labelCount = 0;
+        int lastLabelStart = 0;
+        int lastLabelEnd = 0;
+        for (int i = 0; i <= domain.length(); i++) {
+            if (i == domain.length() || domain.charAt(i) == '.') {
+                int len = i - labelStart;
+                if (len < 1 || len > 63) return false;
+                if (!isValidDomainLabel(domain, labelStart, i)) return false;
+                lastLabelStart = labelStart;
+                lastLabelEnd = i;
+                labelCount++;
+                labelStart = i + 1;
+            }
+        }
+        return labelCount >= 2 && isValidTld(domain, lastLabelStart, lastLabelEnd);
+    }
+
+    private static boolean isValidDomainLabel(String s, int start, int end) {
+        char first = s.charAt(start);
+        char last = s.charAt(end - 1);
+        if (!isAlphaNum(first) || !isAlphaNum(last)) return false;
+        for (int i = start + 1; i < end - 1; i++) {
+            char c = s.charAt(i);
+            if (!isAlphaNum(c) && c != '-') return false;
+        }
+        return true;
+    }
+
+    private static boolean isValidTld(String s, int start, int end) {
+        int len = end - start;
+        if (len < 2 || len > 63) return false;
+        for (int i = start; i < end; i++) {
+            if (!isLetter(s.charAt(i))) return false;
+        }
+        return true;
+    }
+
+    private static boolean isLetter(char c) {
+        return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+    }
+
+    private static boolean isDigit(char c) {
+        return c >= '0' && c <= '9';
+    }
+
+    private static boolean isAlphaNum(char c) {
+        return isLetter(c) || isDigit(c);
     }
 
     /**

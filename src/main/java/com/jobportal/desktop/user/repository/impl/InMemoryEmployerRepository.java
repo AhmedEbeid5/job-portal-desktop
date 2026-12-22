@@ -174,16 +174,6 @@ public class InMemoryEmployerRepository implements EmployerRepository {
         paymentDataSource.save(payment);
     }
 
-    private List<Job> filterByStatus(List<Job> jobs, String status) {
-        List<Job> result = new ArrayList<>();
-        for (Job job : jobs) {
-            if (status.equalsIgnoreCase(job.getStatus())) {
-                result.add(job);
-            }
-        }
-        return result;
-    }
-
     private void refreshApplicantCounts(List<Job> jobs) {
         for (Job job : jobs) {
             if (job.getId() != null) {
